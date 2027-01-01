@@ -192,4 +192,4 @@ def portale():
 
 globals()[AD]()
 S.render.engine='CYCLES';S.cycles.device='CPU';S.cycles.samples=ORN;S.cycles.use_denoising=True;S.render.resolution_x=900;S.render.resolution_y=780;S.view_settings.view_transform='Standard';S.view_settings.look='None';S.render.image_settings.file_format='PNG';S.render.filepath='/tmp/kp/'+AD+'.png';bpy.ops.render.render(write_still=True)
-from PIL import Image;Image.open(S.render.filepath).convert('RGB').save(Y+'/kapak.webp',quality=86,method=6)
+from PIL import Image;Image.open(S.render.filepath).convert('RGB').save(Y+('/kutu.webp' if AD=='hundred' else '/kapak.webp'),quality=86,method=6)

@@ -5,7 +5,7 @@
   g.KUTULAR = [
     { id: 'monopoly', ad: 'Monopoly', resim: 'monopoly/harita/kapak.webp', zemin: '#1E2C66', en: 6, tanit: 'İstanbul ya da Muğla tahtasında, 2–6 kişi', yan: [{ ad: 'Gerçek tahtada oyna', not: 'Kasa ve zar bu telefonda, tahta masada', yol: 'monopoly/masa.html' }] },
     { id: 'catan', ad: 'Catan', resim: 'catan/kapak.webp', zemin: '#8A3A1E', yakin: 1 },
-    { id: 'hundred', ad: 'One Z Hundred', resim: 'hundred/kapak.webp', zemin: '#7A2016', yakin: 1 },
+    { id: 'hundred', ad: 'One Z Hundred', resim: 'hundred/kutu.webp', zemin: '#7A2016', yakin: 1 },
     { id: 'portale', ad: 'Portale von Molthar', resim: 'portale/kapak.webp', zemin: '#2E2A78', yakin: 1 },
     { id: 'scrabble', ad: 'Scrabble', resim: 'scrabble/kapak.webp', zemin: '#1B4A3C', en: 12, secim: 'yok', tanit: 'Harflerden kelime kur, 1–12 kişi' },
     { id: 'tabu', ad: 'Tabu', resim: 'tabu/kapak.webp', zemin: '#43234F', en: 12, secim: 'yok', tanit: 'Yasaklıları söylemeden anlat, 2–12 kişi' },
