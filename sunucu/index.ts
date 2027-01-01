@@ -17,6 +17,8 @@ import 'https://cdn.jsdelivr.net/gh/GokAyseGun/oyun@SURUM/sunucu/yuzbir-zeka.js'
 import 'https://cdn.jsdelivr.net/gh/GokAyseGun/oyun@SURUM/sunucu/yuzbir.js';
 import 'https://cdn.jsdelivr.net/gh/GokAyseGun/oyun@SURUM/sunucu/tabu-kelime.js';
 import 'https://cdn.jsdelivr.net/gh/GokAyseGun/oyun@SURUM/sunucu/tabu.js';
+import 'https://cdn.jsdelivr.net/gh/GokAyseGun/oyun@SURUM/bil/kisiler.js';
+import 'https://cdn.jsdelivr.net/gh/GokAyseGun/oyun@SURUM/sunucu/bil.js';
 import 'https://cdn.jsdelivr.net/gh/GokAyseGun/oyun@SURUM/sunucu/depo.js';
 
 const g = globalThis as any;

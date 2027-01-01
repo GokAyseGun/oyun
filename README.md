@@ -6,7 +6,7 @@ Aile ve arkadaşlarla telefonda ve televizyonda oynanan oyunlar. Adres: https://
 
 - `index.html`, `ortak/cati.*`: çatı. Logo açılışı, oyun kutuları, şifre, masalar, kodla katılma.
 - `ortak/`: bütün oyunların kullandığı motor. `ortak.js` (kayıt, sunucu, ses, TV eşleşmesi, oyunlar arası geçiş), `baglanti.js` (anlık bağlantı), `piyon.js`, `logo3b.js`, `zar3b.js` ve `elzar.js` (üç boyutlu zar, TV'ye fırlatma), `taban.css`, `oyunlar.js` (oyun listesi).
-- `monopoly/`, `tombala/`, `tavla/`, `okey/`, `yuzbir/` (101), `tabu/`: her oyunun telefon sayfası. Birbirini bilmezler. `monopoly/masa.html` gerçek tahtada oynarken kasa ve zardır.
+- `monopoly/`, `tombala/`, `tavla/`, `okey/`, `yuzbir/` (101), `tabu/`, `bil/` (Bil Bakalım Kim): her oyunun telefon sayfası. Birbirini bilmezler. `monopoly/masa.html` gerçek tahtada oynarken kasa ve zardır.
 - `tv/`: televizyon. `kaynak/` elle yazılır, klasördeki `.js` dosyaları `node tv/yap.js` ile üretilir.
 - `sunucu/`: Supabase uç fonksiyonu `gg-oyun`. `cekirdek.js` masaları, şifreyi ve bağlantıyı yürütür, oyun kuralı bilmez. Her oyunun kuralı kendi dosyasındadır. Tablolar `sema.sql` içindedir.
 - `deneme/`: bilgisayarda denemeler. Oyunda kullanılmaz.
@@ -25,7 +25,7 @@ Sayfalar değişince `?v=` ve `sw.js` içindeki `SURUM` artar. Telefon ile sunuc
 
 ## Deneme
 
-`npm install`, sonra `npm run dene` bütün oyunların kurallarını sunucusuz dener. Tarayıcılı denemeler: `node deneme/cati.js` (çatı ve ekranlar), `node deneme/gece.js 80` (TV ve iki telefonla bütün bir akşam), `node deneme/kasa.js` (gerçek tahta), `node deneme/tavla.js` ve `tavla2.js`, `node deneme/okey.js` ve `okey2.js` (ekran boyları), `node deneme/yuzbir.js` ve `yuzbir2.js`, `node deneme/tabu.js`. Resimler `deneme/` altına düşer, depoya girmez.
+`npm install`, sonra `npm run dene` bütün oyunların kurallarını sunucusuz dener. Tarayıcılı denemeler: `node deneme/cati.js` (çatı ve ekranlar), `node deneme/gece.js 80` (TV ve iki telefonla bütün bir akşam), `node deneme/kasa.js` (gerçek tahta), `node deneme/tavla.js` ve `tavla2.js`, `node deneme/okey.js` ve `okey2.js` (ekran boyları), `node deneme/yuzbir.js` ve `yuzbir2.js`, `node deneme/tabu.js`, `node deneme/bil.js`. Resimler `deneme/` altına düşer, depoya girmez.
 
 Tavlada `motor.js` kuralları telefon, TV ve sunucu için ortaktır. `tavla/uret/` tahta dokusunu ve zar yollarını üretir; `sunucu/tavla-zeka.js` bilgisayar oyuncunun öğrenilmiş ağırlıklarıdır.
 
@@ -34,3 +34,5 @@ Okeyde `motor.js` kuralları, `tas.js` taşların görünüşünü, `masa3b.js` 
 101, okeyin `motor.js`, `tas.js`, `masa3b.js` ve `okey.css` dosyalarını kullanır; perlerin okunuşu, değeri ve işleme `yuzbir/motor.js` içindedir. `masa3b.js` içindeki `yb` seçeneği 22 taşlık ıstakayı ve ortada açılan perleri çizer. Bu dosyalar değişince iki oyun da denenmelidir.
 
 Tabuda kartlar `sunucu/tabu-kelime.js` içindedir ve telefona inmez; kelimeyi yalnız anlatan ve karşı takım `benim` alanında alır. Çıkmış kartlar `ayar.cik` içinde kart başına bir bit olarak durur, masayı açanın telefonu bunu saklayıp yeni masaya taşır. Yeni kartlar bu yüzden listenin sonuna eklenir. `tabu/kum.js` kum saati, dijital sayaç ve harf kutularıdır, telefon ile TV ortak kullanır. Kapak `node tabu/uret/kapak.js` ile üretilir.
+
+Bil Bakalım Kim'de 60 kişinin özellikleri ve soru listesi `bil/kisiler.js` içindedir; telefon, TV ve sunucu aynı dosyayı kullanır. Gizli kişi yayına girmez, herkes yalnız kendi tarafınınkini `benim` alanında alır, el bitince açılır. Yüzler `bil/yuz/` (büyük) ve `bil/yuz/k/` (küçük) içinde, arka planı saydam webp olarak durur. Resimleri `bil/uret/` üretir: Blender'ın Python paketi (`bpy`), baş kalıbı ve değişim hedefleri MakeHuman'dan (CC0), ten, saç, sakal, diş, kıyafet ve ışık bu klasördeki koddan gelir. Özellik değişirse `kisiler.json` ile `bil/kisiler.js` birlikte değişir ve o kişi yeniden çizilir; resim adı aynı kalırsa telefonlar eskisini saklar, bu yüzden ad da değişmelidir. Kapak `node bil/uret/kapak.js` ile üretilir.

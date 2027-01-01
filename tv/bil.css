@@ -1,0 +1,80 @@
+/* Bil Bakalım Kim'in TV görünümü. Eski TV tarayıcıları için ızgara, boşluk (gap) ve değişken kullanılmaz */
+.e-bil #pano{display:none}
+.bilv{position:absolute;left:0;top:0;right:0;bottom:0;overflow:hidden;background:#1E242C;background:-webkit-radial-gradient(50% 20%,ellipse farthest-corner,#3F4B59 0,#28303A 50%,#171C22 100%);background:radial-gradient(ellipse farthest-corner at 50% 20%,#3F4B59 0,#28303A 50%,#171C22 100%);color:#F5F0E4}
+#bvU{position:absolute;left:1vw;right:1vw;top:1.500vh;height:12vh}
+.bilu{position:absolute;left:10vw;right:10vw;top:0;text-align:center;white-space:nowrap}
+.bilu b{display:block;font-size:7vh;font-weight:900;line-height:1.05;overflow:hidden;text-overflow:ellipsis}
+.bilu span{display:block;font-size:4vh;line-height:1.1;color:#C3CCD8}
+.bilu em{position:absolute;left:0;top:.6vh;height:10.400vh;padding:0 3.200vh;border-radius:2.400vh;font-style:normal;font-size:7vh;font-weight:900;line-height:9.800vh;color:#fff}
+.bilu em.e{background:#2FA866}.bilu em.h{background:#D5402F}
+.bilu.cv{text-align:left;padding-left:30vh}
+#bvS{position:absolute;right:0;top:0;width:11.400vh;height:11.400vh;border-radius:50%;background:#0F1318;text-align:center;font-style:normal;font-weight:900;font-size:7vh;line-height:11vh;color:#F6C945}
+#bvS.az{color:#FF7A66;box-shadow:0 0 0 .8vh #D5402F}
+/* pano */
+.bilt{position:absolute;top:14vh;bottom:1.200vh;border-radius:2.600vh;box-shadow:0 1.200vh 3vh rgba(0,0,0,.45),inset 0 .4vh 0 rgba(255,255,255,.28)}
+.bilt.t0,.bile .t0,.bils .t0,.bill .t0{background:#2C6FC4}.bilt.t1,.bile .t1,.bils .t1,.bill .t1{background:#D33F31}.bilt.t2,.bile .t2,.bils .t2{background:#D0941A}
+.bilt.su{box-shadow:0 0 0 .8vh #F6C945,0 1.200vh 3vh rgba(0,0,0,.45)}
+.bilt.dis{opacity:.45}
+.bilb{position:relative;height:8vh;padding:0 2vh;white-space:nowrap;color:#fff}
+.bilb b{display:block;font-size:5.200vh;font-weight:900;line-height:8vh;padding-right:27vh;overflow:hidden;text-overflow:ellipsis}
+.bilb small{margin-left:1.400vh;font-size:3.100vh;font-weight:600}
+.bilb span{position:absolute;right:12vh;top:0;font-size:4.300vh;font-weight:700;line-height:8.200vh}
+.bilb strong{position:absolute;right:1vh;top:1vh;min-width:8vh;height:6.400vh;border-radius:1.600vh;background:#F5F0E4;color:#1E242C;text-align:center;font-size:5.400vh;font-weight:900;line-height:6vh}
+.bily{position:absolute;left:0;right:0;top:8vh;bottom:0}
+.bilk{position:absolute;border-radius:1.300vh;box-shadow:inset 0 .4vh 1vh rgba(0,0,0,.5);-webkit-perspective:60vh;perspective:60vh}
+.t0 .bilk{background:#173F75}.t1 .bilk{background:#7E1E15}.t2 .bilk{background:#7C5608}
+.bilk>div{position:absolute;left:0;top:0;right:0;bottom:0;border-radius:1.300vh;background:#F5F0E4;overflow:hidden;-webkit-transform-origin:50% 100%;transform-origin:50% 100%;-webkit-transition:-webkit-transform .36s cubic-bezier(.5,0,.8,.6),opacity .1s .28s;transition:transform .36s cubic-bezier(.5,0,.8,.6),opacity .1s .28s}
+.bilk.kp>div{opacity:0;-webkit-transform:rotateX(-96deg);transform:rotateX(-96deg)}
+.bilk img{position:absolute;left:.4vh;top:.4vh;right:.4vh;width:calc(100% - .8vh);height:calc(100% - 4.400vh);border-radius:1vh;object-fit:cover;object-position:50% 36%}
+.bilk b{position:absolute;left:0;right:0;bottom:0;height:4vh;text-align:center;font-size:3.300vh;font-weight:800;line-height:3.700vh;color:#1E242C;white-space:nowrap}
+.k36 .bilk b{font-size:2.700vh;height:3.400vh;line-height:3.100vh}.k36 .bilk img{height:calc(100% - 3.800vh)}
+.x3.k36 .bilk b{font-size:2.250vh}
+.k16 .bilk b{font-size:3.800vh;height:4.600vh;line-height:4.200vh}.k16 .bilk img{height:calc(100% - 5vh)}
+.t0 .bilk img,.bile .t0 i,.bill .bilyz i{background:#7FA3B5;background:-webkit-radial-gradient(50% 35%,circle,#A9C6D6,#5D8499);background:radial-gradient(circle at 50% 35%,#A9C6D6,#5D8499)}
+.t1 .bilk img,.bile .t1 i,.bilp.th i,.bill .bilyz i:nth-child(2n){background:#C4AB87;background:-webkit-radial-gradient(50% 35%,circle,#E3D1B4,#A98763);background:radial-gradient(circle at 50% 35%,#E3D1B4,#A98763)}
+.t2 .bilk img,.bile .t2 i{background:#94AE95;background:-webkit-radial-gradient(50% 35%,circle,#BFD2B7,#6C8E77);background:radial-gradient(circle at 50% 35%,#BFD2B7,#6C8E77)}
+/* perde: soru ve cevap ortada */
+.bilp{position:absolute;left:0;top:0;right:0;bottom:0;z-index:5;text-align:center;overflow:hidden}
+.bilp>div{position:absolute;left:50%;top:52%;min-width:50vh;max-width:90vw;padding:4vh 9vh 5vh;border-radius:4vh;background:#F5F0E4;color:#1E242C;box-shadow:0 2vh 9vh rgba(0,0,0,.75);-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%);-webkit-animation:bilC .25s;animation:bilC .25s}
+.bilp b{display:block;font-size:17vh;font-weight:900;line-height:1.08;white-space:nowrap}
+.bilp span{display:block;font-size:7.500vh;font-weight:800;line-height:1.12}
+.bilp.e>div{background:#2FA866;color:#fff}.bilp.h>div{background:#D5402F;color:#fff}
+.bilp.h b{font-size:15vh}
+.bilp.th{background:rgba(12,15,19,.66)}
+.bilp.th>div{padding:3vh 6vh 4vh}
+.bilp.th i,.bile i{display:block;width:44vh;height:44vh;margin:0 auto 1.500vh;border-radius:3vh;overflow:hidden}
+.bilp.th img,.bile img{display:block;width:100%;height:100%}
+.bilp.th span{font-size:5vh;color:#5B6675}.bilp.th b{font-size:10vh}
+.bilp.th em{display:block;margin:1.500vh auto 0;padding:.6vh 4vh 1.400vh;border-radius:2.400vh;font-style:normal;font-size:8vh;font-weight:900;line-height:1.1;color:#fff;background:#D5402F;-webkit-animation:bilD .3s 1s both;animation:bilD .3s 1s both}
+.bilp.th.d em{background:#2FA866}
+.bilp.git{opacity:0;-webkit-transition:opacity .24s;transition:opacity .24s}
+.bilp>.kf{position:absolute;top:-4vh;width:1.700vh;height:2.800vh;-webkit-animation:okvF 3s linear both;animation:okvF 3s linear both}
+@-webkit-keyframes bilC{from{opacity:0;-webkit-transform:translate(-50%,-50%) scale(.6)}}
+@keyframes bilC{from{opacity:0;transform:translate(-50%,-50%) scale(.6)}}
+@-webkit-keyframes bilD{from{opacity:0;-webkit-transform:scale(2)}}
+@keyframes bilD{from{opacity:0;transform:scale(2)}}
+/* el sonu, bekleme, sonuç */
+.bile{position:absolute;left:0;top:0;right:0;bottom:0;background:rgba(18,22,27,.93);text-align:center}
+.bile h1,.bils h1{padding-top:5vh;font-size:11vh;font-weight:900;line-height:1.05;letter-spacing:-.01em}
+.bile>div,.bils>div{margin-top:4vh;font-size:0}
+.bile section{display:inline-block;position:relative;vertical-align:top;width:58vh;margin:0 2.500vh;padding:3vh 2vh 3vh;border-radius:4vh;color:#fff}
+.bile section.kz{box-shadow:0 0 0 1vh #F6C945}
+.bile .n3 section{width:52vh;margin:0 1.200vh}
+.bile b{display:block;font-size:8.500vh;font-weight:900;line-height:1.05}.bile span{display:block;font-size:4.500vh;font-weight:700;line-height:1.2;white-space:nowrap}
+.bile strong{position:absolute;right:2vh;top:2vh;min-width:11vh;height:11vh;border-radius:2.400vh;background:#F5F0E4;color:#1E242C;font-size:9vh;font-weight:900;line-height:10.400vh}
+.bill{position:absolute;left:4vw;right:4vw;top:5vh;bottom:3vh}
+.bill h1{font-size:17vh;font-weight:900;line-height:1;letter-spacing:-.03em;color:#F6C945;white-space:nowrap}
+.bill>p{margin-top:1vh;font-size:5vh;color:#C3CCD8}
+.bill section{float:left;width:44.700vw;min-height:36vh;margin-top:3vh;padding:2vh 3vh 2.500vh;border-radius:3vh;color:#fff}
+.bill .t1{margin-left:2.500vw}.bill .tkb{width:92vw;min-height:24vh;background:rgba(0,0,0,.28)}
+.bill .tkb li{display:inline-block;margin-right:4vw}
+.bill h2{font-size:5vh;font-weight:900;margin-bottom:.6vh}.bill li{display:inline-block;margin-right:3vw;font-size:6vh;font-weight:800;line-height:1.24}
+.bilyz{position:absolute;left:0;right:0;bottom:0;font-size:0;white-space:nowrap}
+.bilyz i{display:inline-block;width:10.800vw;height:10.800vw;margin-right:.8vw;border-radius:2vh;overflow:hidden}.bilyz i:last-child{margin-right:0}.bilyz img{width:100%;height:100%}
+.bils{position:absolute;left:8vw;right:8vw;top:3vh;text-align:center}
+.bils section{display:inline-block;vertical-align:top;width:40vw;min-height:54vh;margin:0 .8vw;padding:3vh;border-radius:4vh;color:#fff}.bils .n3 section{width:26vw}
+.bils section b{display:block;font-size:7vh;font-weight:900;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bils section strong{display:block;font-size:28vh;font-weight:900;line-height:1.05}.bils section p{font-size:4.600vh;font-weight:700;line-height:1.15}
+.bils ol{margin-top:4vh;text-align:left}
+.bils li{position:relative;height:11vh;margin-bottom:1.400vh;padding:0 3vh;border-radius:2.200vh;background:rgba(255,255,255,.1);font-size:6.500vh;line-height:10.600vh;white-space:nowrap}
+.bils li.kz{background:#F6C945;color:#1E242C}.bils em{display:inline-block;width:7vh;font-style:normal;font-weight:900}.bils li strong{position:absolute;right:3vh;font-weight:900}
+.bilm{position:absolute;z-index:7;left:50%;top:2.500vh;max-width:70vw;padding:1.400vh 3.500vh;border-radius:3vh;background:#F5F0E4;color:#1E242C;font-size:5.500vh;white-space:nowrap;box-shadow:0 1vh 4vh rgba(0,0,0,.5);-webkit-transform:translateX(-50%);transform:translateX(-50%);-webkit-animation:pat .3s}
