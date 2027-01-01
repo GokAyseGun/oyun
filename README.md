@@ -5,8 +5,8 @@ Aile ve arkadaşlarla telefonda ve televizyonda oynanan oyunlar. Adres: https://
 ## Düzen
 
 - `index.html`, `ortak/cati.*`: çatı. Logo açılışı, oyun kutuları, şifre, masalar, kodla katılma.
-- `ortak/`: bütün oyunların kullandığı motor. `ortak.js` (kayıt, sunucu, ses, TV eşleşmesi, oyunlar arası geçiş), `baglanti.js` (anlık bağlantı), `piyon.js`, `logo3b.js`, `taban.css`, `oyunlar.js` (oyun listesi).
-- `monopoly/`, `tombala/`: her oyunun telefon sayfası. Birbirini bilmezler. `monopoly/masa.html` gerçek tahtada oynarken kasa ve zardır.
+- `ortak/`: bütün oyunların kullandığı motor. `ortak.js` (kayıt, sunucu, ses, TV eşleşmesi, oyunlar arası geçiş), `baglanti.js` (anlık bağlantı), `piyon.js`, `logo3b.js`, `zar3b.js` ve `elzar.js` (üç boyutlu zar, TV'ye fırlatma), `taban.css`, `oyunlar.js` (oyun listesi).
+- `monopoly/`, `tombala/`, `tavla/`: her oyunun telefon sayfası. Birbirini bilmezler. `monopoly/masa.html` gerçek tahtada oynarken kasa ve zardır.
 - `tv/`: televizyon. `kaynak/` elle yazılır, `cati.js`, `monopoly.js`, `tombala.js` `node tv/yap.js` ile üretilir.
 - `sunucu/`: Supabase uç fonksiyonu `gg-oyun`. `cekirdek.js` masaları, şifreyi ve bağlantıyı yürütür, oyun kuralı bilmez. Her oyunun kuralı kendi dosyasındadır. Tablolar `sema.sql` içindedir.
 - `deneme/`: bilgisayarda denemeler. Oyunda kullanılmaz.
@@ -25,4 +25,6 @@ Sayfalar değişince `?v=` ve `sw.js` içindeki `SURUM` artar. Telefon ile sunuc
 
 ## Deneme
 
-`npm install`, sonra `npm run dene` bütün oyunların kurallarını sunucusuz dener. Tarayıcılı denemeler: `node deneme/cati.js` (çatı ve ekranlar), `node deneme/gece.js 80` (TV ve iki telefonla bütün bir akşam), `node deneme/kasa.js` (gerçek tahta). Resimler `deneme/` altına düşer, depoya girmez.
+`npm install`, sonra `npm run dene` bütün oyunların kurallarını sunucusuz dener. Tarayıcılı denemeler: `node deneme/cati.js` (çatı ve ekranlar), `node deneme/gece.js 80` (TV ve iki telefonla bütün bir akşam), `node deneme/kasa.js` (gerçek tahta), `node deneme/tavla.js` ve `tavla2.js`. Resimler `deneme/` altına düşer, depoya girmez.
+
+Tavlada `motor.js` kuralları telefon, TV ve sunucu için ortaktır. `tavla/uret/` tahta dokusunu ve zar yollarını üretir; `sunucu/tavla-zeka.js` bilgisayar oyuncunun öğrenilmiş ağırlıklarıdır.

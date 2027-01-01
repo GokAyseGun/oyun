@@ -1,0 +1,27 @@
+// Tavla: kural ve sunucu benzetimi. Bütün ayarlar, turnuva, kalkma, kopma, katlama
+require('./yukle');const A=require('assert');let an=1.8e12;const depo=require('./on_depo')(()=>an);const yayin=[];const S=CEKIRDEK.kur(depo,async(k,o,v)=>{yayin.push([o,v]);},()=>an),M=TAVLA;const q=(b,ip='a')=>S({sr:1e9,...b},ip);const say={mac:0,el:0,mars:0,gele:0,katla:0,ret:0,pes:0,tik:0,git:0,turnuva:0,yerine:0,esit:0};
+const rs=n=>Math.floor(Math.random()*n);
+(async()=>{await depo.ayarYaz({sifre:await CEKIRDEK.sifreOz('123456','t'),tuz:'t'});const c=(await q({is:'giris',sifre:'123456'})).cihaz;
+for(let n=0;n<+(process.argv[2]||70);n++){depo._.M.clear();const ins=1+n%5,hiz=['y','n','h'][n%3];const a=await q({is:'masaAc',oyun:'tavla',cihaz:c,ad:'Kurucu',piyon:1});A(a.ok,a.hata);const id=a.jeton.split('.')[0],m=()=>depo._.M.get(id),T=()=>m().veri,J={};const kod=(await q({is:'durum',jeton:a.jeton})).benim.kod;const noy=j=>m().kisi.findIndex(k=>k.ad===j);J.Kurucu=a.jeton;
+ for(let i=1;i<ins;i++){const r=await q({is:'katil',kod,ad:'O'+i,piyon:3},'x'+i);A(r.ok,r.hata);J['O'+i]=r.jeton;}for(let i=0;i<(ins===1?1+n%3:n%2);i++)A((await q({is:'tavla',jeton:a.jeton,h:{t:'bot',sev:1+rs(2)}})).ok);
+ const K=h=>q({is:'tavla',jeton:a.jeton,h});A((await K({t:'ayar',ayar:{hiz,sureli:n%4===1,sn:30,hedef:[1,3,5][n%3],mars:n%5!==0,kup:n%2===0,vk:n%3!==0,tur:n%4>1?'t':'k'}})).ok);if(m().kisi.length<2)A((await K({t:'bot'})).ok);
+ if(J.O1)A(!(await q({is:'tavla',jeton:J.O1,h:{t:'basla'}})).ok);const canli=async()=>{for(const j in J)if(noy(j)>=0&&!m().kisi[noy(j)].gitti)await q({is:'gor',jeton:J[j]});};
+ const macSay=T().ayar.tur==='t'&&m().kisi.length>2?m().kisi.length*(m().kisi.length-1)/2:2;let once=null;
+ for(let mc=0;mc<macSay;mc++){await canli();const b=await K({t:'basla'});A(b.ok,b.hata);let g=0;const yokK=ins>2&&n%7===3?'O1':null;
+  while(m().durum==='oyun'&&g++<6000){if(g%5===0)await canli();const s=T().S,D=s.o.map(no=>m().kisi.find(k=>k.no===no));for(let y=0;y<2;y++)A.equal(s.P[y].reduce((p,x)=>p+x,0),15);for(let i=1;i<25;i++)A(!(s.P[0][i]&&s.P[1][25-i]));
+   const bek=s.faz==='ilk'?[0,1].filter(y=>!s.ilk[y]):s.faz==='katla'?[1-s.sira]:[s.sira];const y=bek.find(y=>!D[y].bot);let oldu=false;an+=150;
+   if(s.faz==='elson'){const x=D.find(k=>!k.bot);if(hiz==='y'&&x){const r=await q({is:'tavla',jeton:J[x.ad],h:{t:'tamam',kn:T().kn}});A(r.ok,r.hata);oldu=true;}}
+   else if(y!==undefined&&!(D[y].ad===yokK)){const j=J[D[y].ad],kn=T().kn;let h;if(s.faz==='ilk')h={t:'zar'};else if(s.faz==='zar'){h={t:'zar'};if(T().ayar.kup&&Math.random()<.04&&s.kup.v<64&&s.kup.kim!==1-y&&s.sk[y]+s.kup.v<s.hedef){h={t:'katla'};say.katla++;}else if(Math.random()<.002){h={t:'pes'};say.pes++;}}else if(s.faz==='katla')h={t:'cevap',e:Math.random()<.7};else if(s.faz==='gele')h={t:'tamam'};else{const L=M.hepsi(s.P,y,s.z,T().ayar.vk);A(L.length);h={t:'oyna',L:Math.random()<.5?TAVLA_ZEKA.sec(s.P,y,s.z,T().ayar.vk,2,1):L[rs(L.length)].L};if(Math.random()<.02){const k=await q({is:'tavla',jeton:j,h:{t:'oyna',kn,L:h.L.slice(1)}});A(!k.ok,'eksik hamle geçti');}if(Math.random()<.02){const k=await q({is:'tavla',jeton:j,h:{t:'oyna',kn,L:[[24,1,23]]}});A(!k.ok);}
+     if(Math.random()<.02){const d=Object.keys(J).find(x=>x!==D[y].ad&&noy(x)>=0);if(d){const k=await q({is:'tavla',jeton:J[d],h});A(!k.ok,'başkası oynadı');}}}
+     if(Math.random()<.9||hiz==='y'||!T().ayar.sureli){const r=await q({is:'tavla',jeton:j,h:{...h,kn}});A(r.ok,r.hata+JSON.stringify(h));oldu=true;}}
+   if(y!==undefined&&D[y].ad===yokK){an+=36000;await canli2();if(!T().uyan&&m().durum==='oyun'&&T().S.faz!=='elson'){const r=await K({t:'yerine',kn:T().kn});A(r.ok,r.hata);say.yerine++;oldu=true;}}
+   async function canli2(){for(const j in J)if(j!==yokK&&noy(j)>=0&&!m().kisi[noy(j)].gitti)await q({is:'gor',jeton:J[j]});}
+   if(!oldu&&m().durum==='oyun'){const u=T().uyan;A(u,'uyanış yok '+JSON.stringify([n,hiz,T().S.faz,y,D.map(x=>x.ad)]));an=Math.max(an,u+50);if(yokK)await canli2();else await canli();const r=await q({is:'tik',oyun:'tavla',jeton:a.jeton});A(r.ok,r.hata);if(!r.ayni)say.tik++;}
+   if(ins>3&&mc===1&&g===40&&n%2===0){const k=D.find(x=>!x.bot&&!x.ev);if(k){const r=await q({is:'tavla',jeton:J[k.ad],h:{t:'git'}});A(r.ok,r.hata);delete J[k.ad];say.git++;A.equal(m().durum,'son');}}
+  }
+  A(g<6000,'tıkandı');A.equal(m().durum,'son');say.mac++;const R=T().sonuc;if(!R.hukmen)A(R.sk[R.kim]>=T().S.hedef);if(T().fik){if(R.sampiyon>=0){say.turnuva++;A(!R.sonra);const gr=await q({is:'durum',jeton:a.jeton});A(gr.fik.every(f=>f.sk||f.o.includes(-1)||f.o.some(i=>gr.kisi[i].gitti)));break;}A(R.sonra);}else if(T().sr.length>2&&!R.hukmen){A.equal(R.sonra[0],R.o[R.kim]);A(R.sonra[1]!==R.o[1-R.kim]);}once=R;
+ }
+ const d=await K({t:'bitir'});A(d.ok,d.hata);A((await K({t:'lobi'})).ok);A.equal(m().durum,'lobi');const gc=await q({is:'oyunDegis',jeton:a.jeton,oyun:'tombala'});A(gc.ok,gc.hata);const g2=await q({is:'oyunDegis',jeton:a.jeton,oyun:'tavla'});A(g2.ok,g2.hata);A.equal(T().ayar.hedef,[1,3,5][n%3]);
+}
+for(const [o,v] of yayin)if(o==='d'&&v.oyun==='tavla')for(const x of v.A){if(x.t==='elson'){say.el++;say.mars+=x.mars;}if(x.t==='gele')say.gele++;if(x.t==='ret')say.ret++;if(x.t==='esit')say.esit++;if(x.t==='oyna')A(x.L.length);}
+const s=JSON.stringify(yayin.filter(x=>x[1].oyun==='tavla').slice(-1)[0]).length;console.log(say,'son yayın bayt',s);A(!JSON.stringify(yayin).includes('"h":"'));console.log('bitti');})().catch(e=>{console.error('HATA',e);process.exit(1);});

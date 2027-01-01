@@ -1,7 +1,7 @@
 // GG Oyun'un TV çatısı: logo, telefonla eşleşme, masaya bağlanma, ses çıkışı. Masada hangi oyun varsa onun TV dosyasını yükler.
 (function (g) {
   'use strict';
-  const SR = 1, SUNUCU = g.GG_SUNUCU || 'https://zfflnrerdevnflchscqe.supabase.co/functions/v1/gg-oyun?forceFunctionRegion=ap-south-1';
+  const SR = 1, DV = 2, SUNUCU = g.GG_SUNUCU || 'https://zfflnrerdevnflchscqe.supabase.co/functions/v1/gg-oyun?forceFunctionRegion=ap-south-1';
   const kac = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])), $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s)), el = h => { const t = document.createElement('div'); t.innerHTML = h.trim(); return t.firstChild; }, sil = e => { if (e && e.parentNode) e.parentNode.removeChild(e); };
   const oku = k => { try { return JSON.parse(localStorage.getItem('gg_tv_' + k)); } catch (e) { return null; } }, yaz = (k, v) => { try { v === null ? localStorage.removeItem('gg_tv_' + k) : localStorage.setItem('gg_tv_' + k, JSON.stringify(v)); } catch (e) { void e; } };
   let izle = null, ekr = 'basla', ofs = 0, eslik = null, kalp = 0, baslaBak = 0, bosSay = 0, oy = null, oyAd = null, bagli = false;
@@ -33,13 +33,13 @@
 
   /* ---------- masa ---------- */
   function oyunKapat() { if (oy) { try { oy.kapat(); } catch (e) { console.warn('kapat', e); } } oy = oyAd = null; T.sahne.innerHTML = ''; }
-  const YUK = {}; function yukle(ad) { return YUK[ad] || (YUK[ad] = new Promise((ok, x) => { const s = document.createElement('script'); s.src = 'tv/' + ad + '.js?v=' + SR; s.onload = ok; s.onerror = () => { delete YUK[ad]; sil(s); x(new Error(ad + ' inmedi')); }; document.body.appendChild(s); })); }
+  const YUK = {}; function yukle(ad) { return YUK[ad] || (YUK[ad] = new Promise((ok, x) => { const s = document.createElement('script'); s.src = 'tv/' + ad + '.js?v=' + DV; s.onload = ok; s.onerror = () => { delete YUK[ad]; sil(s); x(new Error(ad + ' inmedi')); }; document.body.appendChild(s); })); }
   async function baglan() { bekle('Masa geliyor'); bosSay = 0; await tazele(); }
   let tazeleniyor = null; function tazele() { return tazeleniyor || (tazeleniyor = (async () => { const z = izle; try {
     const c = await iste({ is: 'durum', izle }); if (izle !== z) return; if (!c) { setTimeout(() => { if (z && izle === z) tazele(); }, 3000); return; } if (c.hata) return kodEkr();
     if (!c.ayar.tv) { if (oy || ++bosSay > 8) return kodEkr(); setTimeout(() => { if (izle === z) tazele(); }, 1500); return; }
     g.BAGM.ac(c.konu, olay); bagli = true; if (!kalp) { let n = 0; kalp = setInterval(() => { bildir(); if (++n % 4 === 0) nabiz(); }, 4000); }
-    if (!oy || oyAd !== c.oyun) { const o = g.oyunBul(c.oyun); oyunKapat(); bekle(o ? kac(o.ad) + ' hazırlanıyor' : 'Oyun hazırlanıyor'); await uyu(60); try { await yukle(c.oyun); } catch (e) { setTimeout(() => { if (izle === z) tazele(); }, 3000); return; } if (izle !== z) return; if (!g.TV_OYUN[c.oyun]) { location.reload(); return; } oy = g.TV_OYUN[c.oyun](T); oyAd = c.oyun; }
+    if (!oy || oyAd !== c.oyun) { const o = g.oyunBul(c.oyun); if (!o && oku('yn') !== c.oyun) { yaz('yn', c.oyun); location.reload(); return; } yaz('yn', null); oyunKapat(); bekle(o ? kac(o.ad) + ' hazırlanıyor' : 'Oyun hazırlanıyor'); await uyu(60); try { await yukle(c.oyun); } catch (e) { setTimeout(() => { if (izle === z) tazele(); }, 3000); return; } if (izle !== z) return; if (!g.TV_OYUN[c.oyun]) { location.reload(); return; } oy = g.TV_OYUN[c.oyun](T); oyAd = c.oyun; }
     await oy.yerlestir(c); bildir();
   } catch (e) { console.warn('adım tazele', e); setTimeout(() => { if (z && izle === z) tazele(); }, 4000); } finally { tazeleniyor = null; } })()); }
   function olay(t, v) {
