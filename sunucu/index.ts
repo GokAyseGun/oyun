@@ -9,6 +9,9 @@ import 'https://cdn.jsdelivr.net/gh/GokAyseGun/oyun@SURUM/sunucu/tombala.js';
 import 'https://cdn.jsdelivr.net/gh/GokAyseGun/oyun@SURUM/tavla/motor.js';
 import 'https://cdn.jsdelivr.net/gh/GokAyseGun/oyun@SURUM/sunucu/tavla-zeka.js';
 import 'https://cdn.jsdelivr.net/gh/GokAyseGun/oyun@SURUM/sunucu/tavla.js';
+import 'https://cdn.jsdelivr.net/gh/GokAyseGun/oyun@SURUM/okey/motor.js';
+import 'https://cdn.jsdelivr.net/gh/GokAyseGun/oyun@SURUM/sunucu/okey-zeka.js';
+import 'https://cdn.jsdelivr.net/gh/GokAyseGun/oyun@SURUM/sunucu/okey.js';
 import 'https://cdn.jsdelivr.net/gh/GokAyseGun/oyun@SURUM/sunucu/depo.js';
 
 const g = globalThis as any;

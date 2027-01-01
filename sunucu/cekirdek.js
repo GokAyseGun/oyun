@@ -75,7 +75,7 @@
         const k = await kisiBul(b.jeton), O = Object.hasOwn(OY, String(b.oyun)) && OY[b.oyun]; sart(O, 'Oyunu seç');
         const { G, r } = await islem(k.bul, async (r, T) => {
           evSahibi(r, k.sira(r)); sart(T.oyun !== b.oyun, 'Zaten bu oyundasınız'); sart(oyunu(r).bosMu(r), 'Önce süren oyunu bitir');
-          const L = r.kisi.map((x, i) => ({ x, i })).filter(q => !q.x.gitti); while (L.length > O.EN && L.some(q => q.x.bot)) L.splice(L.map(q => !!q.x.bot).lastIndexOf(true), 1); sart(L.length <= O.EN, `Bu oyun en çok ${O.EN} kişilik, önce ${L.length - O.EN} kişi masadan kalkmalı`);
+          const L = r.kisi.map((x, i) => ({ x, i })).filter(q => !q.x.gitti && !q.x.oto && !(O.botsuz && q.x.bot)); while (L.length > O.EN && L.some(q => q.x.bot)) L.splice(L.map(q => !!q.x.bot).lastIndexOf(true), 1); sart(L.length <= O.EN, `Bu oyun en çok ${O.EN} kişilik, önce ${L.length - O.EN} kişi masadan kalkmalı`);
           const ayarlar = { ...(T.ayarlar || {}), [T.oyun]: T.ayar }, gor = r.gor; r.veri = { oyun: b.oyun, ...O.veri(), ayarlar }; if (ayarlar[b.oyun]) Object.assign(r.veri.ayar, ayarlar[b.oyun]); r.veri.ayar.tv = T.ayar.tv ? 1 : 0; r.veri.ayar.hiz = T.ayar.hiz; r.veri.adim = [];
           r.kisi = []; r.gor = {}; L.forEach((q, n) => { const y = O.kisi(r, { ad: q.x.ad, piyon: q.x.piyon, pul: q.x.pul, ev: q.x.ev, bot: q.x.bot }); if (q.x.h) y.h = q.x.h; r.kisi.push(y); if (gor[q.i]) r.gor[n] = gor[q.i]; }); r.durum = 'lobi'; await depo.gorKur(r.id, r.gor);
         }); void r; return G;

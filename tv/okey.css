@@ -1,0 +1,77 @@
+/* Okeyin TV görünümü. Eski TV tarayıcıları için ızgara ve boşluk (gap) kullanılmaz; taşın ölçüsü yazı boyudur */
+.e-okey #pano{display:none}
+.okv{position:absolute;left:0;top:0;right:0;bottom:0;overflow:hidden;background:#123845;background:-webkit-radial-gradient(34% 46%,ellipse farthest-corner,#235D70 0,#133F4E 52%,#0A2732 100%);background:radial-gradient(ellipse farthest-corner at 34% 46%,#235D70 0,#133F4E 52%,#0A2732 100%);color:#F4E9CF}
+#okC{position:absolute;left:0;top:0;width:68vw;height:100vh}
+.okT{position:relative;display:inline-block;width:1em;height:1.36em;margin:0 .05em;border-radius:.13em;background:#F7EDD5;vertical-align:middle;text-align:center;font-style:normal;box-shadow:0 .07em 0 #CDBB94,0 .12em .2em rgba(5,20,26,.5)}
+.okT b{display:block;padding-top:.1em;font-size:.72em;font-weight:900;line-height:1;letter-spacing:-.05em}
+.okT svg{display:block;width:.34em;height:.34em;margin:.02em auto 0}
+.okT.sh svg{width:.56em;height:.56em;margin-top:.16em}
+.okT.sh b{font-size:.38em;padding-top:.08em}
+.okT.ok{background:#F8D670;box-shadow:0 .07em 0 #B5831B,0 .12em .2em rgba(5,20,26,.5)}
+.okn{position:absolute;z-index:2;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%);max-width:24vw;padding:.7vh 2vh 1vh;border-radius:1.800vh;background:rgba(6,32,42,.82);font-size:4.200vh;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.okn b{font-weight:900}
+.okn.su{background:#E8B030;color:#14323D}
+#okN0{left:34vw;top:95vh}#okN1{left:52.500vw;top:49vh}#okN2{left:34vw;top:5vh}#okN3{left:15.500vw;top:49vh}
+#okR{position:absolute;left:69vw;right:2.400vw;top:0;bottom:0}
+#okR>div{position:absolute;left:0;right:0}
+#okB{top:4vh;font-size:7vh;font-weight:900;line-height:1.05}
+#okB small{display:block;font-size:4vh;font-weight:600;color:#E8B030}
+#okO{top:15.500vh;height:17vh;font-size:11vh;white-space:nowrap}
+#okO b{display:inline-block;margin-left:2vh;vertical-align:middle;font-size:6vh;font-weight:900}
+#okO .okT b{display:block;margin:0;font-size:.72em}
+#okO small{position:absolute;left:14.500vh;top:12.500vh;font-size:4.200vh;color:#BFE2F0}
+#okO b{position:relative;top:-2.500vh}#okO .okT b{top:0}
+#okK{top:35vh}
+.okvk{position:relative;height:11.400vh;margin-bottom:1.400vh;padding:0 12vh 0 2.400vh;border-radius:2.200vh;background:rgba(5,28,37,.55);overflow:hidden}
+.okvk b{display:block;font-size:6vh;font-weight:900;line-height:11vh;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.okvk small{position:absolute;left:2.400vh;bottom:.6vh;font-size:3.400vh;color:#BFE2F0}
+.okvk strong{position:absolute;right:2.400vh;top:0;font-size:8.500vh;font-weight:900;line-height:11vh}
+.okvk.iki{height:23vh;padding-top:2.600vh}
+.okvk.iki b{line-height:8.500vh}
+.okvk.iki strong{font-size:13vh;line-height:22vh}
+.okvk.su{background:#E8B030;color:#14323D}
+.okvk.su small{color:#4D3A06}
+#okD{bottom:2.500vh;height:10vh;display:table;width:100%}
+#okD p{display:table-cell;vertical-align:middle;font-size:4.800vh;font-weight:700;line-height:1.1;color:#F4E9CF}
+#okL{position:absolute;left:0;bottom:0;height:1.200vh;width:0;background:#E8B030;-webkit-transition:width .5s linear;transition:width .5s linear}
+#okL.az{background:#E2402F}
+/* perde */
+.okvp{position:absolute;left:0;top:0;right:0;bottom:0;z-index:5;background:rgba(5,26,35,.62);text-align:center;overflow:hidden}
+.okvp>div{position:absolute;left:50%;top:50%;min-width:52vh;max-width:88vw;padding:5vh 8vh 5.500vh;border-radius:4vh;background:#F4E9CF;color:#14323D;box-shadow:0 2vh 7vh rgba(3,18,26,.7);-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%);-webkit-animation:okvC .36s;animation:okvC .36s}
+.okvp.az{right:31vw;background:none}
+.okvp.az>div{max-width:64vw}
+.okvp.bn>div{background:#E8B030}
+.okvp>div>b{display:block;font-size:10vh;font-weight:900;line-height:1.08;white-space:nowrap}
+.okvp>div>b.by{font-size:12vh}
+.okvp span{display:block;margin-top:1vh;font-size:5.500vh;font-weight:600}
+.okvp strong{display:block;margin-top:1.500vh;font-size:12vh;font-weight:900;line-height:1}
+.okvp .bt{font-size:15vh;margin-bottom:2.500vh;line-height:1}
+.okvp.git{opacity:0;-webkit-transition:opacity .25s;transition:opacity .25s}
+.okvp>.kf{position:absolute;top:-4vh;width:1.700vh;height:2.800vh;-webkit-animation:okvF 3s linear both;animation:okvF 3s linear both}
+.okvp.el{right:31vw;background:rgba(5,26,35,.5)}
+.okvp.el>div{width:64vw;max-width:64vw;padding:4vh 2vw 4.500vh;background:#14505F;color:#F4E9CF}
+.okvp .pr{margin:3.500vh 0 0;padding:3vh 1vw 2vh;border-radius:2.500vh;background:#C08A45 url(../okey/istaka.webp);background-size:auto 30vh;font-size:8.600vh;line-height:1.5}
+.okvp .pr em{display:inline-block;margin:0 1.300vw 1.500vh;white-space:nowrap}
+.okvp .sn{margin-top:3vh;font-size:7.500vh;line-height:1}
+.okvp .sn small{margin-left:2vh;font-size:4.800vh;vertical-align:middle}
+@-webkit-keyframes okvC{from{opacity:0;-webkit-transform:translate(-50%,-50%) scale(.6)}}
+@keyframes okvC{from{opacity:0;transform:translate(-50%,-50%) scale(.6)}}
+@-webkit-keyframes okvF{to{-webkit-transform:translateY(112vh) rotate(900deg)}}
+@keyframes okvF{to{transform:translateY(112vh) rotate(900deg)}}
+/* bekleme ve sonuç */
+.o-lobi #okR,.o-son #okR,.o-bitti #okR,.o-lobi .okn,.o-son .okn,.o-bitti .okn{display:none}
+.okvl{position:absolute;left:69.500vw;right:2vw;top:7vh}
+.okv h1{font-size:13vh;font-weight:900;line-height:1;letter-spacing:-.02em}
+.okvl p{margin:1.500vh 0 3.500vh;font-size:5vh;line-height:1.15;color:#BFE2F0}
+.okvl h2{margin:1.500vh 0 .5vh;font-size:4.600vh;font-weight:800;color:#E8B030}
+.okvl li{height:10vh;font-size:7vh;line-height:10vh;white-space:nowrap;overflow:hidden}
+.okvl b{font-weight:900}
+.okvl .bs{font-weight:500;color:#9CC8D6}
+.okvs{position:absolute;left:0;top:0;right:0;bottom:0;padding:8vh 18vw 0;background:rgba(7,32,42,.88)}
+.okvs h1{font-size:10vh;text-align:center;margin-bottom:5vh}
+.okvs li{position:relative;height:11.500vh;margin-bottom:1.400vh;padding:0 3vh;border-radius:2.200vh;background:rgba(255,255,255,.09);font-size:6.500vh;line-height:11vh;white-space:nowrap}
+.okvs li.kz{background:#E8B030;color:#14323D}
+.okvs em{display:inline-block;width:7vh;font-style:normal;font-weight:900}
+.okvs b{font-weight:900}
+.okvs strong{position:absolute;right:3vh;font-weight:900}
+.okvb{position:absolute;z-index:7;left:34vw;top:3vh;max-width:60vw;padding:1.600vh 3.500vh;border-radius:3vh;background:#F4E9CF;color:#14323D;font-size:5.500vh;white-space:nowrap;-webkit-transform:translateX(-50%);transform:translateX(-50%);-webkit-animation:pat .3s;animation:pat .3s}

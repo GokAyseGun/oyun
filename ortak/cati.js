@@ -37,8 +37,8 @@
     $('.oEkran').innerHTML = ust + `${c.masa.length ? '<h2 class="cB">Kayıtlı masaların</h2>' : ''}${c.masa.map(m => { const q = g.oyunBul(m.oyun); return `<article class="oMasa"><div><b>${q ? kac(q.ad) : 'Oyun'}${m.harita ? `, ${CH[m.harita] || ''}` : ''}</b><span class="d-${m.durum}">${bilgi(m)}</span><p>${m.kisi.map(kac).join(', ')}</p><small>${new Date(m.an).toLocaleString('tr-TR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}</small></div><div class="oIki"><button class="oDug" data-on="masaGir" data-v="${m.id}">Aç</button><button class="oDug sade" data-on="masaSil" data-v="${m.id}">Sil</button></div></article>`; }).join('')}
       <div class="oIki"><button class="oDug sade" data-on="sifreE">Şifreyi değiştir</button><button class="oDug sade" data-on="cihazCik">Bu telefondan çık</button></div></div>`;
   }
-  // Tavlada pul rengi, öbür oyunlarda piyon seçilir
-  let pul = 0; const secim = (o, dolu) => o && o.secim === 'pul' ? (() => { if (dolu && dolu.includes(pul)) pul = g.PUL.findIndex((p, n) => !dolu.includes(n)); return `<b class="oEt">Pul rengin</b>${A.pulIzgara(pul, dolu)}`; })() : `<b class="oEt">Piyonun</b>${A.pyIzgara(sec)}`;
+  // Tavlada pul rengi, Monopoly ve tombalada piyon seçilir; okeyde yalnız ad vardır
+  let pul = 0; const secim = (o, dolu) => o && o.secim === 'yok' ? '' : o && o.secim === 'pul' ? (() => { if (dolu && dolu.includes(pul)) pul = g.PUL.findIndex((p, n) => !dolu.includes(n)); return `<b class="oEt">Pul rengin</b>${A.pulIzgara(pul, dolu)}`; })() : `<b class="oEt">Piyonun</b>${A.pyIzgara(sec)}`;
   // Kod yazılınca hangi oyunun masası olduğu sorulur, seçim ona göre çıkar
   let bakK = ''; async function kodBak(n) { if (n === bakK) return; bakK = n; const y = $('.oSc'); if (y) y.innerHTML = ''; if (n.length !== 6) return; const c = await iste({ is: 'kodBak', kod: n }); if (bakK !== n || E.e !== 'katil') return; const o = c && g.oyunBul(c.oyun), z = $('.oSc'); if (!o || !z) return; z.innerHTML = `<p class="oNot">${kac(o.ad)} masası</p>${c.donus ? '' : secim(o, c.dolu)}`; }
   function kimlik(tur) {
