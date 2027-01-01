@@ -8,8 +8,14 @@ t(String.prototype,'padStart',function(n,c){var s=String(this);while(s.length<n)
     g.OYUNLAR = [
         { id: 'monopoly', ad: 'Monopoly', resim: 'monopoly/harita/kapak.webp', zemin: '#1E2C66', en: 6, tanit: 'İstanbul ya da Muğla tahtasında, 2–6 kişi', yan: [{ ad: 'Gerçek tahtada oyna', not: 'Kasa ve zar bu telefonda, tahta masada', yol: 'monopoly/masa.html' }] },
         { id: 'tombala', ad: 'Tombala', resim: 'tombala/kapak.webp', zemin: '#0F4535', en: 12, tanit: 'Torbadan taş çekilir, 2–12 kişi' },
-        { id: 'tavla', ad: 'Tavla', resim: 'tavla/kapak.webp', zemin: '#4A1722', en: 8, tanit: 'İki kişi oynar, kazanan masada kalır' }
+        { id: 'tavla', ad: 'Tavla', resim: 'tavla/kapak.webp', zemin: '#4A1722', en: 8, secim: 'pul', tanit: 'İki kişi oynar, kazanan masada kalır' }
     ];
+    g.PUL = [{ ad: 'Fildişi', c: '#E6D6B5', h: '#8C4D24', o: '#9E1A17' }, { ad: 'Siyah', c: '#22160F', h: '#CC9E55', o: '#E6E6E0' }, { ad: 'Kırmızı', c: '#B3211D', h: '#F0D9A8', o: '#F4EAD6' }, { ad: 'Lacivert', c: '#1F3F8F', h: '#E3C37A', o: '#F4EAD6' }, { ad: 'Yeşil', c: '#17704A', h: '#E3C37A', o: '#F4EAD6' }, { ad: 'Kehribar', c: '#DB8A12', h: '#6B2A0C', o: '#6B2A0C' }, { ad: 'Turkuaz', c: '#2BA6AD', h: '#F4EAD6', o: '#0D4A52' }, { ad: 'Mor', c: '#6C3390', h: '#E3C37A', o: '#F4EAD6' }];
+    g.pulResim = function (n, s) {
+        if (s === void 0) { s = ''; }
+        var p = g.PUL[n] || g.PUL[0];
+        return "<i class=\"pulR ".concat(s, "\" style=\"background:").concat(p.c, ";background:radial-gradient(closest-side,").concat(p.o, " 22%,").concat(p.c, " 25%,").concat(p.c, " 40%,").concat(p.h, " 43%,").concat(p.h, " 58%,").concat(p.c, " 61%)\"></i>");
+    };
     g.oyunBul = function (id) { return g.OYUNLAR.find(function (o) { return o.id === id; }) || null; };
 })(typeof globalThis !== 'undefined' ? globalThis : window);
 
@@ -387,7 +393,7 @@ var __generator = (this && this.__generator) || function (thisArg, body) {
 };
 (function (g) {
     'use strict';
-    var SR = 1, DV = 2, SUNUCU = g.GG_SUNUCU || 'https://zfflnrerdevnflchscqe.supabase.co/functions/v1/gg-oyun?forceFunctionRegion=ap-south-1';
+    var SR = 2, DV = 3, SUNUCU = g.GG_SUNUCU || 'https://zfflnrerdevnflchscqe.supabase.co/functions/v1/gg-oyun?forceFunctionRegion=ap-south-1';
     var kac = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]); }); }, $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return Array.from(document.querySelectorAll(s)); }, el = function (h) { var t = document.createElement('div'); t.innerHTML = h.trim(); return t.firstChild; }, sil = function (e) { if (e && e.parentNode)
         e.parentNode.removeChild(e); };
     var oku = function (k) { try {

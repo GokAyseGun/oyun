@@ -9,16 +9,17 @@
   function kur({ depo, simdiki, islem: cIslem, kisiBul, adKontrol, evSahibi, sahipsiz, kaydir }) {
     void depo; void simdiki; const islem = (bul, fn) => cIslem(bul, fn, 'tavla');
     const sirasi = (r, no) => r.kisi.findIndex(k => k.no === no), yok = (r, i, simdi) => !r.kisi[i] || !r.kisi[i].bot && simdi - (r.gor[i] || 0) > KOPUK, insanVar = (r, simdi) => r.kisi.some((k, i) => !k.bot && !k.gitti && simdi - (r.gor[i] || 0) < KIMSE);
-    const renkVer = r => { const D = r.kisi.map(k => k.renk); return Array.from({ length: 12 }, (_, i) => i).find(i => !D.includes(i)) || 0; };
-    const piyonVer = (r, p) => { const D = r.kisi.map(k => k.piyon); if (Number.isInteger(p) && p >= 0 && p < 8 && !D.includes(p)) return p; const b = [0, 1, 2, 3, 4, 5, 6, 7].find(x => !D.includes(x)); return b === undefined ? rs(8) : b; };
+    // Her oyuncunun pulu ayrı renktir. İstenen renk bir bilgisayardaysa ona başka renk verilir. Piyon yalnız öbür oyunlara geçince kullanılsın diye saklanır
+    const pulBos = r => [0, 1, 2, 3, 4, 5, 6, 7].find(x => !r.kisi.some(k => k.pul === x)) || 0, pulVer = (r, p, ben) => { if (!Number.isInteger(p) || p < 0 || p > 7) return pulBos(r); const s = r.kisi.find(k => k.pul === p && k !== ben); if (!s) return p; if (!s.bot) return pulBos(r); s.pul = undefined; s.pul = [0, 1, 2, 3, 4, 5, 6, 7].find(x => x !== p && !r.kisi.some(k => k.pul === x)) || 0; return p; };
+    const pulDuz = r => { r.kisi.forEach(k => { if (k.pul === undefined) k.pul = pulBos(r); }); return r; };
     const yeniKisi = (r, ad, ek) => { const T = r.veri, k = { no: T.no = (T.no || 0) + 1, ad, g: 0, mr: 0, av: 0, ...ek }; (T.sr = T.sr || []).push(k.no); return k; };
     const oynar = (r, k) => r.durum === 'oyun' ? r.veri.S.o.indexOf(k.no) : -1;
 
     function gorunum(r, simdi, A) {
-      const T = r.veri, S = T.S, ix = L => (L || []).map(n => sirasi(r, n)).filter(i => i >= 0);
+      pulDuz(r); const T = r.veri, S = T.S, ix = L => (L || []).map(n => sirasi(r, n)).filter(i => i >= 0);
       return { oyun: 'tavla', id: r.id, v: r.v, durum: r.durum, simdi, ayar: T.ayar, mac: T.mac || 0, kn: T.kn || 0, bas: T.bas || 0, uyan: T.uyan || 0, sy: sahipsiz(r, simdi), A: A || [], sira: ix(T.sr), sonuc: T.sonuc ? { ...T.sonuc, o: T.sonuc.o.map(n => sirasi(r, n)), sonra: T.sonuc.sonra ? T.sonuc.sonra.map(n => sirasi(r, n)) : null } : null,
         fik: T.fik ? T.fik.map(f => ({ o: f.o.map(n => sirasi(r, n)), sk: f.sk || null })) : null, fi: T.fi || 0,
-        kisi: r.kisi.map((k, i) => ({ ad: k.ad, piyon: k.piyon, renk: k.renk, ev: k.ev ? 1 : 0, bot: k.bot ? k.sev || 2 : 0, g: k.g, mr: k.mr, av: k.av, gitti: k.gitti ? 1 : 0, yok: !k.bot && simdi - (r.gor[i] || 0) > KOPUK ? 1 : 0 })),
+        kisi: r.kisi.map((k, i) => ({ ad: k.ad, pul: k.pul, ev: k.ev ? 1 : 0, bot: k.bot ? k.sev || 2 : 0, g: k.g, mr: k.mr, av: k.av, gitti: k.gitti ? 1 : 0, yok: !k.bot && simdi - (r.gor[i] || 0) > KOPUK ? 1 : 0 })),
         S: S ? { o: S.o.map(n => sirasi(r, n)), sk: S.sk, P: S.P, faz: S.faz, sira: S.sira, z: S.z, zn: S.zn, ilk: S.ilk, in: S.in || [0, 0], kup: S.kup, el: S.el, hedef: S.hedef, biter: S.biter || 0, sure: S.sure || 0, zs: S.zs } : null };
     }
     const benim = r => ({ kod: r.kod });
@@ -91,12 +92,12 @@
         const k = await kisiBul(b.jeton), h = b.h || {}, t = String(h.t); const { G, r: R } = await islem(k.bul, async (r, T, simdi) => {
           const i = k.sira(r), K = r.kisi[i], S = T.S; r.gor[i] = simdi;
           if (t === 'ad') { const ad = temiz(h.ad, 14); adKontrol(r, ad, i); K.ad = ad; return; }
-          if (t === 'piyon') { sart(Number.isInteger(h.p) && h.p >= 0 && h.p < 8, 'Resim seç'); K.piyon = h.p; return; }
+          if (t === 'pul') { sart(Number.isInteger(h.p) && h.p >= 0 && h.p < 8, 'Renk seç'); sart(!r.kisi.some(k => k !== K && !k.bot && k.pul === h.p), 'Bu renk alınmış'); K.pul = pulVer(r, h.p, K); return; }
           const ara = () => sart(r.durum !== 'oyun', 'Maç sürüyor');
           if (t === 'git') { sart(!K.ev, 'Masayı açan ayrılamaz, masayı silebilir'); await ayril(r, T, simdi, i); return; }
           if (t === 'cikar') { evSahibi(r, i); const p = r.kisi[h.i]; sart(p && !p.ev, 'Oyuncuyu seç'); await ayril(r, T, simdi, h.i); return; }
           if (t === 'ayar') { evSahibi(r, i); ayarAl(T, h.ayar, r.durum !== 'oyun'); if (r.durum === 'oyun') { const f = S.faz; if (h.ayar && (h.ayar.hiz || h.ayar.sureli !== undefined || h.ayar.sn) && f !== 'elson' && f !== 'gele') { const kn = T.kn; faz(T, simdi, f); T.kn = kn; } saat(r, T, simdi); } return; }
-          if (t === 'bot') { evSahibi(r, i); ara(); sart(r.kisi.length < EN, 'Masa dolu'); const D = r.kisi.map(x => x.ad), ad = ['Bilgisayar Efe', 'Bilgisayar Naz', 'Bilgisayar Can', 'Bilgisayar Ela', 'Bilgisayar Ege'].find(x => !D.includes(x)); sart(ad, 'En çok beş bilgisayar eklenir'); r.kisi.push(yeniKisi(r, ad, { bot: 1, sev: [1, 2, 3].includes(h.sev) ? h.sev : 2, piyon: piyonVer(r), renk: renkVer(r) })); tazeSonra(r, T); return; }
+          if (t === 'bot') { evSahibi(r, i); ara(); sart(r.kisi.length < EN, 'Masa dolu'); const D = r.kisi.map(x => x.ad), ad = ['Bilgisayar Efe', 'Bilgisayar Naz', 'Bilgisayar Can', 'Bilgisayar Ela', 'Bilgisayar Ege'].find(x => !D.includes(x)); sart(ad, 'En çok beş bilgisayar eklenir'); r.kisi.push(yeniKisi(r, ad, { bot: 1, sev: [1, 2, 3].includes(h.sev) ? h.sev : 2, pul: pulBos(r) })); tazeSonra(r, T); return; }
           if (t === 'sev') { evSahibi(r, i); const p = r.kisi[h.i]; sart(p && p.bot && [1, 2, 3].includes(h.sev), 'Bilgisayarı seç'); p.sev = h.sev; return; }
           // Sırada öne alma: ilk iki kişi masaya oturur
           if (t === 'one') { evSahibi(r, i); ara(); const p = r.kisi[h.i]; sart(p, 'Oyuncuyu seç'); const s = T.sr.indexOf(p.no); if (s > 0) { T.sr.splice(s, 1); T.sr.splice(s - 1, 0, p.no); } tazeSonra(r, T); return; }
@@ -133,10 +134,10 @@
     return {
       EN, ayarAl, is, tik, gorunum: (r, simdi) => gorunum(r, simdi),
       veri: () => ({ ayar: { hiz: 'n', tv: 0, sureli: 0, sn: 60, hedef: 5, mars: 1, kup: 0, vk: 1, tur: 'k' }, mac: 0, kn: 0, no: 0, sr: [] }),
-      kisi: (r, k) => yeniKisi(r, k.ad, { piyon: piyonVer(r, k.piyon), renk: renkVer(r), ...(k.ev ? { ev: 1 } : {}), ...(k.bot ? { bot: 1, sev: 2 } : {}) }),
-      once: () => null, yayin: (r, simdi, adim) => gorunum(r, simdi, adim), ek: (r, i) => i < 0 ? {} : { benim: benim(r) },
+      kisi: (r, k) => yeniKisi(r, k.ad, { ...(k.piyon === undefined ? {} : { piyon: k.piyon }), pul: pulVer(r, k.pul), ...(k.ev ? { ev: 1 } : {}), ...(k.bot ? { bot: 1, sev: 2 } : {}) }),
+      once: () => null, bilgi: r => ({ dolu: pulDuz(r).kisi.filter(k => !k.bot && !k.gitti).map(k => k.pul) }), yayin: (r, simdi, adim) => gorunum(r, simdi, adim), ek: (r, i) => i < 0 ? {} : { benim: benim(r) },
       // Maç sürerken gelen sıraya girer. Telefonu kapanan aynı adla yerine döner
-      katil(r, T, simdi, ad, b) { const ayni = (x, y) => x.toLocaleLowerCase('tr') === y.toLocaleLowerCase('tr'), i = ad ? r.kisi.findIndex(k => !k.bot && ayni(k.ad, ad)) : -1; if (i >= 0 && !r.kisi[i].ev && (r.kisi[i].gitti || simdi - (r.gor[i] || 0) > KOPUK)) { const k = r.kisi[i]; k.gitti = 0; if (!T.sr.includes(k.no)) T.sr.push(k.no); tazeSonra(r, T); return i; } sart(r.kisi.length < EN, 'Masa dolu'); adKontrol(r, ad); const n = r.kisi.push(yeniKisi(r, ad, { piyon: piyonVer(r, b.piyon), renk: renkVer(r) })) - 1; tazeSonra(r, T); return n; },
+      katil(r, T, simdi, ad, b) { const ayni = (x, y) => x.toLocaleLowerCase('tr') === y.toLocaleLowerCase('tr'), i = ad ? r.kisi.findIndex(k => !k.bot && ayni(k.ad, ad)) : -1; if (i >= 0 && !r.kisi[i].ev && (r.kisi[i].gitti || simdi - (r.gor[i] || 0) > KOPUK)) { const k = r.kisi[i]; k.gitti = 0; if (!T.sr.includes(k.no)) T.sr.push(k.no); tazeSonra(r, T); return i; } sart(r.kisi.length < EN, 'Masa dolu'); adKontrol(r, ad); const n = r.kisi.push(yeniKisi(r, ad, { ...(Number.isInteger(b.piyon) ? { piyon: b.piyon } : {}), pul: pulVer(r, b.pul) })) - 1; tazeSonra(r, T); return n; },
       bosMu: r => r.durum !== 'oyun'
     };
   }

@@ -324,7 +324,7 @@ var __read = (this && this.__read) || function (o, n) {
         yat(-XG + P, -XG + FS - P, -ZG + P, ZG - P, T);
         yat(XG - FS + P, XG - P, -ZG + P, ZG - P, T);
         yat(-BAR + P, BAR - P, -H - P, H + P, T);
-        var gx0 = .70, gx1 = 6.40, orta = H + (ZG - H) / 2, gz = .47, gy = .10;
+        var gx0 = -6.40, gx1 = -.70, orta = H + (ZG - H) / 2, gz = .47, gy = .10;
         var _loop_1 = function (s) {
             var z = function (a, b) { return s > 0 ? [a, b] : [-b, -a]; }, y = function (x0, x1, a, b, yy, k) { var r = z(a, b); yat(x0, x1, r[0], r[1], yy, k); };
             y(-XG + FS - P, gx0, H + P, ZG - P, T);
@@ -501,7 +501,7 @@ var __read = (this && this.__read) || function (o, n) {
             u[q] = b.charCodeAt(q);
         YOL = new Int16Array(u.buffer);
     } var m = g.TAVLA_YOL.m[no % g.TAVLA_YOL.m.length][i]; return { b: m[0] * 7, n: m[1], us: [0, 1, 2].map(function (e) { return m[2] >> 1 === e ? m[2] & 1 ? -1 : 1 : 0; }), vur: m[3] }; }
-    var RENK = [{ c: [.90, .84, .71], r: [.55, .30, .14], o: [.62, .10, .09] }, { c: [.135, .085, .065], r: [.80, .62, .33], o: [.90, .90, .88] }];
+    var rgb = function (h) { return [1, 3, 5].map(function (i) { return parseInt(h.slice(i, i + 2), 16) / 255; }); }, boya = function (n) { var p = g.PUL[n] || g.PUL[0]; return { n: n, c: rgb(p.c), r: rgb(p.h), o: rgb(p.o) }; };
     function kur(tuval, o) {
         var gl = tuval.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: false }) || tuval.getContext('experimental-webgl', { alpha: true, premultipliedAlpha: false });
         if (!gl)
@@ -616,11 +616,11 @@ var __read = (this && this.__read) || function (o, n) {
         for (var k = 0; k < 2; k++)
             for (var i = 0; i < 15; i++)
                 TAS.push({ k: k, h: 0, s: i, x: 0, y: 0, z: 0, a: 0, yr: 0 });
-        var hane = function (P) { return P < 7 ? [BAR + 6.5 - P, 1] : P < 13 ? [-BAR - (P - 6.5), 1] : P < 19 ? [-BAR - (18.5 - P), -1] : [BAR + P - 18.5, -1]; }, KAT = [[0, 5, 0], [5, 9, .5], [9, 12, 1], [12, 14, 1.5], [14, 15, 2]];
+        var hane = function (P) { return P < 7 ? [-BAR - 6.5 + P, 1] : P < 13 ? [BAR + P - 6.5, 1] : P < 19 ? [BAR + 18.5 - P, -1] : [-BAR - P + 18.5, -1]; }, KAT = [[0, 5, 0], [5, 9, .5], [9, 12, 1], [12, 14, 1.5], [14, 15, 2]];
         function yer(k, h, s) {
             var ben = k === bak, yn = ben ? 1 : -1;
             if (h === 0)
-                return { x: .92 + s * .366 + PK, y: .10 + PR, z: yn * (H + (ZG - H) / 2), a: 1, yr: .10 };
+                return { x: -(.92 + s * .366 + PK), y: .10 + PR, z: yn * (H + (ZG - H) / 2), a: 1, yr: .10 };
             var kt = KAT.findIndex(function (q) { return s < q[1]; }), q = KAT[kt], n = s - q[0] + q[2];
             if (h === 25) {
                 var kk = s > 3 ? s - 4 + .5 : s;
@@ -757,6 +757,9 @@ var __read = (this && this.__read) || function (o, n) {
         function birak(donsun) { if (!tut)
             return; var t = tut.t; tut = null; if (donsun)
             return git(t, t.h, t.s, 200, 0); }
+        var BOYA = [boya(0), boya(1)];
+        var renk = function (a, b) { if (BOYA[0].n === a && BOYA[1].n === b)
+            return; BOYA = [boya(a), boya(b)]; iste(); };
         var ZAR = [];
         function zarYeri(no, i, n, k, f, tek) { var y = yol(no, i), A = YOL, c = Math.min(y.n - 1, Math.max(0, f)), a = Math.floor(c), b = Math.min(y.n - 1, a + 1), u = c - a, q = y.b + a * 7, r = y.b + b * 7, v = function (j) { return mix(A[q + j], A[r + j], u) / 1000; }; var s = 0, d = []; for (var j = 3; j < 7; j++)
             s += A[q + j] * A[r + j]; for (var j = 3; j < 7; j++)
@@ -899,7 +902,7 @@ var __read = (this && this.__read) || function (o, n) {
             try {
                 for (var TAS_2 = __values(TAS), TAS_2_1 = TAS_2.next(); !TAS_2_1.done; TAS_2_1 = TAS_2.next()) {
                     var t = TAS_2_1.value;
-                    var c = RENK[t.k];
+                    var c = BOYA[t.k];
                     gl.uniform4f(U.u_c, c.c[0], c.c[1], c.c[2], 1);
                     gl.uniform3fv(U.u_c1, c.r);
                     gl.uniform3fv(U.u_c2, c.o);
@@ -971,7 +974,7 @@ var __read = (this && this.__read) || function (o, n) {
                         gl.disable(gl.DEPTH_TEST);
                         var z = H + (ZG - H) / 2;
                         gl.uniform4f(U.u_c, 1, .80, .25, .95);
-                        bas(AG.dolu, mat(6.03, .55, z, .48, 1, .48));
+                        bas(AG.dolu, mat(-6.03, .55, z, .48, 1, .48));
                         gl.enable(gl.DEPTH_TEST);
                         continue;
                     }
@@ -991,14 +994,14 @@ var __read = (this && this.__read) || function (o, n) {
             gl.disable(gl.BLEND);
         }
         var yerY = function (x, z) { return Math.abs(x) < BAR || Math.abs(x) > XG - FS || Math.abs(z) > H ? CY + .01 : 0; };
-        function bul(px, py) { var _a = __read(isin(px, py, .15), 2), x = _a[0], z = _a[1]; if (z > H + .05 && x > 0)
+        function bul(px, py) { var _a = __read(isin(px, py, .15), 2), x = _a[0], z = _a[1]; if (z > H + .05 && x < 0)
             return 0; if (Math.abs(x) < BAR + .05)
             return 25; var c = Math.max(0, Math.min(5, Math.floor(Math.abs(x) - BAR))); if (Math.abs(x) > XG + .6)
-            return -1; return x > 0 ? z > 0 ? 6 - c : 19 + c : z > 0 ? 7 + c : 18 - c; }
+            return -1; return x < 0 ? z > 0 ? 6 - c : 19 + c : z > 0 ? 7 + c : 18 - c; }
         function boyut(w, h, d) { W = Math.max(2, w); Hh = Math.max(2, h); dpr = d || 1; tuval.width = Math.round(W * dpr); tuval.height = Math.round(Hh * dpr); tuval.style.width = W + 'px'; tuval.style.height = Hh + 'px'; kamera(); iste(); }
         function kapat() { acik = false; cancelAnimationFrame(kare); AN.length = 0; var x = gl.getExtension('WEBGL_lose_context'); if (x)
             x.loseContext(); }
-        return { hazir: hazir, boyut: boyut, koy: koy, dizilim: dizilim, canli: canli, can: function () { return CAN.length; }, tasi: tasi, birak: birak, tutuyor: function () { return !!tut; }, zar: zar, zarTek: zarTek, zarKoy: zarKoy, zarTekKoy: zarTekKoy, zarSil: zarSil, sonuk: sonuk, isaret: isaret, bul: bul, yer: yer, ekrana: ekrana, ciz: ciz, kapat: kapat, bak: function () { return bak; }, mesgul: function () { return AN.length > 0; }, kare: function () { return sonT; } };
+        return { hazir: hazir, boyut: boyut, renk: renk, koy: koy, dizilim: dizilim, canli: canli, can: function () { return CAN.length; }, tasi: tasi, birak: birak, tutuyor: function () { return !!tut; }, zar: zar, zarTek: zarTek, zarKoy: zarKoy, zarTekKoy: zarTekKoy, zarSil: zarSil, sonuk: sonuk, isaret: isaret, bul: bul, yer: yer, ekrana: ekrana, ciz: ciz, kapat: kapat, bak: function () { return bak; }, mesgul: function () { return AN.length > 0; }, kare: function () { return sonT; } };
     }
     g.TAVLA3 = { kur: kur };
 })(typeof globalThis !== 'undefined' ? globalThis : window);
@@ -1042,7 +1045,7 @@ var __generator = (this && this.__generator) || function (thisArg, body) {
 };
 (function (g) {
     'use strict';
-    var RENK = ['#C8372F', '#2F6FD0', '#23894A', '#8E4CC0', '#DB7A14', '#11939B', '#B52F78', '#6A7F1C', '#4B4FC4', '#A3562A', '#2E8F78', '#5E6B7D'], HIZ = { y: 1.25, n: 1, h: .6 }, KNF = ['#E2AE35', '#C8372F', '#EADFC6', '#2FA06A', '#3D7DE6'];
+    var HIZ = { y: 1.25, n: 1, h: .6 }, KNF = ['#E2AE35', '#C8372F', '#EADFC6', '#2FA06A', '#3D7DE6'];
     var kac = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]); }); }, uyu = function (ms) { return new Promise(function (r) { return setTimeout(r, ms); }); }, M = g.TAVLA;
     function kur(T) {
         var _this = this;
@@ -1058,7 +1061,7 @@ var __generator = (this && this.__generator) || function (thisArg, body) {
         } };
         var simdi = T.simdi, ad = function (i) { return D.kisi[i] ? D.kisi[i].ad.replace('Bilgisayar ', '') : ''; }, kimY = function (y) { return D.S.o[y]; }, adY = function (y) { return kac(ad(kimY(y))); }, py = function (i, s) {
             if (s === void 0) { s = ''; }
-            return D.kisi[i] ? "<span class=\"py ".concat(s, "\" style=\"background:").concat(RENK[D.kisi[i].renk % 12], "\">").concat(g.piyonResim(D.kisi[i].piyon), "</span>") : '';
+            return D.kisi[i] ? g.pulResim(D.kisi[i].pul, s) : '';
         }, hz = function () { return (HIZ[D.ayar.hiz] || 1) * (kuy.length > 2 ? .3 : 1); }, yaz = function (s, h) { var e = $(s); if (e && e.getAttribute('data-h') !== h) {
             e.setAttribute('data-h', h);
             e.innerHTML = h;
@@ -1067,7 +1070,7 @@ var __generator = (this && this.__generator) || function (thisArg, body) {
         var tuval = document.createElement('canvas');
         $('#tvC').appendChild(tuval);
         try {
-            S3 = g.TAVLA3.kur(tuval, { doku: 'tavla/tahta.webp', egim: 58, fov: 22, pay: .97, ince: 1, ses: cal });
+            S3 = g.TAVLA3.kur(tuval, { doku: 'tavla/tahta-sol.webp', egim: 58, fov: 22, pay: .97, ince: 1, ses: cal });
         }
         catch (e) {
             console.warn('tahta', e);
@@ -1116,8 +1119,14 @@ var __generator = (this && this.__generator) || function (thisArg, body) {
             }); }); }, Math.max(60, D.uyan - simdi() + 90 + (D.kisi.filter(function (k) { return !k.bot && !k.yok; }).length + 1) * 700));
         }
         var zarVar = function (S) { return S.z && (S.faz === 'oyna' || S.faz === 'gele'); };
+        var boyaKoy = function () { if (S3 && D && D.S) {
+            var q = D.S.o.map(function (i) { return i >= 0 && D.kisi[i] ? D.kisi[i].pul : -1; });
+            S3.renk(q[0] < 0 ? q[1] === 0 ? 1 : 0 : q[0], q[1] < 0 ? q[0] === 1 ? 0 : 1 : q[1]);
+        }
+        else if (S3 && D && D.sira.length > 1 && D.ayar.tur !== 't')
+            S3.renk(D.kisi[D.sira[0]].pul, D.kisi[D.sira[1]].pul); };
         function diz() { if (!S3)
-            return; var S = D.S; if (!S) {
+            return; boyaKoy(); var S = D.S; if (!S) {
             S3.koy(M.kur(), 0);
             S3.zarSil();
             S3.isaret({});
@@ -1374,7 +1383,7 @@ var __generator = (this && this.__generator) || function (thisArg, body) {
             });
         }
         function zarYaz(m, sag) { clearTimeout(zaT); var e = $('#tvZ'); e.innerHTML = "<b>".concat(m, "</b>"); e.className = 'gor' + (sag ? ' sag' : ''); zaT = setTimeout(function () { e.className = sag ? 'sag' : ''; }, 2600 * Math.max(.7, hz())); }
-        function perdeSil() { clearTimeout(prT); var e = $('#tvP'); if (e.innerHTML)
+        function perdeSil() { clearTimeout(prT); var e = $('#tvP'); if (e && e.innerHTML)
             e.innerHTML = ''; }
         function perde(h_1, ms_1) {
             return __awaiter(this, arguments, void 0, function (h, ms, s, kf) {
@@ -1392,6 +1401,8 @@ var __generator = (this && this.__generator) || function (thisArg, body) {
                             return [4, uyu(ms)];
                         case 1:
                             _a.sent();
+                            if (!acik)
+                                return [2];
                             e = $('.vpr');
                             if (e)
                                 e.className += ' git';
@@ -1402,11 +1413,12 @@ var __generator = (this && this.__generator) || function (thisArg, body) {
             });
         }
         var durum = function (h) { return yaz('#tvD', h ? "<p>".concat(h, "</p>") : ''); };
-        function kart(y, su) { var S = D.S, i = kimY(y), k = D.kisi[i]; return "<div class=\"vkr".concat(su ? ' su' : '', "\"><i class=\"tp t").concat(y, "\"></i>").concat(py(i), "<div><b>").concat(kac(ad(i)), "</b><span>").concat(k && k.yok && !k.bot ? 'Telefonu kapalı' : "".concat(M.sayi(S.P[y]), " ad\u0131m kald\u0131"), "</span></div>").concat(D.ayar.kup && S.kup.v > 1 && S.kup.kim === y ? "<em>".concat(S.kup.v, "</em>") : '', "<strong>").concat(S.sk[y], "</strong></div>"); }
+        function kart(y, su) { var S = D.S, i = kimY(y), k = D.kisi[i]; return "<div class=\"vkr".concat(su ? ' su' : '', "\">").concat(py(i), "<div><b>").concat(kac(ad(i)), "</b><span>").concat(k && k.yok && !k.bot ? 'Telefonu kapalı' : "".concat(M.sayi(S.P[y]), " ad\u0131m kald\u0131"), "</span></div>").concat(D.ayar.kup && S.kup.v > 1 && S.kup.kim === y ? "<em>".concat(S.kup.v, "</em>") : '', "<strong>").concat(S.sk[y], "</strong></div>"); }
         function yan(kim) {
             var S = D.S;
             if (!S)
                 return;
+            boyaKoy();
             var su = function (y) { return kim !== undefined ? kim === y : S.faz === 'ilk' ? !S.ilk[y] : S.faz === 'katla' ? S.sira !== y : S.faz !== 'elson' && S.sira === y; };
             yaz('#tvB', "".concat(D.fik && D.fi < D.fik.length ? "Turnuva, ".concat(D.fi + 1, ". ma\u00E7") : "".concat(S.el, ". el"), "<small>").concat(D.fik && D.fi < D.fik.length ? "".concat(S.el, ". el, ") : '').concat(S.hedef, " say\u0131da biter</small>"));
             yaz('#tvU', kart(1, su(1)));
@@ -1461,8 +1473,10 @@ var __generator = (this && this.__generator) || function (thisArg, body) {
             if (du === 'lobi') {
                 if (deg)
                     diz();
-                var L_1 = D.sira, tr_1 = D.ayar.tur === 't' && L_1.length > 2;
-                $('#tvP').innerHTML = "<div class=\"vlb\"><h1>Tavla</h1><p>".concat(tr_1 ? 'Turnuva, herkes herkesle' : L_1.length > 2 ? 'Kazanan masada kalır' : "".concat(D.ayar.hedef, " say\u0131da biter"), "</p><ul>").concat(L_1.map(function (i, n) { return "<li>".concat(!tr_1 && n < 2 ? "<i class=\"tp t".concat(n, "\"></i>") : '<i class="tp bos"></i>').concat(py(i), "<b>").concat(kac(ad(i)), "</b></li>"); }).join(''), "</ul></div>");
+                else
+                    boyaKoy();
+                var L_1 = D.sira, tr = D.ayar.tur === 't' && L_1.length > 2;
+                $('#tvP').innerHTML = "<div class=\"vlb\"><h1>Tavla</h1><p>".concat(tr ? 'Turnuva, herkes herkesle' : L_1.length > 2 ? 'Kazanan masada kalır' : "".concat(D.ayar.hedef, " say\u0131da biter"), "</p><ul>").concat(L_1.map(function (i, n) { return "<li>".concat(py(i), "<b>").concat(kac(ad(i)), "</b></li>"); }).join(''), "</ul></div>");
                 return;
             }
             var R = D.sonuc, bit = du === 'bitti', sm = R && R.sampiyon >= 0 && !bit ? R.sampiyon : -1, L = D.kisi.map(function (k, i) { return i; }).filter(function (i) { return !D.kisi[i].gitti; }).sort(function (a, b) { return D.kisi[b].g - D.kisi[a].g || D.kisi[b].av - D.kisi[a].av; }), sn = R && R.sonra && R.sonra[0] >= 0 && R.sonra[1] >= 0 ? R.sonra : null;

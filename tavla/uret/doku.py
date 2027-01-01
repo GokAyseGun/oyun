@@ -1,4 +1,4 @@
-# Tavla tahtasının üstten dokusu: ceviz zemin, akçaağaç ve gül ağacı üçgenler, sedef kakma. python3 doku.py  ->  ../tahta.webp
+# Tavla tahtasının üstten dokusu: ceviz zemin, akçaağaç ve gül ağacı üçgenler, sedef kakma. python3 doku.py  ->  ../tahta-sol.webp
 import numpy as np, sys
 from PIL import Image
 from scipy.ndimage import zoom, gaussian_filter
@@ -50,14 +50,14 @@ def bant(C, m, a, b, adim, yar):  # boyuna sedef baklava dizisi; a: dizi boyunca
 cz = lambda C, m, d, g=.014: koy(C, aa(np.abs(d) - g) * m, PIR)
 for s in (1, -1):
     m = (X * s > XG - FS).astype(np.float32); b = X * s - (XG - FS / 2); C = bant(C, m * (np.abs(Z) < H + .1), Z, b, .38, .085); C = cz(C, m * (np.abs(Z) < H + .1), np.abs(b) - .165, .011)
-    y = (Z * s > H).astype(np.float32); b = Z * s - (H + (ZG - H) / 2); ms = y * (X < -.62) * (X > -XG + .32); C = bant(C, ms, X, b, .52, .145); C = cz(C, ms, np.abs(b) - .27, .013); C = cz(C, ms, np.abs(b) - .35, .010)
+    y = (Z * s > H).astype(np.float32); b = Z * s - (H + (ZG - H) / 2); ms = y * (X > .62) * (X < XG - .32); C = bant(C, ms, X, b, .52, .145); C = cz(C, ms, np.abs(b) - .27, .013); C = cz(C, ms, np.abs(b) - .35, .010)
     # taş yuvası: toplananlar buraya dizilir
-    d = np.maximum(np.abs(X - 3.55) - 2.85, np.abs(b) - .47); C = koy(C, aa(d) * y, C * .55); C = cz(C, y * (X > .3), d - .035, .012)
+    d = np.maximum(np.abs(X + 3.55) - 2.85, np.abs(b) - .47); C = koy(C, aa(d) * y, C * .55); C = cz(C, y * (X < -.3), d - .035, .012)
 m = (ax < BAR).astype(np.float32) * (np.abs(Z) < H + .01); C = koy(C, aa(ax - .018) * m, KOY); C = bant(C, m, Z, ax - .27, .38, .06); C = cz(C, m, ax - .40, .010); C = cz(C, m, ax - .13, .010)
 for zc in (-3.3, 3.3):  # pirinç menteşe
     d = np.maximum(np.abs(X) - .21, np.abs(Z - zc) - .42) ; C = koy(C, aa(d - .02), KOY); C = koy(C, aa(d), PIR * (.82 + .3 * np.exp(-((X + .06) / .07) ** 2))[..., None]); 
     for q in (-.28, 0, .28):
         for w in (-.13, .13): C = koy(C, aa(np.hypot(X - w, Z - zc - q) - .035), renk('#6E4A18') * np.ones_like(C))
 # çerçevenin dış ve iç kenarında aşınmış parlak hat
-C = np.clip(C, 0, 1); I = Image.fromarray((C * 255).astype(np.uint8)).resize((S // 2, HN // 2), Image.LANCZOS); I.save('../tahta.webp', quality=86, method=6); print(I.size)
+C = np.clip(C, 0, 1); I = Image.fromarray((C * 255).astype(np.uint8)).resize((S // 2, HN // 2), Image.LANCZOS); I.save('../tahta-sol.webp', quality=86, method=6); print(I.size)
 I.resize((900, int(900 * HN / S))).save('/tmp/doku.png')

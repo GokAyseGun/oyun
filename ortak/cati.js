@@ -37,8 +37,12 @@
     $('.oEkran').innerHTML = ust + `${c.masa.length ? '<h2 class="cB">Kayıtlı masaların</h2>' : ''}${c.masa.map(m => { const q = g.oyunBul(m.oyun); return `<article class="oMasa"><div><b>${q ? kac(q.ad) : 'Oyun'}${m.harita ? `, ${CH[m.harita] || ''}` : ''}</b><span class="d-${m.durum}">${bilgi(m)}</span><p>${m.kisi.map(kac).join(', ')}</p><small>${new Date(m.an).toLocaleString('tr-TR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}</small></div><div class="oIki"><button class="oDug" data-on="masaGir" data-v="${m.id}">Aç</button><button class="oDug sade" data-on="masaSil" data-v="${m.id}">Sil</button></div></article>`; }).join('')}
       <div class="oIki"><button class="oDug sade" data-on="sifreE">Şifreyi değiştir</button><button class="oDug sade" data-on="cihazCik">Bu telefondan çık</button></div></div>`;
   }
+  // Tavlada pul rengi, öbür oyunlarda piyon seçilir
+  let pul = 0; const secim = (o, dolu) => o && o.secim === 'pul' ? (() => { if (dolu && dolu.includes(pul)) pul = g.PUL.findIndex((p, n) => !dolu.includes(n)); return `<b class="oEt">Pul rengin</b>${A.pulIzgara(pul, dolu)}`; })() : `<b class="oEt">Piyonun</b>${A.pyIzgara(sec)}`;
+  // Kod yazılınca hangi oyunun masası olduğu sorulur, seçim ona göre çıkar
+  let bakK = ''; async function kodBak(n) { if (n === bakK) return; bakK = n; const y = $('.oSc'); if (y) y.innerHTML = ''; if (n.length !== 6) return; const c = await iste({ is: 'kodBak', kod: n }); if (bakK !== n || E.e !== 'katil') return; const o = c && g.oyunBul(c.oyun), z = $('.oSc'); if (!o || !z) return; z.innerHTML = `<p class="oNot">${kac(o.ad)} masası</p>${c.donus ? '' : secim(o, c.dolu)}`; }
   function kimlik(tur) {
-    const b = A.benOku(), o = oy(), k = E.k; sec = b.piyon; ekran(`${geriB(tur === 'yeni' ? `Yeni ${kac(o ? o.ad : '')} masası` : 'Kodla katıl')}<form class="oForm" data-f="${tur}">${tur === 'katil' ? `<label>Masa kodu<input class="oKod" name="k" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="000 000" value="${k ? A.kodY(k) : ''}" required></label>` : ''}<label>Adın<input name="a" maxlength="14" autocomplete="off" value="${kac(b.ad)}" required></label><div><b class="oEt">Piyonun</b>${A.pyIzgara(sec)}</div><button class="oBuy tek"><b>${tur === 'yeni' ? 'Masayı aç' : 'Katıl'}</b></button></form>`);
+    const b = A.benOku(), o = oy(), k = E.k; sec = b.piyon; pul = b.pul; bakK = ''; ekran(`${geriB(tur === 'yeni' ? `Yeni ${kac(o ? o.ad : '')} masası` : 'Kodla katıl')}<form class="oForm" data-f="${tur}">${tur === 'katil' ? `<label>Masa kodu<input class="oKod" name="k" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="000 000" value="${k ? A.kodY(k) : ''}" required></label>` : ''}<label>Adın<input name="a" maxlength="14" autocomplete="off" value="${kac(b.ad)}" required></label><div class="oSc">${tur === 'yeni' ? secim(o) : ''}</div><button class="oBuy tek"><b>${tur === 'yeni' ? 'Masayı aç' : 'Katıl'}</b></button></form>`); if (tur === 'katil' && k) kodBak(k);
   }
   const EK = { ana, oyun, sifre, masalar, yeni: () => kimlik('yeni'), katil: () => kimlik('katil') }; function ciz() { (EK[E.e] || ana)(); }
 
@@ -53,20 +57,20 @@
   /* ---------- dokunuşlar ---------- */
   const IS = {
     geri, oyun: d => git('oyun', d.o), kod: () => git('katil'), yan: d => { location.href = d.yol; }, yeniE: () => git('yeni'), masaE: () => git(cihaz() ? 'masalar' : 'sifre'), sifreE: () => pen('sifre', 'Şifreyi değiştir'), penK: penKapat, evet() { const f = P.f; penKapat(); f(); },
-    don() { const m = A.masaOku(); if (m) location.href = m.oyun + '/'; else ciz(); }, pySec(d) { sec = +d.v; $$('.oPy button').forEach((b, i) => b.setAttribute('aria-checked', i === sec)); },
+    don() { const m = A.masaOku(); if (m) location.href = m.oyun + '/'; else ciz(); }, pySec(d) { sec = +d.v; $$('.oPy button').forEach((b, i) => b.setAttribute('aria-checked', i === sec)); }, pulSec(d) { pul = +d.v; $$('.oPl button').forEach((b, i) => b.setAttribute('aria-checked', i === pul)); },
     async masaGir(d) { const c = await iste({ is: 'masaGir', cihaz: cihaz(), id: d.v }); if (c) A.masayaGir(c.jeton, c.oyun); },
     masaSil(d) { pen('onay', 'Masa silinsin mi?', { y: 'Oyun ve kaydı kalıcı olarak silinir.', e: 'Sil', async f() { if (!await iste({ is: 'masaSil', cihaz: cihaz(), id: d.v })) return; const m = A.masaOku(); if (m && m.j.startsWith(d.v)) A.masaYaz(null); masalar(); } }); },
     async cihazCik() { await iste({ is: 'cik', cihaz: cihaz() }, 1); K.yaz('cihaz', null); soyle('Bu telefondan çıkıldı'); geri(); }
   };
   kok.addEventListener('click', e => { acil(); if (e.target === $('.oPen')) return penKapat(); const b = e.target.closest('[data-on]'); if (b && !b.disabled && IS[b.dataset.on]) IS[b.dataset.on](b.dataset); });
-  kok.addEventListener('input', e => { const t = e.target; if (t.classList.contains('oKod')) { const n = t.value.replace(/\D/g, '').slice(0, 6); t.value = n.length > 3 ? n.slice(0, 3) + ' ' + n.slice(3) : n; } });
+  kok.addEventListener('input', e => { const t = e.target; if (t.classList.contains('oKod')) { const n = t.value.replace(/\D/g, '').slice(0, 6); t.value = n.length > 3 ? n.slice(0, 3) + ' ' + n.slice(3) : n; if (E.e === 'katil') kodBak(n); } });
   kok.addEventListener('submit', async e => {
     const f = e.target.closest('form[data-f]'); if (!f) return; e.preventDefault(); const q = n => f.elements[n] ? f.elements[n].value : '', b = f.querySelector('button:not([type])'), t = f.dataset.f; if (b.disabled) return; b.disabled = true; let c;
     try {
       if (t === 'giris') { c = await iste({ is: 'giris', sifre: q('s') }); if (c) { K.yaz('cihaz', c.cihaz); yerine('masalar'); } }
       else if (t === 'sifreDegis') { if (q('s') !== q('s2')) return soyle('İki şifre aynı değil'); c = await iste({ is: 'sifreDegis', cihaz: cihaz(), eski: q('e'), sifre: q('s') }); if (c) { K.yaz('cihaz', c.cihaz); penKapat(); soyle('Şifren değişti, öbür telefonlardan çıkıldı'); } }
-      else if (t === 'yeni') { const o = oy(); A.benYaz({ ad: q('a').trim(), piyon: sec }); c = await iste({ is: 'masaAc', oyun: o.id, cihaz: cihaz(), ad: q('a'), piyon: sec, ayar: K.oku('ayar_' + o.id, undefined) }); if (c) A.masayaGir(c.jeton, c.oyun); }
-      else if (t === 'katil') { A.benYaz({ ad: q('a').trim(), piyon: sec }); c = await iste({ is: 'katil', kod: q('k'), ad: q('a'), piyon: sec }); if (c) A.masayaGir(c.jeton, c.oyun); }
+      else if (t === 'yeni') { const o = oy(); A.benYaz({ ad: q('a').trim(), piyon: sec, pul }); c = await iste({ is: 'masaAc', oyun: o.id, cihaz: cihaz(), ad: q('a'), piyon: sec, pul, ayar: K.oku('ayar_' + o.id, undefined) }); if (c) A.masayaGir(c.jeton, c.oyun); }
+      else if (t === 'katil') { A.benYaz({ ad: q('a').trim(), piyon: sec, pul }); c = await iste({ is: 'katil', kod: q('k'), ad: q('a'), piyon: sec, pul }); if (c) A.masayaGir(c.jeton, c.oyun); }
     } finally { if (b.isConnected) b.disabled = false; }
   });
 

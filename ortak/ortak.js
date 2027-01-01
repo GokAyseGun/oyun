@@ -12,7 +12,7 @@
 
   /* ---------- sunucu ---------- */
   // Sayfanın sürümü. Sunucu daha yenisini isterse sayfa kendini yeniler ve masaya döner; aynı sürüm için bir kez denenir
-  const SR = 1, OT = { oku(k) { try { return sessionStorage.getItem('gg_' + k); } catch (e) { return null; } }, yaz(k, v) { try { sessionStorage.setItem('gg_' + k, v); return true; } catch (e) { return false; } } };
+  const SR = 2, OT = { oku(k) { try { return sessionStorage.getItem('gg_' + k); } catch (e) { return null; } }, yaz(k, v) { try { sessionStorage.setItem('gg_' + k, v); return true; } catch (e) { return false; } } };
   function sayfaYenile(ad, y) { if (OT.oku(ad) === String(y) || !OT.yaz(ad, y)) return false; location.replace(location.pathname + '?y=' + SR + '-' + Date.now().toString(36) + location.hash); return true; }
   const O = { ofs: 0 }, simdi = () => Date.now() + O.ofs, saatAl = t => { if (!t) return; const n = t - Date.now(); if (!O.ofs || n > O.ofs || O.ofs - n > 4000) O.ofs = n; };
   async function iste(b, sessiz) { b = { ...b, sr: SR };
@@ -31,7 +31,7 @@
 
   /* ---------- masa ---------- */
   const masaOku = () => { const m = K.oku('masa', null); return m && m.j && g.oyunBul(m.oyun) ? m : null; }, masaYaz = m => K.yaz('masa', m);
-  const benOku = () => Object.assign({ ad: '', piyon: 0 }, K.oku('ben', {})), benYaz = b => K.yaz('ben', { ...benOku(), ...b });
+  const benOku = () => Object.assign({ ad: '', piyon: 0, pul: 0 }, K.oku('ben', {})), benYaz = b => K.yaz('ben', { ...benOku(), ...b });
   const davet = kod => KOK + '#kod=' + kod;
   function masayaGir(jeton, oyun, ad) { masaYaz({ j: jeton, oyun, ad: ad || 'Kaldığın masa' }); location.href = KOK + oyun + '/'; }
   // Masada başka oyuna geçilince bu telefon da o oyunun sayfasına gider
@@ -48,8 +48,9 @@
   async function oyunDegis(oyun, jeton) { const c = await iste({ is: 'oyunDegis', jeton, oyun }); if (c && c.oyun) gecis(c.oyun); return !!c; }
   let kilit = null; async function uyanik() { try { if (navigator.wakeLock && document.visibilityState === 'visible' && (!kilit || kilit.released)) kilit = await navigator.wakeLock.request('screen'); } catch (e) {} }
   const pyIzgara = (sec, dolu = []) => `<div class="oPy" role="radiogroup" aria-label="Piyon">${g.PIYON.map((p, n) => `<button type="button" role="radio" aria-checked="${n === sec}" data-on="pySec" data-v="${n}" ${dolu.includes(n) ? 'disabled' : ''}>${g.piyonResim(n)}<small>${p.ad}</small></button>`).join('')}</div>`;
+  const pulIzgara = (sec, dolu = []) => `<div class="oPy oPl" role="radiogroup" aria-label="Pul rengi">${g.PUL.map((p, n) => `<button type="button" role="radio" aria-checked="${n === sec}" data-on="pulSec" data-v="${n}" ${dolu.includes(n) ? 'disabled' : ''}>${g.pulResim(n)}<small>${p.ad}</small></button>`).join('')}</div>`;
   const kabuk = (s = '') => { const k = el(`<div class="on ${s}"><div class="oEkran"></div><dialog class="oPen" tabindex="-1"></dialog><div class="oUcus"></div><div class="oMesaj" role="status" aria-live="polite"></div></div>`); document.body.append(k); k.addEventListener('pointerdown', acil, { passive: true }); return k; };
 
-  g.ORT = Object.assign(O, { SR, KOK, K, kac, el, ik, kodY, ay: ayar, ayYaz: () => K.yaz('ayar', ayar), OT, sayfaYenile, simdi, saatAl, iste, soyle, acil, gur, nota, masaOku, masaYaz, benOku, benYaz, davet, masayaGir, gecis, anaSayfa, paylas, tvEsle, tvAdres, gecisListe, oyunDegis, uyanik, pyIzgara, kabuk });
+  g.ORT = Object.assign(O, { SR, KOK, K, kac, el, ik, kodY, ay: ayar, ayYaz: () => K.yaz('ayar', ayar), OT, sayfaYenile, simdi, saatAl, iste, soyle, acil, gur, nota, masaOku, masaYaz, benOku, benYaz, davet, masayaGir, gecis, anaSayfa, paylas, tvEsle, tvAdres, gecisListe, oyunDegis, uyanik, pyIzgara, pulIzgara, kabuk });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register(KOK + 'sw.js').catch(() => {});
 })(window);

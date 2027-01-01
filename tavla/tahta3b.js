@@ -1,4 +1,4 @@
-// Tavla sahnesi: sedef kakmalı ahşap tahta, pullar ve zarlar. Telefon ve TV aynı çizimi kullanır. Ağaç dokusu tahta.webp'dir, gerisi burada kurulur.
+// Tavla sahnesi: sedef kakmalı ahşap tahta, pullar ve zarlar. Telefon ve TV aynı çizimi kullanır. Ağaç dokusu tahta-sol.webp'dir, gerisi burada kurulur.
 (function (g) {
   'use strict';
   const XG = 7.05, ZG = 6.85, H = 5.7, BAR = .5, FS = .55, CY = .5, PR = .46, PK = .30, ZB = .62, YV = .115;
@@ -27,7 +27,7 @@ vec3 c=texture2D(u_d,v_u.xy).rgb;float p=pow(s,46.0);c=c*(0.44+0.66*l+0.10*n.y)+
     const T = CY, t = T - P; yat(-XG + FS, -BAR, -H, H, 0); yat(BAR, XG - FS, -H, H, 0);
     // çıtaların üstü (pah kadar içeride)
     yat(-XG + P, -XG + FS - P, -ZG + P, ZG - P, T); yat(XG - FS + P, XG - P, -ZG + P, ZG - P, T); yat(-BAR + P, BAR - P, -H - P, H + P, T);
-    const gx0 = .70, gx1 = 6.40, orta = H + (ZG - H) / 2, gz = .47, gy = .10;
+    const gx0 = -6.40, gx1 = -.70, orta = H + (ZG - H) / 2, gz = .47, gy = .10;
     for (const s of [1, -1]) { const z = (a, b) => s > 0 ? [a, b] : [-b, -a], y = (x0, x1, a, b, yy, k) => { const r = z(a, b); yat(x0, x1, r[0], r[1], yy, k); };
       y(-XG + FS - P, gx0, H + P, ZG - P, T); y(gx1, XG - FS + P, H + P, ZG - P, T); y(gx0, gx1, H + P, orta - gz, T); y(gx0, gx1, orta + gz, ZG - P, T); y(gx0, gx1, orta - gz, orta + gz, gy, .92);
       const dv = (x0, z0, x1, z1, nx, nz) => duvar(x0, z0 * s, x1, z1 * s, nx, nz * s, gy, T - P, .45, .7); dv(gx0, orta - gz, gx1, orta - gz, 0, 1); dv(gx0, orta + gz, gx1, orta + gz, 0, -1); dv(gx0, orta - gz, gx0, orta + gz, 1, 0); dv(gx1, orta - gz, gx1, orta + gz, -1, 0); }
@@ -59,7 +59,8 @@ vec3 c=texture2D(u_d,v_u.xy).rgb;float p=pow(s,46.0);c=c*(0.44+0.66*l+0.10*n.y)+
   function esle(n, h) { const a = EKS[n], c = a[0] * h[0] + a[1] * h[1] + a[2] * h[2]; if (c > .5) return [1, 0, 0, 0, 1, 0, 0, 0, 1]; if (c < -.5) { const k = Math.abs(a[1]) > .5 ? [1, 0, 0] : [0, 1, 0]; return [2 * k[0] * k[0] - 1, 0, 0, 0, 2 * k[1] * k[1] - 1, 0, 0, 0, 2 * k[2] * k[2] - 1]; } const [x, y, z] = [a[1] * h[2] - a[2] * h[1], a[2] * h[0] - a[0] * h[2], a[0] * h[1] - a[1] * h[0]]; return [x * x, x * y - z, x * z + y, x * y + z, y * y, y * z - x, x * z - y, y * z + x, z * z]; }
   let YOL = null; function yol(no, i) { if (!YOL) { const b = atob(g.TAVLA_YOL.s), u = new Uint8Array(b.length); for (let q = 0; q < b.length; q++) u[q] = b.charCodeAt(q); YOL = new Int16Array(u.buffer); } const m = g.TAVLA_YOL.m[no % g.TAVLA_YOL.m.length][i]; return { b: m[0] * 7, n: m[1], us: [0, 1, 2].map(e => m[2] >> 1 === e ? m[2] & 1 ? -1 : 1 : 0), vur: m[3] }; }
 
-  const RENK = [{ c: [.90, .84, .71], r: [.55, .30, .14], o: [.62, .10, .09] }, { c: [.135, .085, .065], r: [.80, .62, .33], o: [.90, .90, .88] }];
+  // Pulun rengi oyuncunundur: #RRGGBB, gölgeleyiciye 0–1 arası gider
+  const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255), boya = n => { const p = g.PUL[n] || g.PUL[0]; return { n, c: rgb(p.c), r: rgb(p.h), o: rgb(p.o) }; };
 
   // o: { doku, egim (derece), ince (TV için az köşe), ses(ad, güç) }
   function kur(tuval, o) {
@@ -87,9 +88,10 @@ vec3 c=texture2D(u_d,v_u.xy).rgb;float p=pow(s,46.0);c=c*(0.44+0.66*l+0.10*n.y)+
 
     /* ---------- pulların yeri ---------- */
     const TAS = []; for (let k = 0; k < 2; k++) for (let i = 0; i < 15; i++) TAS.push({ k, h: 0, s: i, x: 0, y: 0, z: 0, a: 0, yr: 0 });
-    const hane = P => P < 7 ? [BAR + 6.5 - P, 1] : P < 13 ? [-BAR - (P - 6.5), 1] : P < 19 ? [-BAR - (18.5 - P), -1] : [BAR + P - 18.5, -1], KAT = [[0, 5, 0], [5, 9, .5], [9, 12, 1], [12, 14, 1.5], [14, 15, 2]];
+    // Ev ve toplama yuvası solda: 1–6 sol alt, 7–12 sağ alt, 13–18 sağ üst, 19–24 sol üst
+    const hane = P => P < 7 ? [-BAR - 6.5 + P, 1] : P < 13 ? [BAR + P - 6.5, 1] : P < 19 ? [BAR + 18.5 - P, -1] : [-BAR - P + 18.5, -1], KAT = [[0, 5, 0], [5, 9, .5], [9, 12, 1], [12, 14, 1.5], [14, 15, 2]];
     function yer(k, h, s) {
-      const ben = k === bak, yn = ben ? 1 : -1; if (h === 0) return { x: .92 + s * .366 + PK, y: .10 + PR, z: yn * (H + (ZG - H) / 2), a: 1, yr: .10 };
+      const ben = k === bak, yn = ben ? 1 : -1; if (h === 0) return { x: -(.92 + s * .366 + PK), y: .10 + PR, z: yn * (H + (ZG - H) / 2), a: 1, yr: .10 };
       const kt = KAT.findIndex(q => s < q[1]), q = KAT[kt], n = s - q[0] + q[2]; if (h === 25) { const kk = s > 3 ? s - 4 + .5 : s; return { x: 0, y: CY + (s > 3 ? PK : 0), z: yn * (.95 + kk * .93), a: 0, yr: CY }; }
       const [x, sz] = hane(ben ? h : 25 - h); return { x, y: kt * PK, z: sz * (H - .5 - n * .925), a: 0, yr: kt * PK };
     }
@@ -114,6 +116,7 @@ vec3 c=texture2D(u_d,v_u.xy).rgb;float p=pow(s,46.0);c=c*(0.44+0.66*l+0.10*n.y)+
     function birak(donsun) { if (!tut) return; const t = tut.t; tut = null; if (donsun) return git(t, t.h, t.s, 200, 0); }
 
     /* ---------- zarlar ---------- */
+    let BOYA = [boya(0), boya(1)]; const renk = (a, b) => { if (BOYA[0].n === a && BOYA[1].n === b) return; BOYA = [boya(a), boya(b)]; iste(); };
     let ZAR = []; // { m: 9'luk dönüş, x,y,z, s: sönük }
     function zarYeri(no, i, n, k, f, tek) { const y = yol(no, i), A = YOL, c = Math.min(y.n - 1, Math.max(0, f)), a = Math.floor(c), b = Math.min(y.n - 1, a + 1), u = c - a, q = y.b + a * 7, r = y.b + b * 7, v = j => mix(A[q + j], A[r + j], u) / 1000; let s = 0, d = []; for (let j = 3; j < 7; j++) s += A[q + j] * A[r + j]; for (let j = 3; j < 7; j++) d.push(mix(A[q + j], A[r + j] * (s < 0 ? -1 : 1), u)); const l = Math.hypot(d[0], d[1], d[2], d[3]); let m = carp3(qm(d[0] / l, d[1] / l, d[2] / l, d[3] / l), esle(n, y.us)), p = [v(0), v(1), v(2)]; if (tek) { const sn = y.b + (y.n - 1) * 7; p[0] -= A[sn] / 1000; p[2] -= A[sn + 2] / 1000; } if (k !== bak) { m = carp3([-1, 0, 0, 0, 1, 0, 0, 0, -1], m); p = [-p[0], p[1], -p[2]]; } return { m, x: (k === bak ? 3.5 : -3.5) + p[0] * ZB, y: p[1] * ZB, z: p[2] * ZB, s: 0 }; }
     const KH = 40; async function zar(z, no, k, hizi) { const Y = [0, 1].map(i => yol(no, i)), n = Math.max(Y[0].n, Y[1].n), ms = n / KH * 1000 * (hizi || 1), V = Y[0].vur.concat(Y[1].vur).sort((a, b) => a[0] - b[0]); let s = 0; ZAR = []; await canlan(ms, u => { const t = u * n / KH; while (s < V.length && V[s][0] <= t) o.ses('zar', V[s++][1]); ZAR = [0, 1].map(i => zarYeri(no, i, z[i], k, t * KH)); }); }
@@ -136,19 +139,19 @@ vec3 c=texture2D(u_d,v_u.xy).rgb;float p=pow(s,46.0);c=c*(0.44+0.66*l+0.10*n.y)+
       gl.uniform1f(U.u_t, 4); const sira = (k, h) => { const p = yer(k, h, Math.max(0, say(k, h) - 1)); return p; };
       for (const h of IS.iz) { const p = yer(IS.izK, h, say(IS.izK, h)); gl.uniform4f(U.u_c, .75, .87, .95, .5); if (h) bas(AG.halka, mat(p.x, p.y + .012, p.z, .43, 1, .43)); }
       gl.depthMask(true); gl.disable(gl.BLEND); gl.uniform1f(U.u_t, 1);
-      for (const t of TAS) { const c = RENK[t.k]; gl.uniform4f(U.u_c, c.c[0], c.c[1], c.c[2], 1); gl.uniform3fv(U.u_c1, c.r); gl.uniform3fv(U.u_c2, c.o); bas(AG.pul, mat(t.x, t.y, t.z, 1, 1, 1, t.a)); }
+      for (const t of TAS) { const c = BOYA[t.k]; gl.uniform4f(U.u_c, c.c[0], c.c[1], c.c[2], 1); gl.uniform3fv(U.u_c1, c.r); gl.uniform3fv(U.u_c2, c.o); bas(AG.pul, mat(t.x, t.y, t.z, 1, 1, 1, t.a)); }
       gl.uniform1f(U.u_t, 2); gl.bindTexture(gl.TEXTURE_2D, dZ); for (const q of ZAR) { const m = q.m, s = ZB; gl.uniform4f(U.u_c, 1, 1, 1, q.s ? .42 : 1); MT.fill(0); MT[0] = m[0] * s; MT[1] = m[3] * s; MT[2] = m[6] * s; MT[4] = m[1] * s; MT[5] = m[4] * s; MT[6] = m[7] * s; MT[8] = m[2] * s; MT[9] = m[5] * s; MT[10] = m[8] * s; MT[12] = q.x; MT[13] = q.y; MT[14] = q.z; MT[15] = 1; bas(AG.zar, MT); }
       gl.enable(gl.BLEND); gl.depthMask(false); gl.uniform1f(U.u_t, 4);
       for (const h of IS.sec) { const p = sira(IS.kim, h), s = IS.tutan === h; if (tut && s) continue; gl.uniform4f(U.u_c, 1, .80, .25, s ? 1 : .85); bas(AG.halka, mat(p.x, p.y + PK + .012, p.z, s ? .60 : .52, 1, s ? .60 : .52)); }
-      for (const h of IS.hedef) { if (!h) { gl.disable(gl.DEPTH_TEST); const z = H + (ZG - H) / 2; gl.uniform4f(U.u_c, 1, .80, .25, .95); bas(AG.dolu, mat(6.03, .55, z, .48, 1, .48)); gl.enable(gl.DEPTH_TEST); continue; } const k = IS.kim, n = say(k, h), v = say(1 - k, 25 - h) ? 1 : 0, p = yer(k, h, n); gl.uniform4f(U.u_c, v ? 1 : 1, v ? .42 : .80, v ? .30 : .25, 1); bas(AG.dolu, mat(p.x, p.y + (v ? PK : 0) + .02, p.z, .47, 1, .47)); }
+      for (const h of IS.hedef) { if (!h) { gl.disable(gl.DEPTH_TEST); const z = H + (ZG - H) / 2; gl.uniform4f(U.u_c, 1, .80, .25, .95); bas(AG.dolu, mat(-6.03, .55, z, .48, 1, .48)); gl.enable(gl.DEPTH_TEST); continue; } const k = IS.kim, n = say(k, h), v = say(1 - k, 25 - h) ? 1 : 0, p = yer(k, h, n); gl.uniform4f(U.u_c, v ? 1 : 1, v ? .42 : .80, v ? .30 : .25, 1); bas(AG.dolu, mat(p.x, p.y + (v ? PK : 0) + .02, p.z, .47, 1, .47)); }
       gl.depthMask(true); gl.disable(gl.BLEND);
     }
     const yerY = (x, z) => Math.abs(x) < BAR || Math.abs(x) > XG - FS || Math.abs(z) > H ? CY + .01 : 0;
     // Dokunulan hane, bakan kişinin gözünden: 1–24, 25 kırık, 0 toplama yuvası
-    function bul(px, py) { const [x, z] = isin(px, py, .15); if (z > H + .05 && x > 0) return 0; if (Math.abs(x) < BAR + .05) return 25; const c = Math.max(0, Math.min(5, Math.floor(Math.abs(x) - BAR))); if (Math.abs(x) > XG + .6) return -1; return x > 0 ? z > 0 ? 6 - c : 19 + c : z > 0 ? 7 + c : 18 - c; }
+    function bul(px, py) { const [x, z] = isin(px, py, .15); if (z > H + .05 && x < 0) return 0; if (Math.abs(x) < BAR + .05) return 25; const c = Math.max(0, Math.min(5, Math.floor(Math.abs(x) - BAR))); if (Math.abs(x) > XG + .6) return -1; return x < 0 ? z > 0 ? 6 - c : 19 + c : z > 0 ? 7 + c : 18 - c; }
     function boyut(w, h, d) { W = Math.max(2, w); Hh = Math.max(2, h); dpr = d || 1; tuval.width = Math.round(W * dpr); tuval.height = Math.round(Hh * dpr); tuval.style.width = W + 'px'; tuval.style.height = Hh + 'px'; kamera(); iste(); }
     function kapat() { acik = false; cancelAnimationFrame(kare); AN.length = 0; const x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); }
-    return { hazir, boyut, koy, dizilim, canli, can: () => CAN.length, tasi, birak, tutuyor: () => !!tut, zar, zarTek, zarKoy, zarTekKoy, zarSil, sonuk, isaret, bul, yer, ekrana, ciz, kapat, bak: () => bak, mesgul: () => AN.length > 0, kare: () => sonT };
+    return { hazir, boyut, renk, koy, dizilim, canli, can: () => CAN.length, tasi, birak, tutuyor: () => !!tut, zar, zarTek, zarKoy, zarTekKoy, zarSil, sonuk, isaret, bul, yer, ekrana, ciz, kapat, bak: () => bak, mesgul: () => AN.length > 0, kare: () => sonT };
   }
   g.TAVLA3 = { kur };
 })(typeof globalThis !== 'undefined' ? globalThis : window);

@@ -170,3 +170,9 @@ html.onVar{overflow:hidden}
 .oEzU svg{width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:2.600;stroke-linecap:round;stroke-linejoin:round}
 .oEzU b{font-size:24px;font-weight:900}
 .oEz.elde .oEzU{opacity:1}
+/* tavla pulu: renk seçimi ve ad yanındaki simge */
+.pulR{display:inline-block;width:34px;height:34px;flex:none;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.14)}
+.pulR.b{width:76px;height:76px}.pulR.dev{width:128px;height:128px}
+.oPl .pulR{width:50px;height:50px;margin:2px 0 3px}
+.oSc .oNot{margin-bottom:10px}
+.oSc:empty{display:none}

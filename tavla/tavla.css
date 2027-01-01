@@ -19,15 +19,10 @@
 .tvPen .oDug.ana{background:#E5B03A}
 .tvSv .oDug{min-height:66px}
 .tvSv .oDug span{display:grid;gap:2px;font-size:20px}
-/* pul simgesi */
-.tvT{display:inline-block;width:26px;height:26px;flex:none;border-radius:50%;box-shadow:0 2px 4px rgba(20,4,8,.5)}
-.tvT.t0{background:radial-gradient(circle,#A1231F 0 12%,#F0E3C8 13% 26%,#9A5428 27% 40%,#F0E3C8 41% 62%,#D8C7A4 64%)}
-.tvT.t1{background:radial-gradient(circle,#F0EEE8 0 12%,#2B1A15 13% 26%,#CC9E55 27% 40%,#2B1A15 41% 62%,#120A08 64%)}
 .tvLs em{width:26px;font-style:normal;font-weight:900;font-size:19px;text-align:center;flex:none}
 .tvLs li{gap:10px}
-.tvLs li>span:nth-child(3){flex:1;display:grid;min-width:0}
-.tvLs li>span:nth-child(2){flex:none}
-.tvLs .bos>span:nth-child(2){flex:1}
+.tvLs li>span:not(.oPul){flex:1;display:grid;min-width:0}
+.tvLs .pulR{width:40px;height:40px}
 .tvLs li.ilk{box-shadow:inset 0 0 0 1.5px rgba(229,176,58,.55)}
 .tvLs li.ben{box-shadow:inset 0 0 0 2px var(--hd)}
 .tvLs .oDai{width:40px}
@@ -39,8 +34,8 @@
 .tvBs small{font-size:14px;color:#E3C4C0}
 .tvS{flex:none;padding:3px 8px}
 .tvK{position:relative;display:flex;align-items:center;gap:10px;height:52px;padding:0 12px;border-radius:15px;background:rgba(20,4,8,.36);overflow:hidden}
-.tvK .oPul{width:36px;height:36px;box-shadow:0 0 0 3px var(--r)}
-.tvK>span:not(.oPul){flex:1;display:grid;min-width:0;line-height:1.12}
+.tvK .pulR{width:36px;height:36px}
+.tvK>span{flex:1;display:grid;min-width:0;line-height:1.12}
 .tvK b{font-size:18px;font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tvK small{font-size:14px;color:#E3C4C0}
 .tvK strong{font-size:32px;font-weight:900;min-width:30px;text-align:right}
@@ -69,15 +64,15 @@
 .tvPer{position:fixed;inset:0;z-index:7;display:grid;place-items:center;background:rgba(24,5,9,.66);animation:tvG .2s;overflow:hidden}
 .tvPer>div{display:grid;justify-items:center;gap:8px;padding:24px 32px 26px;max-width:88%;border-radius:24px;background:#F3E9D5;color:#2A1008;text-align:center;box-shadow:0 18px 50px rgba(10,1,3,.6),inset 0 0 0 3px #F3E9D5,inset 0 0 0 5px #B98A3A;animation:tvC .34s cubic-bezier(.2,1.4,.4,1)}
 .tvPer b{font-size:33px;font-weight:900;line-height:1.08}
-.tvPer span:not(.oPul){font-size:19px;font-weight:600}
+.tvPer span{font-size:19px;font-weight:600}
 .tvPer strong{font-size:44px;font-weight:900;line-height:1}
 .tvPer.bana>div{background:var(--hd);box-shadow:0 18px 50px rgba(10,1,3,.6),inset 0 0 0 3px var(--hd),inset 0 0 0 5px #7A2434}
 .tvPer.az{background:rgba(24,5,9,.3)}
 .tvPer.git{opacity:0;transition:opacity .24s}
-.tvPer .oPul{margin:4px 0 8px}
+.tvPer .pulR{margin:2px 0 6px}
 .tvKz{display:flex;align-items:center;gap:16px}
 .tvKz em{font-style:normal;font-weight:700;font-size:18px}
-.tvPer>i{position:absolute;top:-20px;width:11px;height:17px;background:var(--c);animation:tvF var(--s) var(--d) linear both}
+.tvPer>i:not(.pulR){position:absolute;top:-20px;width:11px;height:17px;background:var(--c);animation:tvF var(--s) var(--d) linear both}
 @keyframes tvF{to{transform:translate(var(--x),105vh) rotate(900deg)}}
 @keyframes tvG{from{opacity:0}}
 @keyframes tvC{from{transform:scale(.6);opacity:0}}
@@ -88,12 +83,12 @@
 .tvOz{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tvOz>div{display:grid;justify-items:center;gap:5px;padding:20px 8px 16px;border-radius:18px;background:var(--gece2)}
 .tvOz .kz{background:var(--hd);color:#2A1008}
-.tvOz .oPul{margin-bottom:6px}
+.tvOz .pulR{margin-bottom:6px}
 .tvOz b{font-size:20px;font-weight:900}
 .tvOz strong{font-size:56px;font-weight:900;line-height:1}
 .tvOz small{font-size:15px;opacity:.9}
 .tvKb{display:grid;justify-items:center;gap:8px;padding:22px 0 6px}
 .tvKb b{margin-top:12px;font-size:34px;font-weight:900}
-.tvKb span:not(.oPul){font-size:18px;color:#E3C4C0}
+.tvKb span{font-size:18px;color:#E3C4C0}
 .tvSn{text-align:center;font-size:18px}
 @media (max-height:680px){.tvK{height:44px}.tvAl{min-height:104px}.tvli .tvAl{min-height:170px}}

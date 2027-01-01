@@ -11,7 +11,7 @@
   const zar6 = () => String(crypto.getRandomValues(new Uint32Array(1))[0] % 900000 + 100000);
   const temiz = (s, n) => String(s == null ? '' : s).normalize('NFC').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
   // Sayfanın en düşük uygun sürümü: ortak/ortak.js içindeki SR ile birlikte artar
-  const SURUMU = 1, ESKI_OLUR = ['durumSifre', 'giris', 'durum', 'gor', 'tik', 'soh', 'sorun', 'cik', 'masalar'];
+  const SURUMU = 2, ESKI_OLUR = ['durumSifre', 'giris', 'durum', 'gor', 'tik', 'soh', 'sorun', 'cik', 'masalar'];
 
   // Depo: { ayarOku, ayarYaz, ekle, kodla, idyle, izle, yaz, sil, liste, gor, sohEkle, sohOku, deneme }. yay(konu, olay, veri)
   function kur(depo, yay, simdiki = () => Date.now()) {
@@ -46,13 +46,14 @@
       /* masa açma ve listesi: yalnız şifreyle girilmiş telefon */
       async masaAc(b) {
         await sifreli(b); const O = Object.hasOwn(OY, String(b.oyun)) && OY[b.oyun]; sart(O, 'Oyunu seç'); const ad = temiz(b.ad, 14); sart(ad, 'Adını yaz'); await depo.temizle(simdiki() - 45 * GUN); sart((await depo.liste()).length < EN_MASA, 'Çok fazla masa var, eskilerden birini sil');
-        const r = { id: crypto.randomUUID(), v: 1, konu: rasg(16), izle: rasg(12), durum: 'lobi', kisi: [], veri: { oyun: b.oyun, ...O.veri() }, gor: {} }; O.ayarAl(r.veri, b.ayar, 1); r.veri.ayar.tv = 0; r.kisi.push(O.kisi(r, { ad, piyon: b.piyon, ev: 1 })); const jeton = await jetonla(r, 0);
+        const r = { id: crypto.randomUUID(), v: 1, konu: rasg(16), izle: rasg(12), durum: 'lobi', kisi: [], veri: { oyun: b.oyun, ...O.veri() }, gor: {} }; O.ayarAl(r.veri, b.ayar, 1); r.veri.ayar.tv = 0; r.kisi.push(O.kisi(r, { ad, piyon: b.piyon, pul: b.pul, ev: 1 })); const jeton = await jetonla(r, 0);
         for (let n = 0; ; n++) { r.kod = zar6(); if (await depo.ekle(r)) break; sart(n < 8, 'Masa açılamadı, bir daha dene'); } await depo.gor(r.id, 0, simdiki()); return { jeton, oyun: b.oyun };
       },
       async masalar(b) { await sifreli(b); return { masa: (await depo.liste()).map(r => ({ id: r.id, durum: r.durum, kisi: r.kisi.map(k => k.ad), oyun: r.oyun, harita: r.harita || null, tur: r.tur || 0, el: r.el || 0, an: r.guncel })) }; },
       async masaGir(b) { await sifreli(b); let jeton; const { r } = await islem(() => depo.idyle(String(b.id)), async r => { jeton = await jetonla(r, r.kisi.findIndex(k => k.ev)); }); return { jeton, oyun: r.veri.oyun }; },
       async masaSil(b) { await sifreli(b); const r = await depo.idyle(String(b.id)); if (r) { await depo.sil(r.id); await yay(r.konu, 'kapandi', {}); } return {}; },
       /* katılma: kod hangi oyununsa telefon o oyunun sayfasına gider */
+      async kodBak(b, ip) { const kod = String(b.kod || '').replace(/\D/g, ''); sart(kod.length === 6, 'Kod 6 haneli'); const yanlis = await dene(ip, 'kod', 15, 900000), d = await depo.donusle(kod); if (d) return { oyun: d.veri.oyun, donus: 1 }; const m = await depo.kodla(kod); if (!m) { await yanlis(); throw HATA('Bu kodla açık masa yok'); } const O = oyunu(m); return { oyun: m.veri.oyun, ...(O.bilgi ? O.bilgi(m) : {}) }; },
       async katil(b, ip) {
         const kod = String(b.kod || '').replace(/\D/g, ''); sart(kod.length === 6, 'Kod 6 haneli'); const yanlis = await dene(ip, 'kod', 15, 900000), ad = temiz(b.ad, 14);
         // Dönüş kodu: ev sahibinin verdiği tek kullanımlık kodla kendi yerine geri girer
@@ -76,7 +77,7 @@
           evSahibi(r, k.sira(r)); sart(T.oyun !== b.oyun, 'Zaten bu oyundasınız'); sart(oyunu(r).bosMu(r), 'Önce süren oyunu bitir');
           const L = r.kisi.map((x, i) => ({ x, i })).filter(q => !q.x.gitti); while (L.length > O.EN && L.some(q => q.x.bot)) L.splice(L.map(q => !!q.x.bot).lastIndexOf(true), 1); sart(L.length <= O.EN, `Bu oyun en çok ${O.EN} kişilik, önce ${L.length - O.EN} kişi masadan kalkmalı`);
           const ayarlar = { ...(T.ayarlar || {}), [T.oyun]: T.ayar }, gor = r.gor; r.veri = { oyun: b.oyun, ...O.veri(), ayarlar }; if (ayarlar[b.oyun]) Object.assign(r.veri.ayar, ayarlar[b.oyun]); r.veri.ayar.tv = T.ayar.tv ? 1 : 0; r.veri.ayar.hiz = T.ayar.hiz; r.veri.adim = [];
-          r.kisi = []; r.gor = {}; L.forEach((q, n) => { const y = O.kisi(r, { ad: q.x.ad, piyon: q.x.piyon, ev: q.x.ev, bot: q.x.bot }); if (q.x.h) y.h = q.x.h; r.kisi.push(y); if (gor[q.i]) r.gor[n] = gor[q.i]; }); r.durum = 'lobi'; await depo.gorKur(r.id, r.gor);
+          r.kisi = []; r.gor = {}; L.forEach((q, n) => { const y = O.kisi(r, { ad: q.x.ad, piyon: q.x.piyon, pul: q.x.pul, ev: q.x.ev, bot: q.x.bot }); if (q.x.h) y.h = q.x.h; r.kisi.push(y); if (gor[q.i]) r.gor[n] = gor[q.i]; }); r.durum = 'lobi'; await depo.gorKur(r.id, r.gor);
         }); void r; return G;
       },
       // Telefondaki bekçinin yakaladığı sorun: kayda düşer ki nedeni sonradan bulunabilsin
