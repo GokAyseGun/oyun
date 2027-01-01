@@ -19,6 +19,7 @@
       gor: (i, s, t) => r('oyun_gor?on_conflict=masa,sira', { m: 'POST', b: { masa: i, sira: s, son: t }, p: 'resolution=merge-duplicates,return=minimal' }),
       gorKur: async (i, y) => { await r(`oyun_gor?masa=eq.${i}`, { m: 'DELETE', p: 'return=minimal' }); const L = Object.entries(y).map(([s, t]) => ({ masa: i, sira: +s, son: t })); if (L.length) await r('oyun_gor', { m: 'POST', b: L, p: 'return=minimal' }); },
       sohEkle: (i, x) => r('oyun_sohbet', { m: 'POST', b: { masa: i, veri: x }, p: 'return=minimal' }), sohOku: async i => (await r(`oyun_sohbet?masa=eq.${i}&select=veri&order=id.desc&limit=60`)).map(x => x.veri).reverse(),
+      kelimeOku: async () => (await r('oyun_kelime?select=kelime&order=an.asc&limit=1000')).map(x => x.kelime), kelimeEkle: L => r('oyun_kelime?on_conflict=kelime', { m: 'POST', b: L.map(k => ({ kelime: k })), p: 'resolution=ignore-duplicates,return=minimal' }), kelimeSil: k => r(`oyun_kelime?kelime=eq.${e(k)}`, { m: 'DELETE', p: 'return=minimal' }),
       deneme: async (k, s) => (await r(`oyun_deneme?anahtar=eq.${e(k)}&an=gt.${s}&select=id&limit=300`)).length, denemeYaz: (L, t) => r('oyun_deneme', { m: 'POST', b: L.map(k => ({ anahtar: k, an: t })), p: 'return=minimal' })
     };
     // Yayın gitmezse oyun durmaz: telefonlar kalp atışında kaçırdıkları sürümü öğrenir

@@ -1,0 +1,4 @@
+// Tahta resmi ve kapak: node scrabble/uret/resim.js  (puppeteer-core ve Chrome gerekir). Taş dokusu önce tas.py ile üretilir.
+(async()=>{const pp=require('puppeteer-core'),path=require('path'),b=await pp.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--allow-file-access-from-files']}),p=await b.newPage(),Y=path.join(__dirname,'..');
+await p.setViewport({width:1440,height:1440});await p.goto('file://'+path.join(__dirname,'tahta.html'));await p.waitForFunction(()=>document.title==='hazir');await p.screenshot({path:Y+'/tahta.webp',type:'webp',quality:82});
+if(require('fs').existsSync(path.join(__dirname,'kapak.html'))){await p.setViewport({width:900,height:780});await p.goto('file://'+path.join(__dirname,'kapak.html'));await p.evaluate(()=>document.fonts.ready);await new Promise(r=>setTimeout(r,500));await p.screenshot({path:Y+'/kapak.webp',type:'webp',quality:86});}await b.close();})();

@@ -1,7 +1,7 @@
 // GG Oyun'un TV çatısı: logo, telefonla eşleşme, masaya bağlanma, ses çıkışı. Masada hangi oyun varsa onun TV dosyasını yükler.
 (function (g) {
   'use strict';
-  const SR = 2, DV = 12, SUNUCU = g.GG_SUNUCU || 'https://zfflnrerdevnflchscqe.supabase.co/functions/v1/gg-oyun?forceFunctionRegion=ap-south-1';
+  const SR = 2, DV = 13, SUNUCU = g.GG_SUNUCU || 'https://zfflnrerdevnflchscqe.supabase.co/functions/v1/gg-oyun?forceFunctionRegion=ap-south-1';
   const kac = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])), $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s)), el = h => { const t = document.createElement('div'); t.innerHTML = h.trim(); return t.firstChild; }, sil = e => { if (e && e.parentNode) e.parentNode.removeChild(e); };
   const oku = k => { try { return JSON.parse(localStorage.getItem('gg_tv_' + k)); } catch (e) { return null; } }, yaz = (k, v) => { try { v === null ? localStorage.removeItem('gg_tv_' + k) : localStorage.setItem('gg_tv_' + k, JSON.stringify(v)); } catch (e) { void e; } };
   let izle = null, ekr = 'basla', ofs = 0, eslik = null, kalp = 0, baslaBak = 0, bosSay = 0, oy = null, oyAd = null, bagli = false;

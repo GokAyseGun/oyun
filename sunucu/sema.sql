@@ -17,6 +17,15 @@ alter table public.oyun_deneme enable row level security;
 alter table public.oyun_sifre enable row level security;
 revoke all on public.oyun_masa, public.oyun_gor, public.oyun_sohbet, public.oyun_deneme, public.oyun_sifre from anon, authenticated;
 
+-- Scrabble: masada oylanıp kabul edilen kelimeler. Yalnız gg-oyun işlevi erişir.
+create table if not exists public.oyun_kelime (
+  kelime text primary key check (char_length(kelime) between 2 and 15),
+  an timestamptz not null default now()
+);
+alter table public.oyun_kelime enable row level security;
+revoke all on public.oyun_kelime from anon, authenticated;
+grant select, insert, update, delete on public.oyun_kelime to service_role;
+
 -- Gerçek tahtada (monopoly/masa.html) biten oyunların kaydı. ERP hesabıyla girilmişse yazılır, yoksa kayıt telefonda kalır.
 create table if not exists public.monopoly_oyunlar (
   id uuid primary key,
