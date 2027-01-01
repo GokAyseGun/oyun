@@ -7,13 +7,14 @@
     { id: 'ada', ad: 'Uzak Ada', resim: 'ada/kutu.webp', zemin: '#2A1C14', en: 12, secim: 'yok', tanit: 'Keşfet, yerleş, takas yap, 1–12 kişi' },
     { id: 'hundred', ad: 'One Z Hundred', resim: 'hundred/kutu.webp', zemin: '#7A2016', yakin: 1 },
     { id: 'portale', ad: 'Portale von Molthar', resim: 'portale/kapak.webp', zemin: '#2E2A78', yakin: 1 },
-    { id: 'scrabble', ad: 'Scrabble', resim: 'scrabble/kapak.webp', zemin: '#1B4A3C', en: 12, secim: 'yok', tanit: 'Harflerden kelime kur, 1–12 kişi' },
+    { id: 'koy', ad: 'Karanlık Köy', resim: 'koy/kapak.webp', zemin: '#0E1926', en: 15, secim: 'yok', tanit: 'Köylü vampir, gece çöker, herkes gizlenir, 4–15 kişi' },
     { id: 'tabu', ad: 'Tabu', resim: 'tabu/kapak.webp', zemin: '#43234F', en: 12, secim: 'yok', tanit: 'Yasaklıları söylemeden anlat, 2–12 kişi' },
     { id: 'okey', ad: 'Okey', resim: 'okey/kapak.webp', zemin: '#14505F', en: 8, secim: 'yok', tanit: 'Dört kişilik masa, boş yere bilgisayar oturur' },
     { id: 'yuzbir', ad: '101', resim: 'yuzbir/kapak.webp', zemin: '#6A4A12', en: 8, secim: 'yok', tanit: '101’le açılır, en az ceza yazan kazanır' },
     { id: 'bil', ad: 'Kim Bu', resim: 'bil/kapak.webp', zemin: '#2D3540', en: 12, secim: 'yok', tanit: 'Evet ya da hayırla gizli kişiyi bul, 1–12 kişi' },
     { id: 'tavla', ad: 'Tavla', resim: 'tavla/kapak.webp', zemin: '#4A1722', en: 8, secim: 'pul', tanit: 'İki kişi oynar, kazanan masada kalır' },
-    { id: 'tombala', ad: 'Tombala', resim: 'tombala/kapak.webp', zemin: '#0F4535', en: 12, tanit: 'Torbadan taş çekilir, 2–12 kişi' }
+    { id: 'tombala', ad: 'Tombala', resim: 'tombala/kapak.webp', zemin: '#0F4535', en: 12, tanit: 'Torbadan taş çekilir, 2–12 kişi' },
+    { id: 'scrabble', ad: 'Scrabble', resim: 'scrabble/kapak.webp', zemin: '#1B4A3C', en: 12, secim: 'yok', tanit: 'Harflerden kelime kur, 1–12 kişi' }
   ];
   g.OYUNLAR = g.KUTULAR.filter(o => !o.yakin);
   // Tavla pulları: gövde, halka, orta

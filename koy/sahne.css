@@ -1,0 +1,14 @@
+/* Karanlık Köy sahnesi: telefon ve TV ortak. Eski TV tarayıcıları için sade yazıldı */
+@font-face{font-family:Rakkas;src:url(font/rakkas-latin-ext-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+100-2AF,U+1E00-1EFF,U+20A0-20AB,U+20AD-20CF}
+@font-face{font-family:Rakkas;src:url(font/rakkas-latin-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+20-7E,U+A0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2212}
+.kyD{position:absolute;left:0;top:0;overflow:hidden;-webkit-transform-origin:0 0;transform-origin:0 0;background:#0A0F16}
+.kyD>*{position:absolute;left:0;top:0;width:100%;height:100%}
+.kyG{-webkit-transition:opacity 2.6s ease;transition:opacity 2.6s ease}
+.kyI{background-repeat:repeat-x;background-size:73% 100%;pointer-events:none;height:30%!important;width:246%!important;-webkit-animation:kySis 95s linear infinite;animation:kySis 95s linear infinite}
+.kyI.i1{top:24%;opacity:.55}.kyI.i2{top:60%;opacity:.42;-webkit-animation-duration:62s;animation-duration:62s}
+.gc .kyI{opacity:.22}.gc .kyI.i2{opacity:.16}
+@-webkit-keyframes kySis{from{-webkit-transform:translateX(0)}to{-webkit-transform:translateX(-29.67%)}}
+@keyframes kySis{from{transform:translateX(0)}to{transform:translateX(-29.67%)}}
+.kyE{pointer-events:none}
+.kyA{position:absolute;white-space:nowrap;-webkit-transform:translate(-50%,-100%);transform:translate(-50%,-100%)}
+.kyA{z-index:1}.kyA.ol{z-index:0}.kyA.sn{z-index:2}

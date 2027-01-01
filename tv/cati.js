@@ -10,13 +10,14 @@ t(String.prototype,'padStart',function(n,c){var s=String(this);while(s.length<n)
         { id: 'ada', ad: 'Uzak Ada', resim: 'ada/kutu.webp', zemin: '#2A1C14', en: 12, secim: 'yok', tanit: 'Keşfet, yerleş, takas yap, 1–12 kişi' },
         { id: 'hundred', ad: 'One Z Hundred', resim: 'hundred/kutu.webp', zemin: '#7A2016', yakin: 1 },
         { id: 'portale', ad: 'Portale von Molthar', resim: 'portale/kapak.webp', zemin: '#2E2A78', yakin: 1 },
-        { id: 'scrabble', ad: 'Scrabble', resim: 'scrabble/kapak.webp', zemin: '#1B4A3C', en: 12, secim: 'yok', tanit: 'Harflerden kelime kur, 1–12 kişi' },
+        { id: 'koy', ad: 'Karanlık Köy', resim: 'koy/kapak.webp', zemin: '#0E1926', en: 15, secim: 'yok', tanit: 'Köylü vampir, gece çöker, herkes gizlenir, 4–15 kişi' },
         { id: 'tabu', ad: 'Tabu', resim: 'tabu/kapak.webp', zemin: '#43234F', en: 12, secim: 'yok', tanit: 'Yasaklıları söylemeden anlat, 2–12 kişi' },
         { id: 'okey', ad: 'Okey', resim: 'okey/kapak.webp', zemin: '#14505F', en: 8, secim: 'yok', tanit: 'Dört kişilik masa, boş yere bilgisayar oturur' },
         { id: 'yuzbir', ad: '101', resim: 'yuzbir/kapak.webp', zemin: '#6A4A12', en: 8, secim: 'yok', tanit: '101’le açılır, en az ceza yazan kazanır' },
         { id: 'bil', ad: 'Kim Bu', resim: 'bil/kapak.webp', zemin: '#2D3540', en: 12, secim: 'yok', tanit: 'Evet ya da hayırla gizli kişiyi bul, 1–12 kişi' },
         { id: 'tavla', ad: 'Tavla', resim: 'tavla/kapak.webp', zemin: '#4A1722', en: 8, secim: 'pul', tanit: 'İki kişi oynar, kazanan masada kalır' },
-        { id: 'tombala', ad: 'Tombala', resim: 'tombala/kapak.webp', zemin: '#0F4535', en: 12, tanit: 'Torbadan taş çekilir, 2–12 kişi' }
+        { id: 'tombala', ad: 'Tombala', resim: 'tombala/kapak.webp', zemin: '#0F4535', en: 12, tanit: 'Torbadan taş çekilir, 2–12 kişi' },
+        { id: 'scrabble', ad: 'Scrabble', resim: 'scrabble/kapak.webp', zemin: '#1B4A3C', en: 12, secim: 'yok', tanit: 'Harflerden kelime kur, 1–12 kişi' }
     ];
     g.OYUNLAR = g.KUTULAR.filter(function (o) { return !o.yakin; });
     g.PUL = [{ ad: 'Fildişi', c: '#E6D6B5', h: '#8C4D24', o: '#9E1A17' }, { ad: 'Siyah', c: '#22160F', h: '#CC9E55', o: '#E6E6E0' }, { ad: 'Kırmızı', c: '#B3211D', h: '#F0D9A8', o: '#F4EAD6' }, { ad: 'Lacivert', c: '#1F3F8F', h: '#E3C37A', o: '#F4EAD6' }, { ad: 'Yeşil', c: '#17704A', h: '#E3C37A', o: '#F4EAD6' }, { ad: 'Kehribar', c: '#DB8A12', h: '#6B2A0C', o: '#6B2A0C' }, { ad: 'Turkuaz', c: '#2BA6AD', h: '#F4EAD6', o: '#0D4A52' }, { ad: 'Mor', c: '#6C3390', h: '#E3C37A', o: '#F4EAD6' }];
@@ -402,7 +403,7 @@ var __generator = (this && this.__generator) || function (thisArg, body) {
 };
 (function (g) {
     'use strict';
-    var SR = 2, DV = 17, SUNUCU = g.GG_SUNUCU || 'https://zfflnrerdevnflchscqe.supabase.co/functions/v1/gg-oyun?forceFunctionRegion=ap-south-1';
+    var SR = 2, DV = 18, SUNUCU = g.GG_SUNUCU || 'https://zfflnrerdevnflchscqe.supabase.co/functions/v1/gg-oyun?forceFunctionRegion=ap-south-1';
     var kac = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]); }); }, $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return Array.from(document.querySelectorAll(s)); }, el = function (h) { var t = document.createElement('div'); t.innerHTML = h.trim(); return t.firstChild; }, sil = function (e) { if (e && e.parentNode)
         e.parentNode.removeChild(e); };
     var oku = function (k) { try {
@@ -513,7 +514,7 @@ var __generator = (this && this.__generator) || function (thisArg, body) {
     var pano = function (h) { $('#pano').innerHTML = h || ''; }, ekran = function (k, h) { ekr = k; document.body.className = 'e-' + k; pano(h); };
     var bildir = function () { if (bagli && oy)
         g.BAGM.gonder('tv', oy.yer()); };
-    var T = { kac: kac, $: $, $$: $$, el: el, sil: sil, oku: oku, yaz: yaz, simdi: simdi, uyu: uyu, iste: iste, gur: gur, nota: nota, soyle: soyle, sesAl: sesAl, pano: pano, bildir: bildir, tazele: function () { return tazele(); }, izle: function () { return izle; }, sahne: $('#sahne') };
+    var T = { DV: DV, kac: kac, $: $, $$: $$, el: el, sil: sil, oku: oku, yaz: yaz, simdi: simdi, uyu: uyu, iste: iste, gur: gur, nota: nota, soyle: soyle, sesAl: sesAl, pano: pano, bildir: bildir, tazele: function () { return tazele(); }, izle: function () { return izle; }, sahne: $('#sahne') };
     var kodY = function (k) { return k.slice(0, 3) + ' ' + k.slice(3); }, marka = '<div class="mrk"><img src="ortak/logo.webp" alt="GG"><b>Oyun</b></div>';
     function kodEkr() {
         oyunKapat();
