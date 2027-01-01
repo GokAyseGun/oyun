@@ -3948,7 +3948,8 @@ var __values = (this && this.__values) || function(o) {
         var ekran = function (k, h) { ekr = k; document.body.className = 'e-' + k; T.pano(h || ''); $('#oyun').style.display = k === 'oyun' ? 'block' : 'none'; if (k !== 'oyun') {
             temizle();
         } };
-        var temizle = function () { $('#orta').innerHTML = ''; tapuK = null; if (D && D.durum !== 'bitti')
+        var temizle = function () { if (!acik)
+            return; $('#orta').innerHTML = ''; tapuK = null; if (D && D.durum !== 'bitti')
             document.body.className = 'e-' + ekr; bultenKapat(); };
         var sonV = function () { return kuy.length ? kuy[kuy.length - 1].v : D ? D.v : 0; }, bildir = T.bildir;
         function al(v) { if (!v || !v.v || !D || v.v <= sonV())
@@ -4996,12 +4997,12 @@ var __values = (this && this.__values) || function(o) {
                 });
             });
         }
-        function sonuc() { if ($('#orta .son') || !GS || GS.asama !== 'bitti')
+        function sonuc() { if (!acik || $('#orta .son') || !GS || GS.asama !== 'bitti')
             return; temizle(); document.body.className = 'e-oyun bitti'; var S = GS, L = S.sonuc, w = L[0].i, N = { sure: 'Süre doldu', hedef: 'Servet hedefi tamamlandı', iflas: 'İlk iflasla bitti' }; cal('bitti'); Y.kutla(w); $('#ust').innerHTML = ''; $('#zarlar').innerHTML = ''; $('#orta').appendChild(el("<div class=\"son\"><h1>".concat(kac(ad(w)), " kazand\u0131</h1>").concat(S.bitNeden ? "<p>".concat(N[S.bitNeden] || '', "</p>") : '', "<ol>").concat(L.map(function (x, n) { return "<li><b>".concat(n + 1, "</b>").concat(py(x.i), "<span>").concat(kac(ad(x.i)), "</span><strong>").concat(S.o[x.i].iflas ? S.o[x.i].ayrildi ? 'Ayrıldı' : 'İflas' : tl(x.servet), "</strong></li>"); }).join(''), "</ol></div>"))); }
         function sohbet(x) { if (!x || ekr !== 'oyun')
             return; var e = $('#kartlar').children[x.i]; if (!e)
             return; $$('.bal', e).length && e.querySelector('.bal') && sil(e.querySelector('.bal')); var m = String(x.m), b = el("<span class=\"bal".concat(m.length < 5 ? ' em' : '', "\">").concat(kac(m.length > 70 ? m.slice(0, 68) + '…' : m), "</span>")); e.appendChild(b); cal('mesaj'); setTimeout(function () { return sil(b); }, 5200); }
-        function kapat() { acik = false; kuy = []; atla(); clearInterval(sayT); clearTimeout(tikT); document.body.removeAttribute('data-ony'); document.body.removeAttribute('data-bant'); if (Y) {
+        function kapat() { acik = false; ekr = 'kapali'; kuy = []; atla(); clearInterval(sayT); clearTimeout(tikT); document.body.removeAttribute('data-ony'); document.body.removeAttribute('data-bant'); if (Y) {
             Y.dur();
             var x = Y.c.gl.getExtension('WEBGL_lose_context'), e = $('#c');
             if (e)

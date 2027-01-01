@@ -15,7 +15,7 @@ canvas{display:block}
 #pano:empty{display:none}
 #pano{z-index:1}
 .e-oyun #pano,.e-tombala #pano{display:none}
-.e-kod,.e-bekle{background:#122338;background:-webkit-radial-gradient(30% 45%,ellipse farthest-corner,#24466B 0,#17304D 50%,#102033 100%);background:radial-gradient(ellipse farthest-corner at 30% 45%,#24466B 0,#17304D 50%,#102033 100%)}
+.e-kod #pano,.e-bekle #pano{background:#122338;background:-webkit-radial-gradient(30% 45%,ellipse farthest-corner,#24466B 0,#17304D 50%,#102033 100%);background:radial-gradient(ellipse farthest-corner at 30% 45%,#24466B 0,#17304D 50%,#102033 100%)}
 .mrk{position:absolute;left:5vw;top:7vh;white-space:nowrap}
 .mrk img{height:17vh;width:auto;vertical-align:middle;margin-right:-3vh}
 .mrk b{font-size:13vh;font-weight:900;letter-spacing:-.035em;line-height:1;vertical-align:middle;color:#F0E6CF}
