@@ -111,7 +111,7 @@
           if (t === 'yerine') { sart(S.faz !== 'elson' && !botMu(r, S.sira) && yok(r, sirasi(r, S.o[S.sira]), simdi) && (K.ev || y >= 0), 'Oyuncu masada, biraz bekle'); turOyna(r, T, simdi, S.sira); sonra(); return; }
           sart(y >= 0, 'Bu oyunda izliyorsun'); sart(S.faz !== 'elson' && S.sira === y, 'Sıra sende değil');
           if (t === 'cek') { sart(S.faz === 'cek', 'Taşını çektin, şimdi bir taş at'); cek(r, T, simdi, y, !!h.sol); sonra(); return; }
-          sart(S.faz === 'at', 'Önce taş çek'); if (t === 'at') at(r, T, simdi, y, h.tas); else if (t === 'ac') ac(r, T, simdi, y, !!h.c, h.per); else if (t === 'isle') isle(r, T, simdi, y, h.tas, h.m); else if (t === 'geri') geri(r, T, simdi, y); else sart(0, 'Bilinmeyen işlem'); sonra(); return;
+          sart(S.faz === 'at', 'Önce taş çek'); if (t === 'at') at(r, T, simdi, y, h.tas); else if (t === 'ac') ac(r, T, simdi, y, !!h.c, h.per); else if (t === 'isle') { if (h.L === undefined) isle(r, T, simdi, y, h.tas, h.m); else { sart(Array.isArray(h.L) && h.L.length && h.L.length < 22 && h.L.every(Array.isArray), 'Bilinmeyen işlem'); for (const [a, m] of h.L) isle(r, T, simdi, y, a, m); } } else if (t === 'geri') geri(r, T, simdi, y); else sart(0, 'Bilinmeyen işlem'); sonra(); return;
         }); const r = x.r, n = r.kisi.findIndex(q => q.h === k.h); return { ...(x.ayni ? gorunum(r, x.simdi) : x.G), benim: benim(r, n) };
       }
     };

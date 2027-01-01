@@ -1477,7 +1477,87 @@ var __values = (this && this.__values) || function(o) {
         }
         return { ob: ob.concat(iki), tek: tek };
     }
-    g.YUZBIR = { oku: oku, ciftMi: ciftMi, deger: deger, toplam: toplam, yeri: yeri, yerler: yerler, ekle: ekle, enIyi: enIyi, ciftler: ciftler, bol: bol, diz: diz };
+    function hepsi(H, mas, ok, o) {
+        var e_2, _a;
+        if (o === void 0) { o = {}; }
+        var koru = new Set(o.koru || []), jk = function (t) { return M.okeyMi(t, ok); }, L = H.filter(function (t) { return !jk(t) && !koru.has(t); }), J = H.filter(function (t) { return jk(t) && !koru.has(t); });
+        var en = { p: 0, y: [], m: mas }, dg = 0;
+        var gor = new Set();
+        var ara = function (K, m, y, p) {
+            var e_3, _a;
+            if (p > en.p)
+                en = { p: p, y: y, m: m };
+            if (y.length >= H.length - 1 || ++dg > 3000)
+                return;
+            var _loop_3 = function (t) {
+                var e_4, _b;
+                var _loop_4 = function (i) {
+                    var y2 = __spreadArray(__spreadArray([], __read(y), false), [[t, i]], false), a = y2.map(function (q) { return q.join(); }).sort().join(' ');
+                    if (gor.has(a))
+                        return "continue";
+                    gor.add(a);
+                    ara(K.filter(function (x) { return x !== t; }), m.map(function (q, x) { return x === i ? ekle(q, t, yeri(q, t, ok)) : q; }), y2, p + deger(t, ok) + 1 + (t === o.sol ? 900 : 0));
+                };
+                try {
+                    for (var _c = (e_4 = void 0, __values(yerler(m, t, ok))), _d = _c.next(); !_d.done; _d = _c.next()) {
+                        var i = _d.value;
+                        _loop_4(i);
+                    }
+                }
+                catch (e_4_1) { e_4 = { error: e_4_1 }; }
+                finally {
+                    try {
+                        if (_d && !_d.done && (_b = _c.return)) _b.call(_c);
+                    }
+                    finally { if (e_4) throw e_4.error; }
+                }
+            };
+            try {
+                for (var K_1 = __values(K), K_1_1 = K_1.next(); !K_1_1.done; K_1_1 = K_1.next()) {
+                    var t = K_1_1.value;
+                    _loop_3(t);
+                }
+            }
+            catch (e_3_1) { e_3 = { error: e_3_1 }; }
+            finally {
+                try {
+                    if (K_1_1 && !K_1_1.done && (_a = K_1.return)) _a.call(K_1);
+                }
+                finally { if (e_3) throw e_3.error; }
+            }
+        };
+        ara(L, mas, [], 0);
+        var y = en.y, m = en.m;
+        if (J.length && (H.length - y.length - J.length < 2 || o.kal !== undefined && o.kal < 6 || J.includes(o.sol))) {
+            var _loop_2 = function (t) {
+                if (y.length >= H.length - 1)
+                    return "break";
+                var i = yerler(m, t, ok)[0];
+                if (i === undefined)
+                    return "break";
+                y = __spreadArray(__spreadArray([], __read(y), false), [[t, i]], false);
+                var q = i;
+                m = m.map(function (z, x) { return x === q ? ekle(z, t, yeri(z, t, ok)) : z; });
+            };
+            try {
+                for (var J_1 = __values(J), J_1_1 = J_1.next(); !J_1_1.done; J_1_1 = J_1.next()) {
+                    var t = J_1_1.value;
+                    var state_1 = _loop_2(t);
+                    if (state_1 === "break")
+                        break;
+                }
+            }
+            catch (e_2_1) { e_2 = { error: e_2_1 }; }
+            finally {
+                try {
+                    if (J_1_1 && !J_1_1.done && (_a = J_1.return)) _a.call(J_1);
+                }
+                finally { if (e_2) throw e_2.error; }
+            }
+        }
+        return y;
+    }
+    g.YUZBIR = { oku: oku, ciftMi: ciftMi, deger: deger, toplam: toplam, yeri: yeri, yerler: yerler, ekle: ekle, hepsi: hepsi, enIyi: enIyi, ciftler: ciftler, bol: bol, diz: diz };
 })(typeof globalThis !== 'undefined' ? globalThis : window);
 
 ;
