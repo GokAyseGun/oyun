@@ -75,9 +75,9 @@
 
     /* ---------- masa ---------- */
     function sahneAc() {
-      const y = $('.okC'); if (!y || S3Y) return; if (!S3) { const t = document.createElement('canvas'); let s = null; try { s = g.OKEY3.kur(t, { sade: 1, egim: 76, fov: 16, pay: .97, ses: cal }); } catch (e) { console.warn('masa', e); } if (!s) { S3Y = 1; y.append(el('<p class="oNot okYok">Bu telefon masayı çizemedi. Taşlar yine de çalışır.</p>')); return; } S3 = { t, s }; t.addEventListener('webglcontextlost', () => { S3 = null; if (acik) setTimeout(() => { if (acik) { masaKoy(); ciz(); } }, 400); });
+      const y = $('.okC'); if (!y || S3Y) return; if (!S3) { const t = document.createElement('canvas'); let s = null; try { s = g.OKEY3.kur(t, { sade: 1, egim: 72, fov: 18, pay: .985, doku: { ist: A_.KOK + 'okey/istaka.webp' }, ses: cal }); } catch (e) { console.warn('masa', e); } if (!s) { S3Y = 1; y.append(el('<p class="oNot okYok">Bu telefon masayı çizemedi. Taşlar yine de çalışır.</p>')); return; } S3 = { t, s }; t.addEventListener('webglcontextlost', () => { S3 = null; if (acik) setTimeout(() => { if (acik) { masaKoy(); ciz(); } }, 400); });
         t.addEventListener('click', e => { const r = ku(t), [x, y] = yr(e), n = S3.s.bul(x - r.left, y - r.top); if (n === 'orta') { if (siram('at') && secili >= 0) bitir(secili); else cek(0); } else if (n === 'k3') cek(1); else if (n === 'k0' && siram('at') && secili >= 0) tasAt(secili); }); masaKoy(); }
-      if (S3.t.parentNode !== y) y.prepend(S3.t); const w = y.clientWidth, h = y.clientHeight, an = w + '|' + h; if (w && h && S3.an !== an) { S3.an = an; S3.s.boyut(w, h, Math.min(3, devicePixelRatio || 1));  }
+      if (S3.t.parentNode !== y) y.prepend(S3.t); const w = y.clientWidth, h = y.clientHeight, an = w + '|' + h; if (w && h && S3.an !== an) { S3.an = an; S3.s.boyut(w, h, Math.min(3, devicePixelRatio || 1)); const k = S3.s.kenar(); y.style.setProperty('--kx', k.x + 'px'); y.style.setProperty('--ky', k.y + 'px'); y.style.setProperty('--ko', k.orta + 'px');  }
     }
     const masaD = S => ({ kal: S.kal, gos: S.gos, at: S.at, an: S.an, hs: S.hs, son: S.son && !S.son.bos ? S.son.tas : -1 });
     function masaKoy() { if (S3 && D && D.S && D.S.gos !== undefined) { S3.s.koy(masaD(D.S), bakY()); isaret(); } }
@@ -145,7 +145,7 @@
         <p class="oNot">Biten elde diğerlerinden 2 puan düşer. Okey atarak ya da çift bitince 4, ikisi birdense 8.</p></div>
         <footer class="oAltB">${ev() ? `<button class="oBuy tek" data-ok="basla"><b>Taşları dağıt</b></button><div class="oIki"><button class="oDug sade" data-ok="gecE">${ik('degis')}Başka oyuna geç</button></div>` : '<p class="oNot">Masayı açan başlatınca taşlar dağıtılır.</p>'}</footer>`);
     }
-    function kart(y, yr) { const S = D.S, i = kimY(y), k = D.kisi[i], su = akt >= 0 ? akt === y : S.faz !== 'elson' && S.sira === y && S.gos !== undefined, es = D.ayar.es && yerim() >= 0 && y !== yerim() && y % 2 === yerim() % 2; return `<div class="okK ${yr}${su ? ' su' : ''}">${yr === 'a' ? harf(i) : ''}<span><b>${adY(y)}</b><small>${k && k.yok && !k.bot ? 'Telefonu kapalı' : es ? 'Eşin' : yr === 'a' && siram() && !(islenen && akt !== y) ? S.faz === 'cek' ? 'Taş çek' : 'Bir taş at' : ''}</small></span><strong>${S.p[y]}</strong><i class="sr"><i></i></i></div>`; }
+    function kart(y, yr) { const S = D.S, i = kimY(y), k = D.kisi[i], su = akt >= 0 ? akt === y : S.faz !== 'elson' && S.sira === y && S.gos !== undefined, es = D.ayar.es && yerim() >= 0 && y !== yerim() && y % 2 === yerim() % 2; return `<div class="okK ${yr}${su ? ' su' : ''}">${yr === 'a' ? harf(i) : ''}<span><b>${adY(y)}</b><small>${k && k.yok && !k.bot ? 'Telefonu kapalı' : es ? 'Eşin' : yr === 'a' && siram() && !(islenen && akt !== y) ? S.faz === 'cek' ? 'Taş çek' : 'Taş at' : ''}</small></span><strong>${S.p[y]}</strong><i class="sr"><i></i></i></div>`; }
     // Ekranın altındaki tek cümle: şimdi ne yapılacak
     function durumY() { const S = D.S, y = yerim(); if (S.faz === 'elson' || islenen && S.sira !== y) return ''; const k = D.kisi[kimY(S.sira)]; return `${kac(ad(kimY(S.sira)))} ${k && k.bot ? 'düşünüyor' : 'oynuyor'}`; }
     function oyun(ara) {

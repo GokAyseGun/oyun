@@ -1,0 +1,41 @@
+/* 101: okeyin görünümü üstüne; 22 taşlık ıstaka, açma göstergesi, dikey ad etiketleri, el sonu çizelgesi */
+.on.oky.yb .k-oyun{--tw:min(calc((var(--W) - var(--sl) - var(--sr) - 22px)/16 - 2px),calc((var(--H)*.47 - 38px)/2.72));grid-template-columns:clamp(112px,15.5%,160px) minmax(0,1fr) clamp(146px,20.5%,200px)}
+.yb .ybI{grid-column:1/4;position:relative}
+.yb .okI{grid-template-columns:repeat(16,calc(var(--tw) + 2px))}
+.yb .okY:nth-child(14n+1),.yb .okY:nth-child(14n){border-radius:0}
+.yb .okY:nth-child(16n+1){border-radius:7px 0 0 7px}.yb .okY:nth-child(16n){border-radius:0 7px 7px 0}
+.yb .okY.cft::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:5px;background:#BFE2F0;z-index:1}
+.yb .okI .okT.sol{outline:3px solid #FF8A5C}
+.ybT{position:absolute;left:50%;top:-17px;z-index:3;transform:translateX(-50%);display:flex;gap:6px;pointer-events:none}
+.tasir .ybT{visibility:hidden}
+.ybT span{padding:2px 13px 3px;border-radius:12px;background:#F4E9CF;color:#14323D;font-size:16px;font-weight:600;white-space:nowrap;box-shadow:0 2px 7px rgba(3,24,32,.5)}
+.ybT b{font-weight:900;font-size:19px}
+.ybT .tm{background:#2BB673;color:#06281A}
+.yb .okK.ac{box-shadow:inset 0 0 0 2px #2BB673}
+.yb .okCk.sira{grid-template-rows:none;grid-auto-rows:minmax(0,1fr);align-content:stretch}
+.yb .okCk.sira .ana{order:0}
+.yb .okCk .ac{background:#2BB673;color:#06281A;font-size:19px;font-weight:900}
+.yb .okCk .oDug{max-height:74px}
+.okPer.ceza>div{background:#C31F1A;color:#fff}
+/* el sonu */
+.okSon.ybS>div{display:block;width:min(calc(var(--W) - 20px),640px);text-align:center;padding:12px 18px 14px}
+.ybS table{width:100%;border-collapse:separate;border-spacing:0 5px;margin:6px 0}
+.ybS th{font-size:15px;font-weight:600;color:#C4E1EA;text-align:right;padding:0 12px}
+.ybS td{background:rgba(5,32,42,.5);text-align:right;padding:4px 12px;font-size:20px;font-weight:800}
+.ybS td:first-child{display:flex;align-items:center;gap:10px;text-align:left;border-radius:12px 0 0 12px;padding-left:7px}
+.ybS td:last-child{border-radius:0 12px 12px 0}
+.ybS td span{display:grid;line-height:1.1}
+.ybS td b{font-size:18px;font-weight:900}
+.ybS td small{font-size:14px;font-weight:500;color:#C4E1EA}
+.ybS td:nth-child(3){color:#FFB3A6}
+.ybS .iyi{color:#7BE3AC}
+.ybS .ben td{background:#226B80}
+.ybS .okH{width:34px;height:34px;font-size:18px}
+.ybS td strong{font-size:25px}
+.ybS .oBuy{width:min(100%,340px);margin-top:4px}
+.alcak .ybS td{padding:2px 12px;font-size:17px}.alcak .ybS .okH{width:28px;height:28px}.alcak .ybS table{border-spacing:0 3px;margin:2px 0}
+.alcak .ybT{top:-14px}.alcak .ybT span{font-size:14px;padding:1px 10px 2px}.alcak .ybT b{font-size:16px}
+.yb .okBs i{font-style:normal}.yb .okBs b{white-space:nowrap}
+.alcak.yb .okBs i{display:none}.alcak.yb .okBs b{font-size:15px}.alcak.yb .okBs{gap:7px}
+.yb .okCk .ac:disabled{background:rgba(8,44,57,.6);color:#BFE2F0;font-size:16px}
+.yb .okK.u b{font-size:14px}.yb .okK.u strong{font-size:17px}.yb .okK.u{padding:3px 9px 4px}.yb .okK.u>span{gap:5px}

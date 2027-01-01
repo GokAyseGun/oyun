@@ -10,7 +10,8 @@ const D = {
   monopoly: ['monopoly/veri.js', 'monopoly/mugla.js', 'monopoly/motor.js', 'monopoly/haber.js', 'monopoly/cark3b.js', 'monopoly/model3b.js', 'monopoly/onay.js', 'tv/kaynak/sahne.js', 'tv/kaynak/yonetmen.js', 'tv/kaynak/tvmonopoly.js'],
   tombala: ['tombala/torba3b.js', 'tv/kaynak/tvtombala.js'],
   tavla: ['tavla/motor.js', 'tavla/zaryol.js', 'tavla/tahta3b.js', 'tv/kaynak/tvtavla.js'],
-  okey: ['okey/motor.js', 'okey/tas.js', 'okey/masa3b.js', 'tv/kaynak/tvokey.js']
+  okey: ['okey/motor.js', 'okey/tas.js', 'okey/masa3b.js', 'tv/kaynak/tvokey.js'],
+  yuzbir: ['okey/motor.js', 'okey/tas.js', 'okey/masa3b.js', 'yuzbir/motor.js', 'tv/kaynak/tvyuzbir.js']
 };
 for (const ad in D) {
   const s = D[ad].map(f => { const x = fs.readFileSync(path.join(k, f), 'utf8'); if (f.endsWith('model3b.js')) return x; return ts.transpileModule(x, { compilerOptions: { target: ts.ScriptTarget.ES5, downlevelIteration: true, module: ts.ModuleKind.None, removeComments: true, ignoreDeprecations: '5.0' } }).outputText; });

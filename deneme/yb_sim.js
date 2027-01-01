@@ -1,0 +1,27 @@
+// 101: kural ve sunucu benzetimi. Katlamalı, eşli, cezalı, çift, soldan alma ve geri bırakma, katılma, kalkma, süre; ellerin yayına sızmadığı
+require('./yukle');const A=require('assert');let an=1.8e12;const depo=require('./on_depo')(()=>an),yayin=[];const S=CEKIRDEK.kur(depo,async(k,o,v)=>{yayin.push([o,v]);},()=>an),Y=YUZBIR,Z=YUZBIR_ZEKA,q=(b,ip='a')=>S({sr:1e9,...b},ip),rs=n=>Math.floor(Math.random()*n);
+const say={mac:0,el:0,bit:0,okeyle:0,elden:0,bos:0,ac:0,cift:0,isle:0,cez:0,geri:0,sol:0,at:0,tik:0,katil:0,git:0,yerine:0,sure:0},acan={};
+(async()=>{await depo.ayarYaz({sifre:await CEKIRDEK.sifreOz('123456','t'),tuz:'t'});const c=(await q({is:'giris',sifre:'123456'})).cihaz;
+for(let n=0;n<+(process.argv[2]||14);n++){depo._.M.clear();const ins=1+n%6,hiz=['y','n','h'][n%3],a=await q({is:'masaAc',oyun:'yuzbir',cihaz:c,ad:'Kurucu',piyon:1,pul:2});A(a.ok,a.hata);const id=a.jeton.split('.')[0],m=()=>depo._.M.get(id),T=()=>m().veri,J={Kurucu:a.jeton},kod=(await q({is:'durum',jeton:a.jeton})).benim.kod;
+ for(let i=1;i<ins;i++){const r=await q({is:'katil',kod,ad:'O'+i},'x'+i);A(r.ok,r.hata);J['O'+i]=r.jeton;}const izle=(await q({is:'durum',jeton:a.jeton})).izle,K=h=>q({is:'yuzbir',jeton:a.jeton,h}),es=n%4===1,kt=n%3===1,cz=n%5!==4;
+ A((await K({t:'ayar',ayar:{hiz,sureli:n%2===1,sn:30,el:[3,5][n%2],es,kt,cz,sev:1+n%3}})).ok);let r=await K({t:'basla'});A(r.ok,r.hata);say.mac++;let adim=0,el=0,once=[0,0,0,0];
+ const kimde=()=>{const s=T().S;return m().kisi.find(x=>x.no===s.o[s.sira]);};
+ const denet=()=>{const s=T().S;if(!s||m().durum!=='oyun'||s.faz==='elson')return;const H=[...s.H.flat(),...s.D,...s.at.flat(),s.gos,...s.mas.flatMap(p=>p.L)];A.equal(H.length,106);A.equal(new Set(H).size,106);s.mas.forEach(p=>A(p.c?Y.ciftMi(p.L,s.ok):Y.oku(p.L,s.ok),JSON.stringify(p)));A(s.H.every(h=>h.length>0));A.equal(new Set(s.o).size,4);[0,1,2,3].forEach(y=>{if(!s.ac[y]){A.equal(s.H[y].length,y===s.sira&&s.faz==='at'?22:21);A(!s.mas.some(p=>p.y===y));}else A(kt||s.acp[y]>=(s.ac[y]===2?5:101));});};
+ const sizma=()=>{for(const [o,v] of yayin.splice(0)){if(o!=='d'||!v.S)continue;A(!('benim'in v)&&!('H'in v.S)&&!('D'in v.S));for(const x of v.A){if(x.t==='cek')A(x.sol?x.tas!==undefined:x.tas===undefined);if(x.t==='ac'){say.ac++;if(x.c)say.cift++;}if(say[x.t]!==undefined&&['isle','cez','geri'].includes(x.t))say[x.t]++;}}};
+ while(m().durum==='oyun'&&adim++<9000){denet();sizma();const s=T().S,k=kimde();if(s.el!==el){el=s.el;say.el++;const d=await q({is:'durum',izle});A(d.ok&&!d.benim);const d2=await q({is:'durum',jeton:a.jeton}),y=s.o.indexOf(d2.benim.no);if(y>=0)A.deepEqual(d2.benim.h,s.H[y]);}
+  if(s.faz==='elson'){if(s.son.bos)say.bos++;else{say.bit++;say.okeyle+=s.son.okeyle;say.elden+=s.son.elden;A.equal(s.son.yaz[s.son.kim],-101*s.son.kat);}const ak=s.ac.filter(x=>x).length;acan[ak]=(acan[ak]||0)+1;if(hiz==='y'){an+=9000;r=await K({t:'tamam',kn:T().kn});A(r.ok,r.hata);}else{an=Math.max(an,T().uyan);r=await q({is:'tik',oyun:'yuzbir',izle});A(r.ok&&!r.ayni);say.tik++;}continue;}
+  if(k.bot){an=Math.max(an+10,T().uyan);r=await q({is:'tik',oyun:'yuzbir',jeton:a.jeton});A(r.ok&&!r.ayni,'bilgisayar oynamadı '+JSON.stringify(r).slice(0,300));say.tik++;if(rs(200)===0&&m().kisi.filter(x=>!x.bot).length<8){const ad='Y'+rs(1e6),h=await q({is:'katil',kod,ad},'y'+rs(1e6));A(h.ok,h.hata);J[ad]=h.jeton;say.katil++;}continue;}
+  const P=h=>q({is:'yuzbir',jeton:J[k.ad],h}),y=s.sira;an+=500;if(rs(3)===0)await q({is:'gor',jeton:J[k.ad]});
+  if(T().S.biter&&rs(12)===0){an=Math.max(an,T().uyan);await q({is:'gor',jeton:a.jeton});r=await q({is:'tik',oyun:'yuzbir',izle});A(r.ok&&!r.ayni);say.sure++;continue;}
+  if(!k.ev&&rs(150)===0){r=await P({t:'git'});A(r.ok,r.hata);delete J[k.ad];say.git++;continue;}
+  if(!k.ev&&rs(60)===0){an+=40000;r=await K({t:'yerine',kn:T().kn});A(r.ok,r.hata);say.yerine++;continue;}
+  const X=()=>T().S,bitti=()=>m().durum!=='oyun'||X().sira!==y||X().faz==='elson';
+  if(X().faz==='cek'){A(!(await P({t:'at',tas:X().H[y][0]})).ok);let sol=Z.cek(X(),y,2);if(!sol&&rs(9)===0&&X().at[(y+3)%4].length){r=await P({t:'cek',sol:true});A(r.ok,r.hata);r=await P({t:'at',tas:X().H[y][0]});A(!r.ok);r=await P({t:'geri'});A(r.ok,r.hata);A(!(await P({t:'cek',sol:true})).ok);}if(sol)say.sol++;r=await P({t:'cek',sol:!!sol});A(r.ok,r.hata);A(r.benim.h.length===X().H[y].length);}
+  if(!X().ac[y]){const H=X().H[y];A(!(await P({t:'ac',c:0,per:[H.slice(0,3)]})).ok);if(X().mas.length)A(!(await P({t:'isle',tas:H[0],m:0})).ok);}
+  const o=Z.ac(X(),y);if(o){r=await P({t:'ac',c:!!o.c,per:o.per});A(r.ok,r.hata);}for(;;){const w=(X().sol!==null&&Z.isle(X(),y,X().sol))||Z.isle(X(),y);if(!w)break;r=await P({t:'isle',tas:w.t,m:w.m});A(r.ok,r.hata);}
+  if(X().sol!==null){r=await P({t:'geri'});A(r.ok,r.hata);r=await P({t:'cek'});A(r.ok,r.hata);}const p0=X().p[y],H0=X().H[y].length,z=Z.at(X(),y,2,cz),ceza=cz&&H0>1&&(OKEY.okeyMi(z,X().ok)||Z.islek(X(),z));r=await P({t:'at',tas:z});A(r.ok,r.hata);say.at++;if(ceza&&X().faz!=='elson')A.equal(X().p[y],p0+101);void bitti;void once;
+ }
+ A.equal(m().durum,'son','oyun bitmedi '+adim);const so=(await q({is:'durum',jeton:a.jeton})).sonuc;A(so.kz.length);A.equal(so.el,[3,5][n%2]);A.equal(so.tp[so.kz[0]],Math.min(...so.tp));if(es)A(so.kz.length%2===0);r=await K({t:'lobi'});A(r.ok);r=await q({is:'oyunDegis',jeton:a.jeton,oyun:'okey'});A(r.ok,r.hata);r=await q({is:'oyunDegis',jeton:a.jeton,oyun:'yuzbir'});A(r.ok,r.hata);
+}
+console.log(JSON.stringify(say),'açan kişi',acan);
+})().catch(e=>{console.error(e);process.exit(1);});

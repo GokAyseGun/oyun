@@ -557,8 +557,8 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
         }
         return { V: V, I: I };
     }
-    var KES = [[1.02, 0], [1.02, .34], [.94, .42], [.80, .42], [.74, .30], [.18, .36], [.08, 1.02], [.02, 1.10], [-.10, 1.10], [-.16, .98], [-.66, 1.04], [-.74, 1.62], [-.82, 1.70], [-.98, 1.70], [-1.06, 1.62], [-1.10, 0]], IB = 8.9;
-    function istAg() {
+    var KES = [[1.02, 0], [1.02, .34], [.94, .42], [.80, .42], [.74, .30], [.18, .36], [.08, 1.02], [.02, 1.10], [-.10, 1.10], [-.16, .98], [-.66, 1.04], [-.74, 1.62], [-.82, 1.70], [-.98, 1.70], [-1.06, 1.62], [-1.10, 0]];
+    function istAg(IB) {
         var e_4, _a, e_5, _b, e_6, _c;
         var V = [], I = [], x = IB / 2;
         var u = 0;
@@ -567,7 +567,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
             try {
                 for (var _d = (e_4 = void 0, __values([[-x, a, u], [x, a, u], [x, b, u + l], [-x, b, u + l]])), _e = _d.next(); !_e.done; _e = _d.next()) {
                     var _f = __read(_e.value, 3), X = _f[0], p = _f[1], w = _f[2];
-                    V.push(X, p[1], p[0], n[0], n[1], n[2], X / 9.2 + .5, w / 4.4, k(p[1]));
+                    V.push(X, p[1], p[0], n[0], n[1], n[2], X / (IB + .3) + .5, w / 4.4, k(p[1]));
                 }
             }
             catch (e_4_1) { e_4 = { error: e_4_1 }; }
@@ -636,7 +636,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
         for (var i = 0; i < 3; i++)
             gl.enableVertexAttribArray(i);
         var yukle = function (A) { var v = gl.createBuffer(), i = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, v); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(A.V), gl.STATIC_DRAW); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, i); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(A.I), gl.STATIC_DRAW); return { v: v, i: i, n: A.I.length }; };
-        var XM = 9.3, ZM = 8.1, AG = __assign({ tas: yukle(tasAg(o.sade ? 8 : 6)), kare: yukle(duz(1, 1, function (p, q) { return [p, q, 0]; })) }, (o.sade ? {} : { masa: yukle(duz(XM, ZM, function (p, q) { return [p * .5 + .5, q * .5 + .5, 1]; })), ist: yukle(istAg()) }));
+        var YB = !!o.yb, SR = YB ? 11 : 8, IB = YB ? 12.05 : 8.9, XM = 9.3, ZM = 8.1, AG = __assign({ tas: yukle(tasAg(o.sade ? 8 : 6)), kare: yukle(duz(1, 1, function (p, q) { return [p, q, 0]; })), ist: yukle(istAg(IB)) }, (o.sade ? {} : { masa: yukle(duz(XM, ZM, function (p, q) { return [p * .5 + .5, q * .5 + .5, 1]; })) }));
         var doku = function (k, mip) {
             var e_7, _a;
             var t = gl.createTexture();
@@ -699,17 +699,79 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                     }
                     return [2];
             }
-        }); }); }, hazir = Promise.all(__spreadArray([yazi()], __read((o.sade ? [] : [resim('masa', 1024, 1024), resim('ist', 1024, 256)])), false));
-        var SD = !!o.sade, ZG = SD ? 3.5 : ZM, KO = SD ? [6, 2.36] : [6.55, 5.95], TS = SD ? 1.42 : 1.5, YS = 1, DXM = SD ? -1.05 : 0;
-        var XG = SD ? 7.1 : XM;
-        var bak = 0;
+        }); }); }, hazir = Promise.all(__spreadArray([yazi(), resim('ist', 1024, 256)], __read((o.sade ? [] : [resim('masa', 1024, 1024)])), false));
+        var SD = !!o.sade, ZG = SD ? 3.95 : ZM, KO = SD ? [5.7, YB ? 2.72 : 2.66] : [6.55, 5.95], TS = SD ? YB ? 1.3 : 1.42 : 1.5, RS = SD ? YB ? .47 : .68 : YB ? .8 : 1, IZ = SD ? [ZG - RS * 1.02, 7] : [6.35, 7.45];
+        var XG = SD ? 7.9 : XM, bak = 0;
         var yon = function (y) { return (y - bak + 4) % 4; }, ACI = [0, PI / 2, PI, -PI / 2];
         var kose = function (y) { var p = yon(y); return [p === 0 || p === 1 ? KO[0] : -KO[0], p === 0 || p === 3 ? KO[1] : -KO[1]]; };
-        var DX = 1.13 * TS * (SD ? .67 : .9), DZ = 1.5 * TS * (SD ? .67 : .9), DS = TS * (SD ? .67 : .9), DY = SD ? .45 : -1.05, desteYer = function (i) { var q = i / 5 | 0; return { x: DXM + (q % 5 - 2) * DX, y: TD * DS * (i % 5 + .5), z: DY + ((q / 5 | 0) - .5) * DZ, ry: (rasl(i) - .5) * .05, rx: PI, s: DS }; };
-        var gosYer = function () { return ({ x: SD ? 2.7 : 0, y: TD * TS * 1.16 / 2, z: SD ? DY : 3.05, ry: 0, rx: 0, s: TS * 1.16 }); }, atYer = function (y, n, t) { var k = kose(y); return { x: k[0] + (rasl(t) - .5) * .22, y: TD * TS * (n + .5), z: k[1] + (rasl(t + 200) - .5) * .18, ry: (rasl(t + 400) - .5) * .16, rx: 0, s: TS }; };
-        var istYer = function (y, i) { var p = yon(y); if (SD)
-            return { x: [0, XG + 1.6, 0, -XG - 1.6][p], y: .8, z: [ZG + 1.9, 0, -ZG - 1.7, 0][p], ry: 0, rx: 0, s: TS }; var on = i < 8, a = ACI[p], lx = ((i % 8) - 3.5) * 1.045, lz = on ? .36 : -.48, ly = on ? 1.02 : 1.72, c = Math.cos(a), s = Math.sin(a), mx = [0, 7.45, 0, -7.45][p], mz = [6.35, 0, -6.35, 0][p]; return { x: mx + lx * c + lz * s, y: ly, z: mz - lx * s + lz * c, ry: a, rx: 1.24, s: YS }; };
-        var istak = function (y) { var p = yon(y); return { x: [0, 7.45, 0, -7.45][p], z: [6.35, 0, -6.35, 0][p], a: ACI[p] }; };
+        var DO = YB ? SD ? { k: .56, x: -3.6, z: -1.92, n: 4 } : { k: .66, x: -2.6, z: -4.05, n: 4 } : SD ? { k: .67, x: -1.05, z: .95, n: 5 } : { k: .9, x: 0, z: -1.05, n: 5 }, DS = TS * DO.k, DX = 1.13 * DS, DZ = 1.5 * DS, DSR = YB ? 1 : 2, desteYer = function (i) { var q = i / 5 | 0; return { x: DO.x + (q % DO.n - (DO.n - 1) / 2) * DX, y: TD * DS * (i % 5 + .5), z: DO.z + ((q / DO.n | 0) - (DSR - 1) / 2) * DZ, ry: (rasl(i) - .5) * .05, rx: PI, s: DS }; };
+        var GO = YB ? SD ? { x: 2.75, z: -1.92, s: .98 } : { x: 2.3, z: -4.05, s: 1.1 } : SD ? { x: 2.7, z: .95, s: TS * 1.16 } : { x: 0, z: 3.05, s: TS * 1.16 }, gosYer = function () { return ({ x: GO.x, y: TD * GO.s / 2, z: GO.z, ry: 0, rx: 0, s: GO.s }); }, atYer = function (y, n, t) { var k = kose(y); return { x: k[0] + (rasl(t) - .5) * .22, y: TD * TS * (n + .5), z: k[1] + (rasl(t + 200) - .5) * .18, ry: (rasl(t + 400) - .5) * .16, rx: 0, s: TS }; };
+        var istak = function (y) { var p = yon(y), x = SD ? XG - RS * 1.04 : IZ[1]; return { p: p, x: [0, x, 0, -x][p], z: [IZ[0], 0, -IZ[0], 0][p], a: ACI[p] }; };
+        var istYer = function (y, i) { var k = istak(y); if (SD && !k.p)
+            return { x: 0, y: .8, z: ZG + 1.9, ry: 0, rx: 0, s: TS }; var on = i < SR, lx = ((i % SR) - (SR - 1) / 2) * 1.045 * RS, lz = (on ? .36 : -.48) * RS, ly = (on ? 1.02 : 1.72) * RS, c = Math.cos(k.a), s = Math.sin(k.a); return { x: k.x + lx * c + lz * s, y: ly, z: k.z - lx * s + lz * c, ry: k.a, rx: 1.24, s: RS }; };
+        var PA = function () { return SD ? { x: XG - 3.05, z0: -1.12, z1: ZG - .1, en: 1.16 } : { x: 5.35, z0: -3.2, z1: 5.1, en: 1.3 }; };
+        var PL = [], PY = {};
+        function perYer(L) {
+            var A = PA(), W = A.x * 2, H = A.z1 - A.z0, T = {}, KU = [];
+            if (!L.length)
+                return { T: T, KU: KU, s: 1 };
+            var dene = function (s) { var R = [[]]; var u = 0; L.forEach(function (p, i) { var w = p.L.length * 1.03 * s; if (u && u + w + .42 * s > W) {
+                R.push([]);
+                u = 0;
+            } R[R.length - 1].push(i); u += w + (u ? .42 * s : 0); }); return R; };
+            var s = A.en, R = dene(s);
+            while (s > .42 && (R.length * 1.52 * s > H || L.some(function (p) { return p.L.length * 1.03 * s > W; }))) {
+                s -= .02;
+                R = dene(s);
+            }
+            var ph = Math.min(1.72 * s, H / R.length), z0 = A.z0 + (H - ph * R.length) * (SD ? .5 : .35);
+            R.forEach(function (r, n) { var w = r.reduce(function (t, i) { return t + L[i].L.length * 1.03 * s; }, 0) + (r.length - 1) * .42 * s; var x = -w / 2; r.forEach(function (i) { var b = L[i].L.length * 1.03 * s, z = z0 + ph * (n + .5); KU[i] = { x: x + b / 2, z: z, a: b / 2, b: TH * s / 2, s: s }; L[i].L.forEach(function (t, j) { T[t] = { x: x + (j + .5) * 1.03 * s, y: TD * s / 2, z: z, ry: (rasl(t) - .5) * .02, rx: 0, s: s }; }); x += b + .42 * s; }); });
+            return { T: T, KU: KU, s: s };
+        }
+        var KU = [];
+        var perKoy = function (L) { PL = (L || []).map(function (p) { return ({ y: p.y, c: p.c, L: p.L.slice() }); }); var q = perYer(PL); PY = q.T; KU = q.KU; };
+        function perler(L, y, ms) {
+            return __awaiter(this, void 0, void 0, function () {
+                var once, q, yn, esk, D0;
+                var _this = this;
+                return __generator(this, function (_a) {
+                    switch (_a.label) {
+                        case 0:
+                            once = PY;
+                            PL = L.map(function (p) { return ({ y: p.y, c: p.c, L: p.L.slice() }); });
+                            q = perYer(PL), yn = Object.keys(q.T).filter(function (t) { return !once[t]; });
+                            KU = q.KU;
+                            PY = __assign({}, once);
+                            esk = Object.keys(once).filter(function (t) { return q.T[t]; });
+                            Object.keys(once).forEach(function (t) { if (!q.T[t])
+                                delete PY[t]; });
+                            D0 = Object.fromEntries(esk.map(function (t) { return [t, __assign({}, once[t])]; }));
+                            return [4, Promise.all(__spreadArray([canlan(ms * .7, function (u) { var e = yum(u); esk.forEach(function (t) { var a = D0[t], b = q.T[t]; PY[t] = __assign(__assign({}, b), { x: mix(a.x, b.x, e), z: mix(a.z, b.z, e), y: mix(a.y, b.y, e), s: mix(a.s, b.s, e) }); }); })], __read(yn.map(function (t, i) { return __awaiter(_this, void 0, void 0, function () { var a; return __generator(this, function (_a) {
+                                    switch (_a.label) {
+                                        case 0: return [4, uyu(Math.min(ms * .9, i * 38))];
+                                        case 1:
+                                            _a.sent();
+                                            if (!acik)
+                                                return [2];
+                                            D.hs[y] = Math.max(0, D.hs[y] - 1);
+                                            a = istYer(y, D.hs[y]);
+                                            return [4, uc(__assign(__assign({}, a), { rx: SD ? 0 : a.rx, x: a.x + (SD && !yon(y) ? q.T[t].x * .8 : 0) }), q.T[t], +t, ms, 1.1)];
+                                        case 2:
+                                            _a.sent();
+                                            PY[t] = q.T[t];
+                                            o.ses('at', .8);
+                                            iste();
+                                            return [2];
+                                    }
+                                }); }); })), false))];
+                        case 1:
+                            _a.sent();
+                            iste();
+                            return [2];
+                    }
+                });
+            });
+        }
         var W = 2, Hh = 2, PV = null, goz = [0, 10, 10];
         var eg = (o.egim || 62) * PI / 180, FV = (o.fov || 20) * PI / 180;
         function kamera() {
@@ -722,7 +784,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                         for (var _h = (e_10 = void 0, __values([-ZG, ZG])), _j = _h.next(); !_j.done; _j = _h.next()) {
                             var z_1 = _j.value;
                             try {
-                                for (var _k = (e_11 = void 0, __values(SD ? [0, .5] : [-.2, .4])), _l = _k.next(); !_l.done; _l = _k.next()) {
+                                for (var _k = (e_11 = void 0, __values(SD ? [0, .3] : [-.2, .4])), _l = _k.next(); !_l.done; _l = _k.next()) {
                                     var y = _l.value;
                                     KS.push([x, y, z_1]);
                                 }
@@ -752,20 +814,19 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                 }
                 finally { if (e_9) throw e_9.error; }
             }
-            if (!SD)
+            try {
+                for (var _m = __values([-4, 4]), _o = _m.next(); !_o.done; _o = _m.next()) {
+                    var x = _o.value;
+                    KS.push(SD ? [x * .7, 1.3 * RS, -ZG] : [x, 2.4, -7]);
+                }
+            }
+            catch (e_12_1) { e_12 = { error: e_12_1 }; }
+            finally {
                 try {
-                    for (var _m = __values([-4, 4]), _o = _m.next(); !_o.done; _o = _m.next()) {
-                        var x = _o.value;
-                        KS.push([x, 2.4, -7]);
-                    }
+                    if (_o && !_o.done && (_d = _m.return)) _d.call(_m);
                 }
-                catch (e_12_1) { e_12 = { error: e_12_1 }; }
-                finally {
-                    try {
-                        if (_o && !_o.done && (_d = _m.return)) _d.call(_m);
-                    }
-                    finally { if (e_12) throw e_12.error; }
-                }
+                finally { if (e_12) throw e_12.error; }
+            }
             var u = 30, kay = 0;
             for (var n = 0; n < 60; n++) {
                 var mx = 0, a = 9, b = -9;
@@ -798,10 +859,10 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
         }
         function isin(px, py, y) { var A = isin.a, nx = px / W * 2 - 1, ny = 1 - py / Hh * 2, a = nx * A.en / A.f, b = (ny + A.kay) / A.f, d = [a, A.ust[1] * b + A.ile[1], A.ust[2] * b + A.ile[2]], t = (y - goz[1]) / d[1]; return [d[0] * t, goz[2] + d[2] * t]; }
         function ekrana(x, y, z) { var m = PV, w = m[3] * x + m[7] * y + m[11] * z + m[15]; return [((m[0] * x + m[4] * y + m[8] * z + m[12]) / w + 1) / 2 * W, (1 - (m[1] * x + m[5] * y + m[9] * z + m[13]) / w) / 2 * Hh]; }
-        var D = { kal: 0, gos: -1, at: [[], [], [], []], an: [0, 0, 0, 0], hs: [0, 0, 0, 0], son: -1 }, IS = { yer: [], sira: -1 };
+        var D = { kal: 0, gos: -1, at: [[], [], [], []], an: [0, 0, 0, 0], hs: [0, 0, 0, 0], son: -1 }, IS = { yer: [], per: [] };
         var UC = [];
         function koy(d, b) { if (b !== undefined)
-            bak = b; AN.splice(0).forEach(function (a) { return a.bit(); }); UC.length = 0; D = { kal: d.kal, gos: d.gos, at: d.at.map(function (L) { return L.slice(); }), an: d.an.slice(), hs: d.hs.slice(), son: d.son === undefined ? -1 : d.son }; iste(); }
+            bak = b; AN.splice(0).forEach(function (a) { return a.bit(); }); UC.length = 0; D = { kal: d.kal, gos: d.gos, at: d.at.map(function (L) { return L.slice(); }), an: d.an.slice(), hs: d.hs.slice(), son: d.son === undefined ? -1 : d.son }; perKoy(d.per); iste(); }
         var AN = [];
         var krNo = 0;
         var iste = function () { if (!krNo && acik)
@@ -846,26 +907,31 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
         }
         function dagit(d, b, ms) {
             return __awaiter(this, void 0, void 0, function () {
-                var a, L, _loop_4, n;
+                var kz, a, L, _loop_4, n;
                 var _this = this;
                 return __generator(this, function (_a) {
                     switch (_a.label) {
                         case 0:
                             koy(__assign(__assign({}, d), { hs: [0, 0, 0, 0], gos: -1, at: [[], [], [], []], an: [0, 0, 0, 0], son: -1 }), b);
-                            a = desteYer(12), L = [];
+                            kz = YB ? 20 : 12, a = desteYer(YB ? 7 : 12), L = [];
                             a.y = 1.2;
-                            a.x = DXM;
+                            a.x = DO.x;
+                            if (YB) {
+                                a.x = 0;
+                                a.z = 0;
+                                a.s = TS;
+                            }
                             _loop_4 = function (n) {
                                 L.push((function () { return __awaiter(_this, void 0, void 0, function () { var y, t; return __generator(this, function (_a) {
                                     switch (_a.label) {
-                                        case 0: return [4, uyu(ms * .055 * n)];
+                                        case 0: return [4, uyu(ms * .66 / kz * n)];
                                         case 1:
                                             _a.sent();
                                             if (!acik)
                                                 return [2];
                                             y = (b + 3 + n) % 4, t = istYer(y, 3);
                                             o.ses('tas', .5);
-                                            return [4, uc(__assign({}, a), __assign(__assign({}, t), { rx: SD ? PI : t.rx }), -1, ms * .24, 2, 5)];
+                                            return [4, uc(__assign({}, a), __assign(__assign({}, t), { rx: SD && !yon(y) ? PI : t.rx }), -1, ms * .24, 2, 5)];
                                         case 2:
                                             _a.sent();
                                             D.hs[y] = Math.min(d.hs[y], D.hs[y] + 5);
@@ -874,7 +940,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                                     }
                                 }); }); })());
                             };
-                            for (n = 0; n < 12; n++) {
+                            for (n = 0; n < kz; n++) {
                                 _loop_4(n);
                             }
                             return [4, Promise.all(L)];
@@ -924,10 +990,27 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                         iste();
                         o.ses('tas', .7);
                         b = istYer(y, D.hs[y]);
-                        return [4, uc(a, __assign(__assign({}, b), { rx: SD ? sol ? 0 : PI : b.rx }), sol ? t : -1, ms, SD ? .9 : 2)];
+                        return [4, uc(a, __assign(__assign({}, b), { rx: SD && !yon(y) ? sol ? 0 : PI : b.rx }), sol ? t : -1, ms, SD ? .9 : 2)];
                     case 1:
                         _a.sent();
                         D.hs[y]++;
+                        iste();
+                        return [2];
+                }
+            }); });
+        }
+        function don(y, x, t, ms) {
+            return __awaiter(this, void 0, void 0, function () { var a; return __generator(this, function (_a) {
+                switch (_a.label) {
+                    case 0:
+                        D.hs[y] = Math.max(0, D.hs[y] - 1);
+                        a = istYer(y, D.hs[y]);
+                        return [4, uc(__assign(__assign({}, a), { rx: SD && !yon(y) ? 0 : a.rx }), atYer(x, Math.min(3, D.an[x]), t), t, ms, 1)];
+                    case 1:
+                        _a.sent();
+                        D.at[x].push(t);
+                        D.an[x]++;
+                        o.ses('at', .8);
                         iste();
                         return [2];
                 }
@@ -940,7 +1023,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                         D.hs[y] = Math.max(0, D.hs[y] - 1);
                         a = istYer(y, D.hs[y]), n = Math.min(3, D.an[y]);
                         iste();
-                        return [4, uc(__assign(__assign({}, a), { rx: SD ? 0 : a.rx }), atYer(y, n, t), t, ms, SD ? .9 : 1.6)];
+                        return [4, uc(__assign(__assign({}, a), { rx: SD && !yon(y) ? 0 : a.rx }), atYer(y, n, t), t, ms, SD ? .9 : 1.6)];
                     case 1:
                         _a.sent();
                         if (D.at[y].length > 3)
@@ -953,7 +1036,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                 }
             }); });
         }
-        var sonYer = function () { return ({ x: DXM, y: D.kal ? TD * DS * 5 + TD * TS * .7 : TD * TS * .7, z: DY, ry: .06, rx: 0, s: TS * 1.3 }); };
+        var sonYer = function () { return ({ x: YB ? 0 : DO.x, y: YB ? 1.1 : D.kal ? TD * DS * 5 + TD * TS * .7 : TD * TS * .7, z: YB ? .8 : DO.z, ry: .06, rx: 0, s: TS * 1.3 }); };
         function bit(y, t, ms) {
             return __awaiter(this, void 0, void 0, function () { var a; return __generator(this, function (_a) {
                 switch (_a.label) {
@@ -961,7 +1044,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                         D.hs[y] = Math.max(0, D.hs[y] - 1);
                         a = istYer(y, 7);
                         iste();
-                        return [4, uc(__assign(__assign({}, a), { rx: SD ? 0 : a.rx }), sonYer(), t, ms, 3)];
+                        return [4, uc(__assign(__assign({}, a), { rx: SD && !yon(y) ? 0 : a.rx }), sonYer(), t, ms, 3)];
                     case 1:
                         _a.sent();
                         D.son = t;
@@ -980,7 +1063,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
         var kare = function (x, y, z, a, b, ry) { var c = Math.cos(ry), s = Math.sin(ry); MT.fill(0); MT[0] = c * a; MT[2] = -s * a; MT[5] = 1; MT[8] = s * b; MT[10] = c * b; MT[12] = x; MT[13] = y; MT[14] = z; MT[15] = 1; return MT; };
         var golge = function (x, y, z, a, b, ry, yum_, g1) { gl.uniform4f(U.u_c, 0, 0, 0, g1); gl.uniform4f(U.u_y, a, b, Math.min(a, b) * .5, yum_); bas(AG.kare, kare(x, y, z, a, b, ry)); }, tGolge = function (q, yr) { var d = Math.max(0, q.y - TD * q.s / 2 - yr), e = .16 * q.s + d * .22; golge(q.x + .06 + d * .42, yr + .012, q.z - .05 - d * .42, TW / 2 * q.s + e, TH / 2 * q.s + e, q.ry, e * 1.9, .62 / (1 + d * .55)); };
         function ciz() {
-            var e_14, _a, e_15, _b, e_16, _c, e_17, _d;
+            var e_14, _a, e_15, _b, e_16, _c, e_17, _d, e_18, _e, e_19, _f;
             if (!acik || !PV || gl.isContextLost())
                 return;
             gl.viewport(0, 0, tuval.width, tuval.height);
@@ -1012,9 +1095,9 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
             }
             if (IS.yer.indexOf('orta') >= 0) {
                 gl.uniform4f(U.u_c, .94, .75, .24, 1);
-                var a = DX * 2.5 + .34, b = DZ + .30;
+                var a = DX * DO.n / 2 + .26, b = DZ * DSR / 2 + .24;
                 gl.uniform4f(U.u_y, a, b, .34, .07);
-                bas(AG.kare, kare(DXM, .008, DY, a, b, 0));
+                bas(AG.kare, kare(DO.x, .008, DO.z, a, b, 0));
             }
             gl.uniform1f(U.u_t, 3);
             var yg = Math.ceil(D.kal / 5);
@@ -1024,11 +1107,25 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
             }
             if (D.gos >= 0)
                 tGolge(gosYer(), 0);
-            if (!SD)
-                for (var y = 0; y < 4; y++) {
-                    var k = istak(y);
-                    golge(k.x + .25, .012, k.z - .18, IB / 2 + .45, 1.5, k.a, .75, .62);
+            for (var y = 0; y < 4; y++) {
+                var k = istak(y);
+                if (!SD || k.p)
+                    golge(k.x + .25 * RS, .012, k.z - .18 * RS, (IB / 2 + .45) * RS, 1.5 * RS, k.a, .75 * RS, .62);
+            }
+            try {
+                for (var KU_1 = __values(KU), KU_1_1 = KU_1.next(); !KU_1_1.done; KU_1_1 = KU_1.next()) {
+                    var k = KU_1_1.value;
+                    if (k)
+                        golge(k.x + .05, .012, k.z - .04, k.a + .12, k.b + .12, 0, .26, .6);
                 }
+            }
+            catch (e_14_1) { e_14 = { error: e_14_1 }; }
+            finally {
+                try {
+                    if (KU_1_1 && !KU_1_1.done && (_a = KU_1.return)) _a.call(KU_1);
+                }
+                finally { if (e_14) throw e_14.error; }
+            }
             var AT = [];
             for (var y = 0; y < 4; y++) {
                 var L = D.at[y], b = Math.min(4, D.an[y]) - L.length;
@@ -1037,17 +1134,17 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
             }
             try {
                 for (var AT_1 = __values(AT), AT_1_1 = AT_1.next(); !AT_1_1.done; AT_1_1 = AT_1.next()) {
-                    var _e = __read(AT_1_1.value, 3), q = _e[0], i = _e[2];
+                    var _g = __read(AT_1_1.value, 3), q = _g[0], i = _g[2];
                     if (!i)
                         tGolge(q, 0);
                 }
             }
-            catch (e_14_1) { e_14 = { error: e_14_1 }; }
+            catch (e_15_1) { e_15 = { error: e_15_1 }; }
             finally {
                 try {
-                    if (AT_1_1 && !AT_1_1.done && (_a = AT_1.return)) _a.call(AT_1);
+                    if (AT_1_1 && !AT_1_1.done && (_b = AT_1.return)) _b.call(AT_1);
                 }
-                finally { if (e_14) throw e_14.error; }
+                finally { if (e_15) throw e_15.error; }
             }
             try {
                 for (var UC_1 = __values(UC), UC_1_1 = UC_1.next(); !UC_1_1.done; UC_1_1 = UC_1.next()) {
@@ -1056,22 +1153,21 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                         tGolge(q, 0);
                 }
             }
-            catch (e_15_1) { e_15 = { error: e_15_1 }; }
+            catch (e_16_1) { e_16 = { error: e_16_1 }; }
             finally {
                 try {
-                    if (UC_1_1 && !UC_1_1.done && (_b = UC_1.return)) _b.call(UC_1);
+                    if (UC_1_1 && !UC_1_1.done && (_c = UC_1.return)) _c.call(UC_1);
                 }
-                finally { if (e_15) throw e_15.error; }
+                finally { if (e_16) throw e_16.error; }
             }
             gl.depthMask(true);
             gl.disable(gl.BLEND);
-            if (!SD) {
-                gl.uniform1f(U.u_t, 2);
-                gl.bindTexture(gl.TEXTURE_2D, DK.ist);
-                for (var y = 0; y < 4; y++) {
-                    var k = istak(y);
-                    bas(AG.ist, mat({ x: k.x, y: 0, z: k.z, ry: k.a, rx: 0, s: 1 }));
-                }
+            gl.uniform1f(U.u_t, 2);
+            gl.bindTexture(gl.TEXTURE_2D, DK.ist);
+            for (var y = 0; y < 4; y++) {
+                var k = istak(y);
+                if (!SD || k.p)
+                    bas(AG.ist, mat({ x: k.x, y: 0, z: k.z, ry: k.a, rx: 0, s: RS }));
             }
             gl.uniform1f(U.u_t, 1);
             gl.bindTexture(gl.TEXTURE_2D, DK.tas);
@@ -1083,19 +1179,21 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                 tasCiz(gosYer(), D.gos);
             try {
                 for (var AT_2 = __values(AT), AT_2_1 = AT_2.next(); !AT_2_1.done; AT_2_1 = AT_2.next()) {
-                    var _f = __read(AT_2_1.value, 2), q = _f[0], t = _f[1];
+                    var _h = __read(AT_2_1.value, 2), q = _h[0], t = _h[1];
                     tasCiz(q, t);
                 }
             }
-            catch (e_16_1) { e_16 = { error: e_16_1 }; }
+            catch (e_17_1) { e_17 = { error: e_17_1 }; }
             finally {
                 try {
-                    if (AT_2_1 && !AT_2_1.done && (_c = AT_2.return)) _c.call(AT_2);
+                    if (AT_2_1 && !AT_2_1.done && (_d = AT_2.return)) _d.call(AT_2);
                 }
-                finally { if (e_16) throw e_16.error; }
+                finally { if (e_17) throw e_17.error; }
             }
-            if (!SD)
-                for (var y = 0; y < 4; y++)
+            for (var t in PY)
+                tasCiz(PY[t], +t);
+            for (var y = 0; y < 4; y++)
+                if (!SD || yon(y))
                     for (var i = 0; i < D.hs[y]; i++)
                         tasCiz(istYer(y, i), o.yuz && y === bak ? o.yuz[i] : -1);
             if (D.son >= 0)
@@ -1112,28 +1210,83 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
                         tasCiz(q, q.t);
                 }
             }
-            catch (e_17_1) { e_17 = { error: e_17_1 }; }
+            catch (e_18_1) { e_18 = { error: e_18_1 }; }
             finally {
                 try {
-                    if (UC_2_1 && !UC_2_1.done && (_d = UC_2.return)) _d.call(UC_2);
+                    if (UC_2_1 && !UC_2_1.done && (_e = UC_2.return)) _e.call(UC_2);
                 }
-                finally { if (e_17) throw e_17.error; }
+                finally { if (e_18) throw e_18.error; }
+            }
+            if (IS.per.length) {
+                gl.enable(gl.BLEND);
+                gl.depthMask(false);
+                gl.uniform1f(U.u_t, 4);
+                try {
+                    for (var _j = __values(IS.per), _k = _j.next(); !_k.done; _k = _j.next()) {
+                        var n = _k.value;
+                        var k = KU[n];
+                        if (!k)
+                            continue;
+                        var a = k.a + .13, b = k.b + .13;
+                        gl.uniform4f(U.u_c, 1, .78, .2, 1);
+                        gl.uniform4f(U.u_y, a, b, .2, .085);
+                        bas(AG.kare, kare(k.x, TD * k.s + .02, k.z, a, b, 0));
+                    }
+                }
+                catch (e_19_1) { e_19 = { error: e_19_1 }; }
+                finally {
+                    try {
+                        if (_k && !_k.done && (_f = _j.return)) _f.call(_j);
+                    }
+                    finally { if (e_19) throw e_19.error; }
+                }
+                gl.depthMask(true);
+                gl.disable(gl.BLEND);
             }
         }
         function bul(px, py) { var _a = __read(isin(px, py, .3), 2), x = _a[0], z = _a[1], a = .95 * TS; for (var y = 0; y < 4; y++) {
             var k = kose(y);
             if (Math.abs(x - k[0]) < a && Math.abs(z - k[1]) < a * 1.2)
                 return 'k' + yon(y);
-        } if (Math.abs(x - DXM) < DX * 2.5 + .4 && Math.abs(z - DY) < DZ + .5)
+        } if (Math.abs(x - DO.x) < DX * DO.n / 2 + .4 && Math.abs(z - DO.z) < DZ * DSR / 2 + .4)
             return 'orta'; return ''; }
+        function perBul(px, py, L) {
+            var e_20, _a;
+            var _b = __read(isin(px, py, .3), 2), x = _b[0], z = _b[1];
+            var en = -1, ed = .95;
+            try {
+                for (var L_1 = __values(L), L_1_1 = L_1.next(); !L_1_1.done; L_1_1 = L_1.next()) {
+                    var n = L_1_1.value;
+                    var k = KU[n];
+                    if (!k)
+                        continue;
+                    var d = Math.hypot(Math.max(0, Math.abs(x - k.x) - k.a), Math.max(0, Math.abs(z - k.z) - k.b));
+                    if (d < ed) {
+                        ed = d;
+                        en = n;
+                    }
+                }
+            }
+            catch (e_20_1) { e_20 = { error: e_20_1 }; }
+            finally {
+                try {
+                    if (L_1_1 && !L_1_1.done && (_a = L_1.return)) _a.call(L_1);
+                }
+                finally { if (e_20) throw e_20.error; }
+            }
+            return en;
+        }
+        var perE = function (n) { var k = KU[n], _a = __read(ekrana(k.x, .2, k.z), 2), x = _a[0], y = _a[1]; return { x: x, y: y }; };
+        var kenar = function () { var a = ekrana(XG - RS * 2.2, 0, 0), b = ekrana(0, 0, -ZG + RS * 2.15), c = ekrana(0, 0, DO.z); return { x: W - a[0], y: b[1], orta: c[1] }; };
         var yerE = function (ad, n) { var p = ad === 'orta' ? desteYer(n === undefined ? 12 : n) : ad === 'gos' ? gosYer() : { x: [KO[0], KO[0], -KO[0], -KO[0]][+ad[1]], y: .3, z: [KO[1], -KO[1], -KO[1], KO[1]][+ad[1]], s: TS }, _a = __read(ekrana(p.x, p.y, p.z), 2), x = _a[0], y = _a[1], _b = __read(ekrana(p.x + p.s / 2, p.y, p.z), 1), x2 = _b[0]; return { x: x, y: y, w: (x2 - x) * 2 }; };
         function boyut(w, h, d) { W = Math.max(2, w); Hh = Math.max(2, h); if (SD) {
-            XG = Math.max(6.9, Math.min(9, W / Hh * (ZG + .12)));
-            KO[0] = XG - .95;
+            XG = Math.max(7.3, Math.min(10, W / Hh * (ZG + .1)));
+            KO[0] = XG - RS * 2.2 - TS * .62;
+            perKoy(PL);
         } tuval.width = Math.round(W * (d || 1)); tuval.height = Math.round(Hh * (d || 1)); tuval.style.width = W + 'px'; tuval.style.height = Hh + 'px'; kamera(); iste(); }
         function kapat() { acik = false; cancelAnimationFrame(krNo); AN.length = 0; var x = gl.getExtension('WEBGL_lose_context'); if (x)
             x.loseContext(); }
-        return { hazir: hazir, boyut: boyut, koy: koy, dagit: dagit, cek: cek, at: at, bit: bit, isaret: function (x) { IS = Object.assign({ yer: [] }, x); iste(); }, bul: bul, yerE: yerE, ekrana: ekrana, ciz: ciz, kapat: kapat, bak: function () { return bak; }, durum: function () { return D; }, mesgul: function () { return AN.length > 0; } };
+        return { hazir: hazir, boyut: boyut, koy: koy, dagit: dagit, cek: cek, at: at, bit: bit, don: don, perler: perler, perBul: perBul, perE: perE, kenar: kenar, pl: function () { return PL; }, isaret: function (x) { IS = Object.assign({ yer: [], per: [] }, x); iste(); }, bul: bul, yerE: yerE, ekrana: ekrana, ciz: ciz, kapat: kapat, bak: function () { return bak; }, durum: function () { return D; }, mesgul: function () { return AN.length > 0; } };
     }
     g.OKEY3 = { kur: kur };
 })(typeof globalThis !== 'undefined' ? globalThis : window);

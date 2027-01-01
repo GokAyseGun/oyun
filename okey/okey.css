@@ -73,13 +73,21 @@ dialog.okPen.yan{position:fixed;inset:auto;left:0;top:0;margin:0;width:min(560px
 .okK .sr>i{display:block;height:100%;width:0;background:#14505F;transition:width .4s linear}
 .oky.az .okK .sr>i{background:#C31F1A}
 .okU,.okL,.okR{position:absolute;z-index:1;pointer-events:none}
-.okU{left:50%;top:0;transform:translateX(-50%);max-width:52%}
-.okL{left:0;top:50%;transform:translateY(-50%);}
-.okR{right:0;top:50%;transform:translateY(-50%);}
-.okL,.okR{width:clamp(82px,24%,130px)}
-.okK.l,.okK.r{justify-content:space-between;gap:5px;padding:4px 9px 6px}
-.okK.l b,.okK.r b{font-size:16px}
-.okK.l strong,.okK.r strong{font-size:22px}
+.okU{left:50%;top:var(--ky,0);transform:translateX(-50%);max-width:52%}
+.okK.u{padding:3px 11px 5px}
+.okK.u>span{display:flex;gap:7px;align-items:baseline}
+.okK.u b{font-size:16px}.okK.u strong{font-size:20px}
+.yb .okK.u small{display:none}
+/* yandaki oyuncuların adı ıstakaları boyunca yazılır, orta boş kalır */
+.okL{left:var(--kx,0);top:50%;transform:translateY(-50%)}
+.okR{right:var(--kx,0);top:50%;transform:translateY(-50%)}
+.okK.l,.okK.r{writing-mode:vertical-rl;padding:7px 2px;gap:6px;max-height:112px}
+.okK.l{transform:rotate(180deg)}
+.okK.l>span,.okK.r>span{display:flex;min-height:0;align-items:center}
+.okK.l b,.okK.r b{font-size:15px}
+.okK.l strong,.okK.r strong{font-size:17px}
+.okK.l small,.okK.r small{display:none}
+.okK.l .sr,.okK.r .sr{writing-mode:horizontal-tb}
 .okA{flex:none}
 .okK.a{min-height:50px;padding:5px 11px 7px}
 .okK.a .okH{display:none}

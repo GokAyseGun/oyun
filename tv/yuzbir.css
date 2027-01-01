@@ -1,0 +1,17 @@
+/* 101'in TV görünümü: okeyinkinin üstüne. Yandaki adlar ıstaka boyunca yazılır, orta perlere kalır */
+.ybv #okN1,.ybv #okN3{font-size:3.600vh;padding:.3vh 2vh .6vh;max-width:30vh}
+.ybv #okN1{left:54.200vw;top:49vh;-webkit-transform:translate(-50%,-50%) rotate(84deg);transform:translate(-50%,-50%) rotate(84deg)}
+.ybv #okN3{left:13.400vw;top:49vh;-webkit-transform:translate(-50%,-50%) rotate(-84deg);transform:translate(-50%,-50%) rotate(-84deg)}
+.ybv .okvk{padding-right:20vh}
+.ybv .okvk small{bottom:.3vh}
+.ybv .okvk.ac{box-shadow:inset 1vh 0 0 #2BB673}
+.ybv .okvk.ac b{line-height:8.500vh}
+.ybv .okvk.iki.ac b{line-height:8.500vh}
+.okvp.cz>div{background:#C31F1A;color:#fff}
+.okvp.yb table{width:100%;margin-top:3vh;border-collapse:separate;border-spacing:0 1vh}
+.okvp.yb th{padding:0 2vh;font-size:4.200vh;font-weight:600;text-align:right;color:#BFE2F0}
+.okvp.yb td{height:10vh;padding:0 2vh;background:rgba(5,28,37,.5);text-align:right;font-size:6.200vh;font-weight:800;white-space:nowrap}
+.okvp.yb td:first-child{text-align:left;font-weight:900}
+.okvp.yb td small{margin-left:2vh;font-size:4vh;font-weight:500;color:#BFE2F0}
+.okvp.yb td em{font-style:normal;font-size:7.500vh;font-weight:900}
+.okvp.yb .kz td{background:#E8B030;color:#14323D}
