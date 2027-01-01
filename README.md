@@ -1,1 +1,23 @@
-# oyun
+# GG Oyun
+
+Aile ve arkadaşlarla telefonda ve televizyonda oynanan oyunlar. Adres: https://gokaysegun.github.io/oyun/ , televizyon: https://gokaysegun.github.io/oyun/tv
+
+## Düzen
+
+- `index.html`, `ortak/cati.*`: çatı. Logo açılışı, oyun kutuları, şifre, masalar, kodla katılma.
+- `ortak/`: bütün oyunların kullandığı motor. `ortak.js` (kayıt, sunucu, ses, TV eşleşmesi, oyunlar arası geçiş), `baglanti.js` (anlık bağlantı), `piyon.js`, `logo3b.js`, `taban.css`, `oyunlar.js` (oyun listesi).
+- `monopoly/`, `tombala/`: her oyunun telefon sayfası. Birbirini bilmezler. `monopoly/masa.html` gerçek tahtada oynarken kasa ve zardır.
+- `tv/`: televizyon. `kaynak/` elle yazılır, `cati.js`, `monopoly.js`, `tombala.js` `node tv/yap.js` ile üretilir.
+- `sunucu/`: Supabase uç fonksiyonu `gg-oyun`. `cekirdek.js` masaları, şifreyi ve bağlantıyı yürütür, oyun kuralı bilmez. Her oyunun kuralı kendi dosyasındadır.
+
+## Yeni oyun eklemek
+
+1. `<oyun>/index.html`, telefon ekranı ve `kapak.webp`.
+2. `ortak/oyunlar.js` içine bir satır.
+3. `sunucu/<oyun>.js`: kalıbı `monopoly.js` ve `tombala.js` dosyalarının sonundadır (`EN, veri, kisi, ayarAl, gorunum, yayin, ek, katil, bosMu, tik, is`). `sunucu/index.ts` içine bir import.
+4. `tv/kaynak/tv<oyun>.js` ve `tv/<oyun>.css`, `tv/yap.js` içine bir satır.
+5. `sw.js` listesine dosyaları.
+
+## Yayın
+
+Sayfalar değişince `?v=` ve `sw.js` içindeki `SURUM` artar. Telefon ile sunucunun birlikte değişmesi gerekiyorsa `ortak.js` ve `tvcati.js` içindeki `SR` ile `cekirdek.js` içindeki `SURUMU` da birlikte artar. Önce sayfalar yayınlanır, 10 dakika sonra uç fonksiyon.

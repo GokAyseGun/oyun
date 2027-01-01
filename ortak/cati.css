@@ -1,0 +1,73 @@
+/* GG Oyun çatısı. Koyu temada gece mavisi, açık temada buz mavisi zemin; telefonun ayarına uyar */
+body{background:#122338}
+.on.cati{--gece:#122338;--gece2:#1B3555;--gece3:#28507A;--krem:#F0E6CF;--hd:#E8B030;--buz:#BFE2F0;background:radial-gradient(100% 60% at 50% 38%,#24466B 0,#17304D 52%,#102033 100%);color:#F4EEDD}
+.cati .oNot{color:#B9CFE0}
+.cati .oBuy{color:#122338;box-shadow:0 4px 0 #A1750F}
+.cati .oBuy.ikinci{color:#F4EEDD;box-shadow:0 4px 0 #132A44}
+.cati .oBuy.ikinci span{color:#B9D3E6}
+.cati .oPy [aria-checked=true]{color:#122338}
+.cati .oDug.sade{color:#F4EEDD}
+/* ana ekran */
+.c-ana{overflow:hidden}
+.cL{display:flex;align-items:center;justify-content:center;gap:9px;height:66px;flex:none}
+.cL img{height:52px;width:auto;display:block;margin-right:-16px}
+.cL b{font-size:39px;font-weight:900;letter-spacing:-.035em;line-height:1}
+.izg{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:calc((100% - 32px)/3);gap:12px;padding:4px 14px;width:100%;max-width:620px;margin:0 auto;scrollbar-width:none}
+.izg::-webkit-scrollbar{display:none}
+.kt{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;border-radius:20px;overflow:hidden;padding:0;background:var(--z);color:#fff;text-align:left;box-shadow:0 8px 20px rgba(4,12,24,.42)}
+.kt img{flex:1 1 0;min-height:0;width:100%;object-fit:cover}
+.kt b{flex:none;padding:7px 14px 10px;font-size:22px;font-weight:900;line-height:1.1;letter-spacing:-.01em}
+.kt:active{transform:scale(.975)}
+.kt.bos{background:none;box-shadow:inset 0 0 0 2px rgba(191,226,240,.2);color:rgba(191,226,240,.62);align-items:center;justify-content:center}
+.kt.bos svg{flex:1 1 0;min-height:0;width:100%;fill:rgba(191,226,240,.17)}
+.kt.bos b{font-size:17px;font-weight:700;padding-top:0}
+.cA{display:grid;gap:10px;padding:13px 14px max(12px,env(safe-area-inset-bottom));flex:none;width:100%;max-width:620px;margin:0 auto}
+.cA.iki{grid-template-columns:1fr 1fr}
+.cA .oBuy{padding:11px 16px 12px;border-radius:17px}
+.cA .oBuy b{font-size:21px}
+.cA .oBuy span{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* oyun girişi */
+.kpk{position:relative;flex:none;height:min(38dvh,330px);margin-top:calc(-1*max(6px,env(safe-area-inset-top)))}
+.kpk img{display:block;width:100%;height:100%;object-fit:cover;border-radius:0 0 28px 28px}
+.kpk .oDai{position:absolute;left:10px;top:max(10px,env(safe-area-inset-top));background:rgba(14,28,46,.82);color:#fff}
+.c-oyun h1{font-size:42px;font-weight:900;letter-spacing:-.03em;line-height:1}
+.c-oyun .oNot{font-size:18px;margin-top:4px}
+.cB{font-size:19px;font-weight:800;margin-top:8px}
+/* logo açılışı */
+.cAc{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(90% 55% at 50% 42%,#24466B,#122338 78%);touch-action:manipulation}
+.cZ{width:min(100vw,560px);height:min(44dvh,86vw,420px)}
+.cZ canvas{display:block}
+.cAc b{display:flex;margin-top:-22px;font-size:clamp(84px,27vw,132px);font-weight:900;line-height:1.1;letter-spacing:-.035em;color:#F0E6CF}
+.cAc i{font-style:normal;opacity:0;transform:translateY(34px) rotate(8deg)}
+.cAc.yaz i{opacity:1;transform:none;transition:transform .42s cubic-bezier(.2,1.5,.4,1),opacity .16s}
+.cAc.yaz i:nth-child(2){transition-delay:.07s}.cAc.yaz i:nth-child(3){transition-delay:.14s}.cAc.yaz i:nth-child(4){transition-delay:.21s}
+.cAc.git{background:none;opacity:0;transform:translateY(-34%) scale(.42);transition:transform .38s cubic-bezier(.5,0,.3,1),opacity .3s .06s;pointer-events:none}
+@media (max-height:640px){.cL{height:54px}.cL img{height:42px}.cL b{font-size:32px}.cA .oBuy span{display:none}.kt b{font-size:19px;padding:5px 12px 7px}}
+@media (min-width:760px) and (min-height:560px){.izg,.cA{max-width:760px}}
+.oMasa{display:grid;gap:12px;padding:15px 16px;border-radius:18px;background:var(--gece2)}
+.oMasa div:first-child{display:grid;grid-template-columns:auto auto;gap:2px 10px;justify-content:start;align-items:baseline}
+.oMasa b{font-size:21px;font-weight:900}
+.oMasa span{color:var(--hd);font-weight:700;font-size:16px}
+.oMasa .d-bitti{color:#B9C5EC}
+.oMasa p,.oMasa small{grid-column:1/3}
+.oMasa small{color:#B9C5EC;font-size:15px}
+/* açık tema */
+@media (prefers-color-scheme:light){
+body{background:#B5DAE8}
+.on.cati{--gece:#CFE6F0;--gece2:#F7FBFD;--gece3:#F7FBFD;--krem:#fff;--hd:#E8B030;background:radial-gradient(100% 60% at 50% 38%,#DDF0F7 0,#C0E0EC 55%,#A9D3E3 100%);color:#17324A}
+.cati .oNot,.cati .oMasa small,.cati .oMasa .d-bitti{color:#3D5E77}
+.cati .oMasa span{color:#8A5A00}
+.cati .oBuy{color:#17324A;box-shadow:0 4px 0 #B08218}
+.cati .oBuy.ikinci{color:#17324A;box-shadow:0 4px 0 #8FBCCF}
+.cati .oBuy.ikinci span{color:#3D5E77}
+.cati .oPy button,.cati .oDug{color:#17324A}
+.cati .oDug{background:#DCEDF5}
+.cati .oDug.kir{background:#B5312B;color:#fff}
+.cati .oDug.sade{color:#17324A;background:none;box-shadow:inset 0 0 0 1.5px rgba(23,50,74,.4)}
+.cati .oDai:active{background:rgba(23,50,74,.1)}
+.cati .kt{box-shadow:0 8px 18px rgba(23,50,74,.26)}
+.cati .kt.bos{box-shadow:inset 0 0 0 2px rgba(23,50,74,.2);color:rgba(23,50,74,.66)}
+.kt.bos svg{fill:rgba(23,50,74,.15)}
+.cAc{background:radial-gradient(90% 55% at 50% 42%,#DDF0F7,#A9D3E3 78%)}
+.cAc b{color:#17324A}
+}
