@@ -23,6 +23,9 @@ import 'https://cdn.jsdelivr.net/gh/GokAyseGun/oyun@SURUM/scrabble/sozluk.js';
 import 'https://cdn.jsdelivr.net/gh/GokAyseGun/oyun@SURUM/scrabble/motor.js';
 import 'https://cdn.jsdelivr.net/gh/GokAyseGun/oyun@SURUM/sunucu/scrabble-zeka.js';
 import 'https://cdn.jsdelivr.net/gh/GokAyseGun/oyun@SURUM/sunucu/scrabble.js';
+import 'https://cdn.jsdelivr.net/gh/GokAyseGun/oyun@SURUM/ada/motor.js';
+import 'https://cdn.jsdelivr.net/gh/GokAyseGun/oyun@SURUM/sunucu/ada-zeka.js';
+import 'https://cdn.jsdelivr.net/gh/GokAyseGun/oyun@SURUM/sunucu/ada.js';
 import 'https://cdn.jsdelivr.net/gh/GokAyseGun/oyun@SURUM/sunucu/depo.js';
 
 const g = globalThis as any;

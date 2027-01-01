@@ -7,7 +7,7 @@ t(String.prototype,'padStart',function(n,c){var s=String(this);while(s.length<n)
     'use strict';
     g.KUTULAR = [
         { id: 'monopoly', ad: 'Monopoly', resim: 'monopoly/harita/kapak.webp', zemin: '#1E2C66', en: 6, tanit: 'İstanbul ya da Muğla tahtasında, 2–6 kişi', yan: [{ ad: 'Gerçek tahtada oyna', not: 'Kasa ve zar bu telefonda, tahta masada', yol: 'monopoly/masa.html' }] },
-        { id: 'catan', ad: 'Catan', resim: 'catan/kapak.webp', zemin: '#8A3A1E', yakin: 1 },
+        { id: 'ada', ad: 'Uzak Ada', resim: 'ada/kutu.webp', zemin: '#2A1C14', en: 12, secim: 'yok', tanit: 'Keşfet, yerleş, takas yap, 1–12 kişi' },
         { id: 'hundred', ad: 'One Z Hundred', resim: 'hundred/kutu.webp', zemin: '#7A2016', yakin: 1 },
         { id: 'portale', ad: 'Portale von Molthar', resim: 'portale/kapak.webp', zemin: '#2E2A78', yakin: 1 },
         { id: 'scrabble', ad: 'Scrabble', resim: 'scrabble/kapak.webp', zemin: '#1B4A3C', en: 12, secim: 'yok', tanit: 'Harflerden kelime kur, 1–12 kişi' },
@@ -402,7 +402,7 @@ var __generator = (this && this.__generator) || function (thisArg, body) {
 };
 (function (g) {
     'use strict';
-    var SR = 2, DV = 15, SUNUCU = g.GG_SUNUCU || 'https://zfflnrerdevnflchscqe.supabase.co/functions/v1/gg-oyun?forceFunctionRegion=ap-south-1';
+    var SR = 2, DV = 16, SUNUCU = g.GG_SUNUCU || 'https://zfflnrerdevnflchscqe.supabase.co/functions/v1/gg-oyun?forceFunctionRegion=ap-south-1';
     var kac = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]); }); }, $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return Array.from(document.querySelectorAll(s)); }, el = function (h) { var t = document.createElement('div'); t.innerHTML = h.trim(); return t.firstChild; }, sil = function (e) { if (e && e.parentNode)
         e.parentNode.removeChild(e); };
     var oku = function (k) { try {

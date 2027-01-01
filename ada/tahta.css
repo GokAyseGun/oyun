@@ -1,0 +1,53 @@
+/* Uzak Ada tahtası: telefon ve TV birlikte kullanır. Eski TV tarayıcıları için değişken, gap ve ızgara yok. 1em = altıgen kenarı */
+/* Yazı tipleri: başlıklar New Rocker, geri kalan Alegreya Sans (ikisi de OFL, font klasöründe) */
+@font-face{font-family:"Gotik";src:url(font/new-rocker-latin-ext-400-normal.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+100-2AF,U+1E00-1EFF,U+20A0-20CF}
+@font-face{font-family:"Gotik";src:url(font/new-rocker-latin-400-normal.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Alegreya Sans";src:url(font/alegreya-sans-latin-ext-500-normal.woff2) format("woff2");font-weight:400 600;font-display:swap;unicode-range:U+100-2AF,U+1E00-1EFF,U+20A0-20CF}
+@font-face{font-family:"Alegreya Sans";src:url(font/alegreya-sans-latin-500-normal.woff2) format("woff2");font-weight:400 600;font-display:swap;unicode-range:U+0-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Alegreya Sans";src:url(font/alegreya-sans-latin-ext-800-normal.woff2) format("woff2");font-weight:700 900;font-display:swap;unicode-range:U+100-2AF,U+1E00-1EFF,U+20A0-20CF}
+@font-face{font-family:"Alegreya Sans";src:url(font/alegreya-sans-latin-800-normal.woff2) format("woff2");font-weight:700 900;font-display:swap;unicode-range:U+0-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2122,U+2212}
+.ctB{position:relative}
+.ctB>div{position:static}
+.ctT{position:absolute;width:2em;height:2.4em;margin:-1.4em 0 0 -1em;background:url(arazi.webp);background-size:500% 300%;pointer-events:none}
+.ctT.a-s{opacity:.55}
+.ctT.a-x{opacity:.95}
+.ctP{position:absolute;width:1.06em;height:1.06em;margin:-.78em 0 0 -.53em;background:url(parca.webp);background-size:800% 700%;pointer-events:none}
+.ctP.yeni{-webkit-animation:ctD .5s cubic-bezier(.3,1.3,.5,1);animation:ctD .5s cubic-bezier(.3,1.3,.5,1)}
+@-webkit-keyframes ctD{from{opacity:0;-webkit-transform:translateY(-1.3em) scale(1.25)}}
+@keyframes ctD{from{opacity:0;transform:translateY(-1.3em) scale(1.25)}}
+.ctP.gol{opacity:.82;-webkit-animation:ctG 1s infinite alternate;animation:ctG 1s infinite alternate}
+@-webkit-keyframes ctG{to{opacity:.5}}@keyframes ctG{to{opacity:.5}}
+.ctP.hsr{-webkit-filter:grayscale(.7) brightness(.55);filter:grayscale(.7) brightness(.55);-webkit-transform:rotate(38deg);transform:rotate(38deg)}
+.ctHr,.ctKo{-webkit-transition:left .7s ease-in-out,top .7s ease-in-out;transition:left .7s ease-in-out,top .7s ease-in-out}
+.ctHr{width:1.5em;height:1.5em;margin:-1.18em 0 0 -.75em}
+.ctKo{width:1.4em;height:1.4em;margin:-1.05em 0 0 -.7em}
+/* sayı diski */
+.ctD{position:absolute;width:.66em;height:.54em;margin:-.38em 0 0 -.33em;border-radius:50%;background:#DECDA4;box-shadow:0 0 0 .025em #2A1E14,0 .05em 0 #7D6A45,0 .08em .1em rgba(0,0,0,.6);color:#20160E;text-align:center;font-family:"Alegreya Sans",serif;pointer-events:none}
+.ctD b{display:block;font-size:.36em;font-weight:900;line-height:1.08}
+.ctD i{display:block;font-style:normal;font-size:.15em;font-weight:900;line-height:.62;letter-spacing:-.03em}
+.ctD.kz{background:#8A262A;color:#F6E3B8;box-shadow:0 0 0 .025em #2A0B0C,0 .05em 0 #551417,0 .08em .1em rgba(0,0,0,.6)}
+.ctD.hr{opacity:.55}
+.ctD.ur{background:#F0B84E;color:#20160E;box-shadow:0 0 0 .05em #FFE9B4,0 0 .4em .2em #F0A03A;-webkit-animation:ctU .5s 4 alternate;animation:ctU .5s 4 alternate}
+@-webkit-keyframes ctU{to{-webkit-transform:scale(1.22)}}@keyframes ctU{to{transform:scale(1.22)}}
+/* liman */
+.ctL u{position:absolute;height:.1em;margin-top:-.05em;border-radius:.02em;background:#6B4C2E;box-shadow:0 .03em 0 #2E1F12;-webkit-transform-origin:0 50%;transform-origin:0 50%}
+.ctLm{position:absolute;width:.72em;height:.6em;margin:-.36em 0 0 -.36em;border-radius:50%;background:#CDB98C;box-shadow:0 0 0 .025em #2A1E14,0 .045em 0 #6E5C3A,0 .07em .1em rgba(0,0,0,.6);text-align:center;color:#20160E;font-family:"Alegreya Sans",serif}
+.ctLm .ctK{width:.44em;height:.44em;margin:-.05em auto -.05em}
+.ctLm>b{display:block;height:.34em;font-size:1em;line-height:.34em}.ctLm>b{font-size:.34em;height:1em;line-height:1.1;font-weight:900}
+.ctLm em{display:block;font-style:normal;font-weight:900;font-size:.2em;line-height:.9}
+.ctK{display:block;width:1em;height:1em;background:url(kart.webp);background-size:500% 300%;font-style:normal}
+/* dokunulacak yerler */
+.ctS{position:absolute;border:0;padding:0;background:none}
+.ctS:after{content:'';position:absolute;left:50%;top:50%;border-radius:50%;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%)}
+.ctS.v{width:.84em;height:.84em;margin:-.42em 0 0 -.42em;border-radius:50%}
+.ctS.v:after{width:.4em;height:.4em;background:rgba(240,226,188,.92);box-shadow:0 0 0 .07em #1E140C,0 .05em .12em rgba(0,0,0,.6)}
+.ctS.v.iyi:after{background:#F0B84E;width:.5em;height:.5em;box-shadow:0 0 0 .07em #3A2208,0 0 .32em .14em rgba(240,160,58,.95)}
+.ctS.e{width:.8em;height:.66em;margin:-.33em 0 0 -.4em}
+.ctS.e:after{width:.56em;height:.19em;border-radius:.1em;background:rgba(240,226,188,.94);box-shadow:0 0 0 .05em #1E140C}
+.ctS.e.y0:after{-webkit-transform:translate(-50%,-50%) rotate(90deg);transform:translate(-50%,-50%) rotate(90deg)}
+.ctS.e.y1:after{-webkit-transform:translate(-50%,-50%) rotate(-24.500deg);transform:translate(-50%,-50%) rotate(-24.500deg)}
+.ctS.e.y2:after{-webkit-transform:translate(-50%,-50%) rotate(24.500deg);transform:translate(-50%,-50%) rotate(24.500deg)}
+.ctS.h{width:1.5em;height:1.2em;margin:-.6em 0 0 -.75em;border-radius:50%}
+.ctS.h:after{width:1.16em;height:.94em;box-shadow:0 0 0 .06em #F0E2BC,0 0 .2em .1em rgba(0,0,0,.5)}
+.ctS.sc:after{background:#F0B84E;box-shadow:0 0 0 .09em #FFF0CC,0 0 .34em .16em rgba(240,160,58,.95)}
+.ctS.h.sc:after{background:rgba(240,160,58,.4)}

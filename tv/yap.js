@@ -14,7 +14,8 @@ const D = {
   yuzbir: ['okey/motor.js', 'okey/tas.js', 'okey/masa3b.js', 'yuzbir/motor.js', 'tv/kaynak/tvyuzbir.js'],
   tabu: ['tabu/kum.js', 'tv/kaynak/tvtabu.js'],
   bil: ['bil/kisiler.js', 'tv/kaynak/tvbil.js'],
-  scrabble: ['scrabble/motor.js', 'tv/kaynak/tvscrabble.js']
+  scrabble: ['scrabble/motor.js', 'tv/kaynak/tvscrabble.js'],
+  ada: ['ada/motor.js', 'ada/tahta.js', 'tv/kaynak/tvada.js']
 };
 for (const ad in D) {
   const s = D[ad].map(f => { const x = fs.readFileSync(path.join(k, f), 'utf8'); if (f.endsWith('model3b.js')) return x; return ts.transpileModule(x, { compilerOptions: { target: ts.ScriptTarget.ES5, downlevelIteration: true, module: ts.ModuleKind.None, removeComments: true, ignoreDeprecations: '5.0' } }).outputText; });

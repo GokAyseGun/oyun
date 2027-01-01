@@ -1,4 +1,4 @@
-# Henüz kodlanmamış oyunların kutu resimleri: Catan, One Z Hundred, Portale von Molthar. python3 ortak/uret/kapak3.py <catan|hundred|portale> <gabarito-900.ttf> [örnek sayısı]
+# Kutu resimleri: One Z Hundred, Portale von Molthar. python3 ortak/uret/kapak3.py <hundred|portale> <gabarito-900.ttf> [örnek sayısı]
 import bpy,sys,math,random,os
 from mathutils import Vector,noise
 AD,FONT=sys.argv[1],sys.argv[2];ORN=int(sys.argv[3]) if len(sys.argv)>3 else 90;random.seed(11)
@@ -45,81 +45,6 @@ def kamera(yer,hedef,mm,rol=0,odak=None,f=4):
     if odak is not None:d.dof.use_dof=True;d.dof.focus_distance=odak;d.dof.aperture_fstop=f
 def dunya(h,g):
     w=bpy.data.worlds.new('w');S.world=w;w.use_nodes=True;b=w.node_tree.nodes['Background'];b.inputs[0].default_value=lin(h);b.inputs[1].default_value=g
-
-def catan():
-    R=1.0;W=math.sqrt(3);yer=lambda q,r:((q+r/2)*W,-r*1.5)
-    dunya('#BFE3F2',.75);isik('SUN',(-5,3,7),4.2,'#FFE9C4')
-    ekle([(-30,-30,-.25),(30,-30,-.25),(30,30,-.25),(-30,30,-.25)],[(0,1,2,3)],mal('#1F7FA8',.18,.35,2.2,'#2F9CC0'))
-    KUM=mal('#E6CF9A',.8,.3,18)
-    def arazi(x,y,m,f,n=34):
-        # Altıgen içinde yükseklik alanı; kenarda sıfıra iner
-        v=[];F=[];h=R*.9
-        for i in range(n+1):
-            for j in range(n*6 if i else 1):
-                a=j/(n*6)*2*math.pi;k=math.cos(math.pi/6)/math.cos((a+math.pi/6)%(math.pi/3)-math.pi/6);rr=i/n*h*k;px,py=rr*math.cos(a+math.pi/2+0),rr*math.sin(a+math.pi/2);t=i/n;v.append((px,py,max(0,f(px,py,t))))
-        s=n*6;idx=lambda i,j:0 if i==0 else 1+(i-1)*s+j%s
-        for i in range(n):
-            for j in range(s): F.append((0,idx(1,j),idx(1,j+1)) if i==0 else (idx(i,j),idx(i+1,j),idx(i+1,j+1),idx(i,j+1)))
-        return ekle(v,F,m,(x,y,.1),0,1)
-    kenar=lambda t:min(1,(1-t)*5)
-    gz=lambda x,y,s=2.,z=0:noise.fractal(Vector((x*s,y*s,z)),1,2,5)
-    def agac(x,y,s,z=.1):
-        prizma(8,.035*s,.12*s,mal('#5B3A1E'),(x,y,z))
-        for k in range(3):prizma(9,(.17-.04*k)*s,.2*s,mal(random.choice(['#1F6B3A','#2C7D43','#17583A']),.8,.5,14),(x,y,z+(.09+.12*k)*s),0,random.random(),.02*s,0)
-    def koyun(x,y):
-        a=random.random()*6.28;m=mal('#F7F2E6',.9,1,26);top(.085,m,(x,y,.24),(1.25,.95,.9)).rotation_euler[2]=a;top(.045,mal('#3A3030'),(x+.12*math.cos(a),y+.12*math.sin(a),.27))
-        for s in(-1,1):
-            for u in(-1,1):prizma(6,.014,.1,mal('#3A3030'),(x+.06*u*math.cos(a)-.04*s*math.sin(a),y+.06*u*math.sin(a)+.04*s*math.cos(a),.12))
-    def hex_(q,r,t,sy=None):
-        x,y=yer(q,r);prizma(6,R*.985,.34,KUM,(x,y,-.25),.03,math.pi/6);z=.1
-        bos=lambda px,py:math.hypot(px,py)>.36 and max(abs(px*math.cos(a)+py*math.sin(a)) for a in(0,math.pi/3,2*math.pi/3))<.70
-        N=[(random.uniform(-.85,.85),random.uniform(-.85,.85)) for _ in range(260)];N=[p for p in N if bos(*p)]
-        if t=='orman':
-            arazi(x,y,mal('#3E8A45',.9,.5,9,'#2F7439'),lambda a,b,k:.05*kenar(k)+.02*gz(a,b,4)*kenar(k));L=[]
-            for p in N:
-                
-                if p[1]<0 and abs(p[0])<.34 and p[1]>-.62: continue
-                if all(math.hypot(p[0]-o[0],p[1]-o[1])>.17 for o in L):L.append(p);agac(x+p[0],y+p[1],random.uniform(.55,.75) if p[1]<-.2 else random.uniform(.85,1.25))
-        if t=='dag':
-            def f(a,b,k):
-                d=math.hypot(a,b);return kenar(k)*(.05+max(0,(.62 if d>.33 else .0))*max(0,.35+abs(gz(a,b,2.2,q*3+r))*1.5)*min(1,max(0,(d-.3)*6))*(1-k)**.35*(.55 if b<-.15 and abs(a)<.5 else 1))
-            o=arazi(x,y,mal('#77808A',.85,.9,7,'#5A626C'),f,46);o.data.materials.append(mal('#F4F8FB',.6,.4,10))
-            for p in o.data.polygons:
-                if p.center[2]>.33 and p.normal[2]>.25:p.material_index=1
-        if t=='tepe':
-            arazi(x,y,mal('#C4603A',.9,.8,6,'#A94B2C'),lambda a,b,k:kenar(k)*(.05+.3*max(0,min(1,(math.hypot(a,b)-.3)*5))*max(0,.45+gz(a,b,1.7,q+5)*1.1)*(1-k)**.3))
-            for i in range(3):
-                for j in range(3-i):kutu(.17,.085,.075,mal('#B5452A',.8,.4,20),(x+.42+.0*i,y-.36+j*.1+i*.05,.2+i*.078),.008)
-        if t=='tarla':
-            arazi(x,y,mal('#E0AE3A',.9,.4,20,'#C9932A'),lambda a,b,k:.05*kenar(k))
-            m=mal('#F0C04A',.8,.5,30,'#D99F2B')
-            for i in range(-9,10):
-                for j in range(-20,21):
-                    px,py=i*.088+random.uniform(-.008,.008),j*.042
-                    if bos(px,py):prizma(5,.02,random.uniform(.13,.2),m,(x+px,y+py,.13),0,random.random(),.03,0,(random.uniform(-.12,.12),random.uniform(-.12,.12),0))
-        if t=='otlak':
-            arazi(x,y,mal('#8CC63F',.9,.5,9,'#74B235'),lambda a,b,k:kenar(k)*(.06+.05*max(0,gz(a,b,1.5,q))));L=[]
-            for p in N:
-                if len(L)<7 and all(math.hypot(p[0]-o[0],p[1]-o[1])>.33 for o in L):L.append(p);koyun(x+p[0],y+p[1])
-        if t=='col':
-            arazi(x,y,mal('#E3C178',.9,.35,14,'#D6AE62'),lambda a,b,k:kenar(k)*(.07+.05*math.sin(a*9+2*gz(a,b,1.2))))
-        if sy:
-            prizma(48,.3,.06,mal('#F7ECD2',.5),(x,y,.2),.015);yazi(str(sy),.38,mal('#C22A1E' if sy in(6,8) else '#2A2018',.5),(x,y,.263));
-    H={(0,0):('tarla',8),(1,0):('orman',5),(-1,0):('dag',6),(0,-1):('otlak',10),(1,-1):('tepe',9),(0,1):('tepe',4),(-1,1):('orman',11),(2,-1):('tarla',3),(-1,-1+2+0):None,(1,1):('otlak',2),(-2,1):('otlak',9),(0,-2):('orman',3),(1,-2):('dag',8),(2,-2):('otlak',11),(-1,-1):('tarla',5),(-2,0):('tepe',12),(-2,2):('tarla',4),(-1,2):('dag',10),(0,2):('col',None),(2,0):('dag',6)}
-    for k,v in H.items():
-        if v:hex_(*k,*v)
-    hex_(-1,1,'orman',11)
-    kose=lambda q,r,i:(yer(q,r)[0]+R*math.cos(math.pi/6+i*math.pi/3),yer(q,r)[1]+R*math.sin(math.pi/6+i*math.pi/3))
-    def ev(q,r,i,h,buyuk=0):
-        x,y=kose(q,r,i);m=mal(h,.35,coat=.4);a=.2;b=.26;hh=.19;c=.14;P=[(-a/2*1,0),(a/2,0),(a/2,hh),(0,hh+c),(-a/2,hh)];P=[(u*1.3,w*1.3) for u,w in P];v=[(u,-b/2,w) for u,w in P]+[(u,b/2,w) for u,w in P];ekle(v,[(0,1,2,3,4),(9,8,7,6,5)]+[(j,j+5,(j+1)%5+5,(j+1)%5) for j in range(5)],m,(x,y,.1),.012,0,(0,0,.95))
-        if buyuk:kutu(.3,.34,.22,m,(x+.17,y+.2,.21),.012,(0,0,.95))
-    def yol(q,r,i,h):
-        a,b=kose(q,r,i),kose(q,r,(i+1)%6);kutu(.62,.11,.13,mal(h,.35,coat=.4),((a[0]+b[0])/2,(a[1]+b[1])/2,.17),.014,(0,0,math.atan2(b[1]-a[1],b[0]-a[0])))
-    K,M,B='#D2281E','#1F5FC4','#F6F3EA'
-    ev(0,0,5,K);yol(0,0,4,K);yol(0,0,5,K);ev(0,0,3,K,1);yol(0,0,3,K)
-    ev(0,0,1,M);yol(0,0,1,M);yol(0,0,0,M);ev(1,0,5,M);yol(1,0,4,M)
-    ev(-1,1,4,B);yol(-1,1,3,B);ev(-1,0,2,B);yol(-1,0,2,B)
-    kamera((.35,-6.1,5.6),(.15,-.38,.1),62,.10)
 
 def hundred():
     dunya('#FFD9C0',.5);isik('AREA',(-4,-1,6),420,'#FFF0DC',3);isik('AREA',(5,3,4),160,'#FFB38A',3)
