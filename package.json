@@ -1,0 +1,10 @@
+{
+  "name": "gg-oyun",
+  "private": true,
+  "description": "Yalnız geliştirme için: TV dosyalarını üretmek ve denemek. Telefon ve TV bunlara ihtiyaç duymaz.",
+  "scripts": {
+    "tv": "node tv/yap.js",
+    "dene": "node deneme/hepsi.js"
+  },
+  "devDependencies": { "puppeteer-core": "^26.3.0", "typescript": "^5.9.3", "ws": "^8.23.4" }
+}

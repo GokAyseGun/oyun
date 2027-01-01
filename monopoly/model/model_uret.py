@@ -67,5 +67,5 @@ for ad_,V in(('ev',evyap(.50,.44,.62,.50,[(.24,.20)])),('otel',evyap(.94,.48,.92
     raw=b.tobytes()+np.arange(len(p),dtype='<u2').tobytes();print(ad_,len(p)//3)
     out.append('{n:%d,t:%d,a:[%s],b:[%s],v:"%s"}'%(len(p),len(p),','.join('%.4f'%x for x in lo),','.join('%.4f'%x for x in hi),base64.b64encode(raw).decode()))
 s='// Piyon modelleri (piyon/figur.c içindeki uzaklık alanlarından üretildi), ev ve otel. Köşe: konum u16x3, yön i8x3, gölge u8.\nglobalThis.MODEL = [\n'+',\n'.join(out)+'\n];\n'
-open('/home/claude/gunteknik/monopoly/model3b.js','w').write(s); print(len(s)//1024,'KB')
+open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'..','model3b.js'),'w').write(s); print(len(s)//1024,'KB')
 import gzip; print(len(gzip.compress(s.encode()))//1024,'KB gz')

@@ -1,0 +1,11 @@
+<!DOCTYPE html><meta charset="utf-8"><link rel="stylesheet" href="/ortak/taban.css"><link rel="stylesheet" href="/tombala/tombala.css"><style>body{margin:0;background:none}section{position:relative;overflow:hidden}</style>
+<section id="t" style="width:600px;height:520px;background:radial-gradient(70% 70% at 45% 42%,#24805F,#0F4535 62%,#0A3226)"></section>
+<section id="l" style="width:600px;height:360px"></section>
+<section id="a" style="width:600px;height:360px"></section>
+<section id="i" style="width:512px;height:512px;background:radial-gradient(80% 80% at 50% 40%,#2C5680,#122338 85%)"></section>
+<script src="/ortak/logo3b.js"></script><script src="/tombala/torba3b.js"></script><script>
+document.fonts.load('900 40px Gabarito','G').then(()=>{
+const R=(x,y,d,K)=>{const e=document.createElement('div');e.className='tbK';e.style.cssText=`position:absolute;left:${x}px;top:${y}px;width:430px;transform:rotate(${d}deg)`;e.innerHTML=K.map(r=>'<div>'+r.map(n=>n?(n<0?`<button class="v">${-n}</button>`:`<b>${n}</b>`):'<i></i>').join('')+'</div>').join('');t.append(e);};
+R(250,40,9,[[4,0,-21,0,47,0,62,0,88],[0,13,0,35,0,-56,0,71,90],[9,0,28,-39,0,0,66,77,0]]);R(215,352,-5,[[0,-11,23,0,0,54,0,-70,85],[2,0,0,-33,46,0,61,0,89],[7,18,0,0,48,-59,0,74,0]]);
+const c=document.createElement('canvas');c.style.cssText='position:absolute;left:0;top:0';t.append(c);const s=TORBA3.kur(c,{torba:[-1.02,0,1.62],hedef:[1.28,.72,3.3],hb:1.62,bak:1.42,dar:1});s.boyut(600,520,2);s.goster(69);
+const A={zar:['#E8B030','#BFE2F0'],boya:'#122338',zemin:'#1B3555',golge:'#03070F'};let k=document.createElement('canvas');l.append(k);window.L1=LOGO3.kur(k,A);L1.boyut(600,360,2);k=document.createElement('canvas');i.append(k);k.style.marginTop='16px';window.L2=LOGO3.kur(k,A);L2.boyut(512,480,2);k=document.createElement('canvas');a.append(k);window.L3=LOGO3.kur(k,{zar:['#E8B030','#F2E9D4'],boya:'#17324A',zemin:'#A9D3E3',golge:'#0E3346'});L3.boyut(600,360,2);window.hazir=1;});</script>

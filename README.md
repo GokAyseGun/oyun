@@ -8,7 +8,8 @@ Aile ve arkadaşlarla telefonda ve televizyonda oynanan oyunlar. Adres: https://
 - `ortak/`: bütün oyunların kullandığı motor. `ortak.js` (kayıt, sunucu, ses, TV eşleşmesi, oyunlar arası geçiş), `baglanti.js` (anlık bağlantı), `piyon.js`, `logo3b.js`, `taban.css`, `oyunlar.js` (oyun listesi).
 - `monopoly/`, `tombala/`: her oyunun telefon sayfası. Birbirini bilmezler. `monopoly/masa.html` gerçek tahtada oynarken kasa ve zardır.
 - `tv/`: televizyon. `kaynak/` elle yazılır, `cati.js`, `monopoly.js`, `tombala.js` `node tv/yap.js` ile üretilir.
-- `sunucu/`: Supabase uç fonksiyonu `gg-oyun`. `cekirdek.js` masaları, şifreyi ve bağlantıyı yürütür, oyun kuralı bilmez. Her oyunun kuralı kendi dosyasındadır.
+- `sunucu/`: Supabase uç fonksiyonu `gg-oyun`. `cekirdek.js` masaları, şifreyi ve bağlantıyı yürütür, oyun kuralı bilmez. Her oyunun kuralı kendi dosyasındadır. Tablolar `sema.sql` içindedir.
+- `deneme/`: bilgisayarda denemeler. Oyunda kullanılmaz.
 
 ## Yeni oyun eklemek
 
@@ -21,3 +22,7 @@ Aile ve arkadaşlarla telefonda ve televizyonda oynanan oyunlar. Adres: https://
 ## Yayın
 
 Sayfalar değişince `?v=` ve `sw.js` içindeki `SURUM` artar. Telefon ile sunucunun birlikte değişmesi gerekiyorsa `ortak.js` ve `tvcati.js` içindeki `SR` ile `cekirdek.js` içindeki `SURUMU` da birlikte artar. Önce sayfalar yayınlanır, 10 dakika sonra uç fonksiyon.
+
+## Deneme
+
+`npm install`, sonra `npm run dene` bütün oyunların kurallarını sunucusuz dener. Tarayıcılı denemeler: `node deneme/cati.js` (çatı ve ekranlar), `node deneme/gece.js 80` (TV ve iki telefonla bütün bir akşam), `node deneme/kasa.js` (gerçek tahta). Resimler `deneme/` altına düşer, depoya girmez.

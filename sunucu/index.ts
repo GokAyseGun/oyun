@@ -1,5 +1,5 @@
 // Supabase uç fonksiyonu "gg-oyun": bütün oyunların tek yetkilisi. Kod bu depodan, belirli bir sürüme sabitlenmiş olarak alınır.
-// Dağıtırken SURUM yerine yayınlanan commit yazılır. Tablolara (gg_*) yalnız bu fonksiyon erişir (service_role).
+// Dağıtırken SURUM yerine yayınlanan commit yazılır. Tablolara (oyun_*) yalnız bu fonksiyon erişir (service_role).
 import 'https://cdn.jsdelivr.net/gh/GokAyseGun/oyun@SURUM/sunucu/cekirdek.js';
 import 'https://cdn.jsdelivr.net/gh/GokAyseGun/oyun@SURUM/monopoly/veri.js';
 import 'https://cdn.jsdelivr.net/gh/GokAyseGun/oyun@SURUM/monopoly/motor.js';
