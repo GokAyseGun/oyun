@@ -44,4 +44,11 @@
 .yb .okK.u b{font-size:14px}.yb .okK.u strong{font-size:17px}.yb .okK.u{padding:3px 9px 4px}.yb .okK.u>span{gap:5px}
 .yb .okCk.sira .ac,.yb .okCk.sira [data-ok=geri]{font-size:clamp(15px,calc(var(--W)*.0235),19px)}.yb .okCk.sira .oDug:not(:disabled) span{white-space:nowrap}
 .alcak.yb .okCk.sira{gap:4px}.alcak.yb .okCk.sira .oDug{padding:0 6px;min-height:0;font-size:15px}
-.yb .okK.a small{white-space:nowrap}
+/* kendi puanım: üstte ad ile puan, altta ne yapacağım; hane arttıkça puan küçülür, yazılar kesilmez */
+.yb .okK.a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;align-items:center;gap:0 5px;padding:4px 9px 7px}
+.yb .okK.a>span{display:contents}
+.yb .okK.a small{grid-column:1/3;grid-row:2;white-space:nowrap;line-height:1.15}
+.yb .okK.a strong{grid-column:2;grid-row:1;font-size:26px}
+.yb .okK.a .h3{font-size:23px}.yb .okK.a .h4{font-size:19px}.yb .okK.a .h5{font-size:16px}
+.alcak.yb .okK.a{padding:2px 9px 6px}.alcak.yb .okK.a strong{font-size:21px}.alcak.yb .okK.a .h4{font-size:18px}.alcak.yb .okK.a .h5{font-size:16px}
+.yb .okK.u .h3{font-size:16px}.yb .okK.u .h4{font-size:14px}.yb .okK.u .h5{font-size:13px}.alcak.yb .okK.u{padding:2px 7px 3px}
