@@ -4,7 +4,7 @@ Aile ve arkadaşlarla telefonda ve televizyonda oynanan oyunlar. Adres: https://
 
 ## Düzen
 
-- `index.html`, `ortak/cati.*`: çatı. Logo açılışı, oyun kutuları, şifre, masalar, kodla katılma.
+- `index.html`, `ortak/cati.*`: çatı. Logo açılışı, oyun kutuları, şifre, masalar, kodla katılma, açık masalar (herkes görür ve katılır; kilit ve kapatma yalnız şifreyle girilmiş telefonda).
 - `ortak/`: bütün oyunların kullandığı motor. `ortak.js` (kayıt, sunucu, ses, TV eşleşmesi, oyunlar arası geçiş), `baglanti.js` (anlık bağlantı), `piyon.js`, `logo3b.js`, `zar3b.js` ve `elzar.js` (üç boyutlu zar, TV'ye fırlatma), `taban.css`, `oyunlar.js` (oyun listesi).
 - `monopoly/`, `tombala/`, `tavla/`, `okey/`, `yuzbir/` (101), `tabu/`, `bil/` (Bil Bakalım Kim): her oyunun telefon sayfası. Birbirini bilmezler. `monopoly/masa.html` gerçek tahtada oynarken kasa ve zardır.
 - `tv/`: televizyon. `kaynak/` elle yazılır, klasördeki `.js` dosyaları `node tv/yap.js` ile üretilir.

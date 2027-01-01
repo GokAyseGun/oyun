@@ -50,16 +50,21 @@
         for (let n = 0; ; n++) { r.kod = zar6(); if (await depo.ekle(r)) break; sart(n < 8, 'Masa açılamadı, bir daha dene'); } await depo.gor(r.id, 0, simdiki()); return { jeton, oyun: b.oyun };
       },
       async masalar(b) { await sifreli(b); return { masa: (await depo.liste()).map(r => ({ id: r.id, durum: r.durum, kisi: r.kisi.map(k => k.ad), oyun: r.oyun, harita: r.harita || null, tur: r.tur || 0, el: r.el || 0, an: r.guncel })) }; },
+      // Açık masalar herkese görünür ama kodu, anahtarı verilmez. Kapatma ve kilit yalnız şifreli telefonda
+      async acik(b) { const an = simdiki(); return { yetki: b.cihaz && await cihazMi(b.cihaz) ? 1 : 0, masa: (await depo.liste()).filter(r => OY[r.oyun]).map(r => { const K = r.kisi.map((k, i) => ({ ad: k.ad, bot: k.bot, gitti: k.gitti, var: an - ((r.gor || {})[i] || 0) < KOPUK })).filter(k => !k.bot && !k.gitti); const O = OY[r.oyun], dolu = K.length >= O.EN; return { id: r.id, oyun: r.oyun, durum: r.durum, kapali: O.yalnizLobi && (r.durum !== 'lobi' || r.kilit || dolu) ? 1 : 0, harita: r.harita || null, tur: r.tur || 0, el: r.el || 0, kilit: r.kilit ? 1 : 0, dolu: dolu ? 1 : 0, kisi: K.map(k => ({ ad: k.ad, v: k.var ? 1 : 0 })), an: r.guncel }; }) }; },
+      async masaKilit(b) { await sifreli(b); const { r } = await islem(() => depo.idyle(String(b.id)), async (r, T) => { T.kilit = b.kilit ? 1 : 0; }); return { kilit: r.veri.kilit }; },
       async masaGir(b) { await sifreli(b); let jeton; const { r } = await islem(() => depo.idyle(String(b.id)), async r => { jeton = await jetonla(r, r.kisi.findIndex(k => k.ev)); }); return { jeton, oyun: r.veri.oyun }; },
       async masaSil(b) { await sifreli(b); const r = await depo.idyle(String(b.id)); if (r) { await depo.sil(r.id); await yay(r.konu, 'kapandi', {}); } return {}; },
       /* katılma: kod hangi oyununsa telefon o oyunun sayfasına gider */
-      async kodBak(b, ip) { const kod = String(b.kod || '').replace(/\D/g, ''); sart(kod.length === 6, 'Kod 6 haneli'); const yanlis = await dene(ip, 'kod', 15, 900000), d = await depo.donusle(kod); if (d) return { oyun: d.veri.oyun, donus: 1 }; const m = await depo.kodla(kod); if (!m) { await yanlis(); throw HATA('Bu kodla açık masa yok'); } const O = oyunu(m); return { oyun: m.veri.oyun, ...(O.bilgi ? O.bilgi(m) : {}) }; },
+      async kodBak(b, ip) { if (b.masa) { const m = await depo.idyle(String(b.masa)); sart(m, 'Bu masa kapatılmış'); const O = oyunu(m); return { oyun: m.veri.oyun, ...(O.bilgi ? O.bilgi(m) : {}) }; } const kod = String(b.kod || '').replace(/\D/g, ''); sart(kod.length === 6, 'Kod 6 haneli'); const yanlis = await dene(ip, 'kod', 15, 900000), d = await depo.donusle(kod); if (d) return { oyun: d.veri.oyun, donus: 1 }; const m = await depo.kodla(kod); if (!m) { await yanlis(); throw HATA('Bu kodla açık masa yok'); } const O = oyunu(m); return { oyun: m.veri.oyun, ...(O.bilgi ? O.bilgi(m) : {}) }; },
       async katil(b, ip) {
-        const kod = String(b.kod || '').replace(/\D/g, ''); sart(kod.length === 6, 'Kod 6 haneli'); const yanlis = await dene(ip, 'kod', 15, 900000), ad = temiz(b.ad, 14);
+        const ad = temiz(b.ad, 14), gir = async m => { let jeton; const { r } = await islem(() => depo.idyle(m.id), async (r, T, simdi) => { sart(!T.kilit || r.kisi.some(k => !k.bot && k.ad.toLocaleLowerCase('tr') === ad.toLocaleLowerCase('tr')), 'Masa kilitli, yeni kişi alınmıyor'); const i = oyunu(r).katil(r, T, simdi, ad, b); r.gor[i] = simdi; jeton = await jetonla(r, i); await depo.gor(r.id, i, simdi); }); return { jeton, oyun: r.veri.oyun }; };
+        if (b.masa) { const m = await depo.idyle(String(b.masa)); sart(m, 'Bu masa kapatılmış'); sart(await depo.deneme('kat:' + ip, simdiki() - 900000) < 30, 'Çok sık katılma denendi, biraz sonra tekrar dene'); await depo.denemeYaz(['kat:' + ip], simdiki()); return gir(m); }
+        const kod = String(b.kod || '').replace(/\D/g, ''); sart(kod.length === 6, 'Kod 6 haneli'); const yanlis = await dene(ip, 'kod', 15, 900000);
         // Dönüş kodu: ev sahibinin verdiği tek kullanımlık kodla kendi yerine geri girer
         const d = await depo.donusle(kod); if (d) { let jeton; await islem(() => depo.idyle(d.id), async r => { const D = r.veri.donus; sart(D && D.kod === kod && D.son > simdiki(), 'Kodun süresi dolmuş'); jeton = await jetonla(r, D.i); r.veri.donus = null; r.kisi[D.i].uzak = 0; }); await depo.gor(d.id, +jeton.split('.')[1], simdiki()); return { jeton, oyun: d.veri.oyun }; }
         const m = await depo.kodla(kod); if (!m) { await yanlis(); throw HATA('Bu kodla açık masa yok'); }
-        let jeton; const { r } = await islem(() => depo.idyle(m.id), async (r, T, simdi) => { const i = oyunu(r).katil(r, T, simdi, ad, b); r.gor[i] = simdi; jeton = await jetonla(r, i); await depo.gor(r.id, i, simdi); }); return { jeton, oyun: r.veri.oyun };
+        return gir(m);
       },
       async durum(b) {
         if (b.izle) { const r = await depo.izle(String(b.izle)); sart(r, 'Masa bulunamadı'); const O = oyunu(r); return { ...O.gorunum(r, simdiki(), 1), konu: r.konu, ben: -1, sohbet: [], ...O.ek(r, -1) }; }
@@ -76,7 +81,7 @@
         const { G, r } = await islem(k.bul, async (r, T) => {
           evSahibi(r, k.sira(r)); sart(T.oyun !== b.oyun, 'Zaten bu oyundasınız'); sart(oyunu(r).bosMu(r), 'Önce süren oyunu bitir');
           const L = r.kisi.map((x, i) => ({ x, i })).filter(q => !q.x.gitti && !q.x.oto && !(O.botsuz && q.x.bot)); while (L.length > O.EN && L.some(q => q.x.bot)) L.splice(L.map(q => !!q.x.bot).lastIndexOf(true), 1); sart(L.length <= O.EN, `Bu oyun en çok ${O.EN} kişilik, önce ${L.length - O.EN} kişi masadan kalkmalı`);
-          const ayarlar = { ...(T.ayarlar || {}), [T.oyun]: T.ayar }, gor = r.gor; r.veri = { oyun: b.oyun, ...O.veri(), ayarlar }; if (ayarlar[b.oyun]) Object.assign(r.veri.ayar, ayarlar[b.oyun]); r.veri.ayar.tv = T.ayar.tv ? 1 : 0; r.veri.ayar.hiz = T.ayar.hiz; r.veri.adim = [];
+          const ayarlar = { ...(T.ayarlar || {}), [T.oyun]: T.ayar }, gor = r.gor; r.veri = { oyun: b.oyun, ...O.veri(), ayarlar, ...(T.kilit ? { kilit: 1 } : {}) }; if (ayarlar[b.oyun]) Object.assign(r.veri.ayar, ayarlar[b.oyun]); r.veri.ayar.tv = T.ayar.tv ? 1 : 0; r.veri.ayar.hiz = T.ayar.hiz; r.veri.adim = [];
           r.kisi = []; r.gor = {}; L.forEach((q, n) => { const y = O.kisi(r, { ad: q.x.ad, piyon: q.x.piyon, pul: q.x.pul, ev: q.x.ev, bot: q.x.bot }); if (q.x.h) y.h = q.x.h; r.kisi.push(y); if (gor[q.i]) r.gor[n] = gor[q.i]; }); r.durum = 'lobi'; await depo.gorKur(r.id, r.gor);
         }); void r; return G;
       },

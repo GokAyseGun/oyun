@@ -303,6 +303,7 @@
       once: T => T.S ? acik(T.S) : null, yayin: (r, simdi, adim) => { r.veri.adim = adim; return gorunum(r, simdi); },
       ek: (r, i) => ({ kod: r.durum === 'lobi' ? r.kod : null, teklifim: i >= 0 && r.veri.zf ? r.veri.zf.t[i] : undefined }),
       // Oyun sürerken masaya yeni kimse giremez
+      yalnizLobi: 1, // oyun başlayınca yerine ancak dönüş koduyla girilir
       katil(r, T, simdi, ad, b) { sart(r.durum === 'lobi', 'Oyun başlamış, bu masa kapalı'); sart(r.kisi.length < EN, 'Masa dolu'); adKontrol(r, ad); return r.kisi.push({ ad, piyon: bosPiyon(r, b.piyon) }) - 1; },
       bosMu: r => r.durum === 'lobi' || r.durum === 'bitti'
     };
