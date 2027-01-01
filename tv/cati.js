@@ -395,7 +395,7 @@ var __generator = (this && this.__generator) || function (thisArg, body) {
 };
 (function (g) {
     'use strict';
-    var SR = 2, DV = 7, SUNUCU = g.GG_SUNUCU || 'https://zfflnrerdevnflchscqe.supabase.co/functions/v1/gg-oyun?forceFunctionRegion=ap-south-1';
+    var SR = 2, DV = 8, SUNUCU = g.GG_SUNUCU || 'https://zfflnrerdevnflchscqe.supabase.co/functions/v1/gg-oyun?forceFunctionRegion=ap-south-1';
     var kac = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]); }); }, $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return Array.from(document.querySelectorAll(s)); }, el = function (h) { var t = document.createElement('div'); t.innerHTML = h.trim(); return t.firstChild; }, sil = function (e) { if (e && e.parentNode)
         e.parentNode.removeChild(e); };
     var oku = function (k) { try {

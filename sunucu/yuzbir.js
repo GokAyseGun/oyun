@@ -53,7 +53,7 @@
       const S = T.S, H = S.H[y]; sart(S.ac[y], 'Taş işlemek için önce elini aç'); sart(H.includes(t), 'Bu taş sende yok'); sart(H.length > 1, 'Son taşını atarak bitirirsin'); const p = S.mas[m], q = p && Y.yeri(p, t, S.ok); sart(q, 'Bu taş o pere işlenmiyor'); S.mas[m] = Y.ekle(p, t, q); H.splice(H.indexOf(t), 1); if (S.sol === t) S.sol = null; S.hv[y]++; T.kn++; adimYaz(T, simdi, 'isle', { kim: y, tas: t, m, yer: q });
     }
     function at(r, T, simdi, y, t) {
-      const S = T.S, H = S.H[y], i = H.indexOf(t); sart(i >= 0, 'Bu taş sende yok'); sart(S.sol === null, 'Soldan aldığın taşı bu turda kullanmalısın ya da geri bırakmalısın'); const okeyle = M.okeyMi(t, S.ok), islek = Z.islek(S, t); H.splice(i, 1); S.at[y].push(t); S.hv[y]++; T.kn++; adimYaz(T, simdi, 'at', { kim: y, tas: t });
+      const S = T.S, H = S.H[y], i = H.indexOf(t); sart(i >= 0, 'Bu taş sende yok'); sart(S.sol === null, 'Soldan aldığın taşı bu turda kullanmalısın ya da geri bırakmalısın'); const okeyle = M.okeyMi(t, S.ok), islek = Z.islek(S, t) && !(Y.uyarVar(T.ayar) && !okeyle && H.every(x => Z.islek(S, x))); H.splice(i, 1); S.at[y].push(t); S.hv[y]++; T.kn++; adimYaz(T, simdi, 'at', { kim: y, tas: t });
       if (!H.length) return bitti(r, T, simdi, y, okeyle ? 1 : 0);
       if (T.ayar.cz && (okeyle || islek)) { S.p[y] += 101; S.ce[y] += 101; adimYaz(T, simdi, 'cez', { kim: y, n: 101, ne: okeyle ? 'okey' : 'islek', p: S.p.slice() }); }
       if (!S.D.length) return bitti(r, T, simdi, -1, 0); S.sira = (y + 1) % 4; S.faz = 'cek'; S.geri = 0; S.tur++; saatKur(T, simdi);
@@ -83,7 +83,7 @@
 
     function ayarAl(T, a, lobi) {
       if (!a || typeof a !== 'object') return; const A = T.ayar, iki = k => { if (typeof a[k] === 'boolean') A[k] = a[k] ? 1 : 0; }; if (['y', 'n', 'h'].includes(a.hiz)) A.hiz = a.hiz; iki('tv'); iki('sureli'); if (Number.isInteger(a.sn) && a.sn >= 15 && a.sn <= 300) A.sn = a.sn; if ([1, 2, 3].includes(a.sev)) A.sev = a.sev;
-      if (lobi) { if ([3, 5, 7, 9, 11].includes(a.el)) A.el = a.el; iki('es'); iki('kt'); iki('cz'); }
+      if (lobi) { if ([3, 5, 7, 9, 11].includes(a.el)) A.el = a.el; iki('es'); iki('kt'); iki('cz'); iki('uy'); }
     }
     const kaySon = async r => { const L = r.veri.kay || []; delete r.veri.kay; for (const i of L) await kaydir(r, i); };
     const IS = {
@@ -111,7 +111,7 @@
           if (t === 'yerine') { sart(S.faz !== 'elson' && !botMu(r, S.sira) && yok(r, sirasi(r, S.o[S.sira]), simdi) && (K.ev || y >= 0), 'Oyuncu masada, biraz bekle'); turOyna(r, T, simdi, S.sira); sonra(); return; }
           sart(y >= 0, 'Bu oyunda izliyorsun'); sart(S.faz !== 'elson' && S.sira === y, 'Sıra sende değil');
           if (t === 'cek') { sart(S.faz === 'cek', 'Taşını çektin, şimdi bir taş at'); cek(r, T, simdi, y, !!h.sol); sonra(); return; }
-          sart(S.faz === 'at', 'Önce taş çek'); if (t === 'at') at(r, T, simdi, y, h.tas); else if (t === 'ac') ac(r, T, simdi, y, !!h.c, h.per); else if (t === 'isle') { if (h.L === undefined) isle(r, T, simdi, y, h.tas, h.m); else { sart(Array.isArray(h.L) && h.L.length && h.L.length < 22 && h.L.every(Array.isArray), 'Bilinmeyen işlem'); for (const [a, m] of h.L) isle(r, T, simdi, y, a, m); } } else if (t === 'geri') geri(r, T, simdi, y); else sart(0, 'Bilinmeyen işlem'); sonra(); return;
+          sart(S.faz === 'at', 'Önce taş çek'); if (t === 'at') { sart(!Y.uyarVar(T.ayar) || !S.H[y].includes(h.tas) || !Y.atilmaz(S.H[y], S.mas, h.tas, S.ok, S.ac[y]), 'Bu taş işlek, atılmaz'); at(r, T, simdi, y, h.tas); } else if (t === 'ac') ac(r, T, simdi, y, !!h.c, h.per); else if (t === 'isle') { if (h.L === undefined) isle(r, T, simdi, y, h.tas, h.m); else { sart(Array.isArray(h.L) && h.L.length && h.L.length < 22 && h.L.every(Array.isArray), 'Bilinmeyen işlem'); for (const [a, m] of h.L) isle(r, T, simdi, y, a, m); } } else if (t === 'geri') geri(r, T, simdi, y); else sart(0, 'Bilinmeyen işlem'); sonra(); return;
         }); const r = x.r, n = r.kisi.findIndex(q => q.h === k.h); return { ...(x.ayni ? gorunum(r, x.simdi) : x.G), benim: benim(r, n) };
       }
     };
@@ -125,7 +125,7 @@
     const { tik, ...is } = IS;
     return {
       EN, botsuz: 1, ayarAl, is, tik, gorunum: (r, simdi) => gorunum(r, simdi),
-      veri: () => ({ ayar: { hiz: 'n', tv: 0, sureli: 0, sn: 90, el: 5, es: 0, kt: 0, cz: 1, sev: 2 }, mac: 0, kn: 0, no: 0, sr: [] }),
+      veri: () => ({ ayar: { hiz: 'n', tv: 0, sureli: 0, sn: 90, el: 5, es: 0, kt: 0, cz: 1, uy: 1, sev: 2 }, mac: 0, kn: 0, no: 0, sr: [] }),
       kisi: (r, k) => yeniKisi(r, k.ad, { ...(k.piyon === undefined ? {} : { piyon: k.piyon }), ...(k.pul === undefined ? {} : { pul: k.pul }), ...(k.ev ? { ev: 1 } : {}) }),
       once: () => null, yayin: (r, simdi, adim) => gorunum(r, simdi, adim), ek: (r, i) => i < 0 ? {} : { benim: benim(r, i) },
       // Oyun sürerken gelen, bilgisayarın yerine oturur ve onun elini sürdürür; yer yoksa izler. Telefonu kapanan aynı adla yerine döner

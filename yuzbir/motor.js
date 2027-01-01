@@ -36,6 +36,8 @@
     if (cift) { const q = ciftler(H.filter(t => M.degeri(t, ok) >= 0), ok), J = H.filter(t => M.degeri(t, ok) < 0); return { ob: q.per, tek: q.tek.sort((a, b) => M.degeri(a, ok) - M.degeri(b, ok)).concat(J) }; } const q = enIyi(H, ok), E = q.tek.slice(), ob = q.per.sort((a, b) => b.length - a.length);
     const d = t => M.degeri(t, ok), yak = (a, b) => d(a) >= 0 && d(b) >= 0 && (renk(d(a)) === renk(d(b)) ? Math.abs(d(a) - d(b)) < 3 && d(a) !== d(b) : sayi(d(a)) === sayi(d(b))); E.sort((a, b) => (d(a) < 0 ? 99 : d(a)) - (d(b) < 0 ? 99 : d(b))); const iki = [], tek = []; while (E.length) { const a = E.shift(), i = E.findIndex(b => yak(a, b)); if (i < 0) tek.push(a); else iki.push([a, E.splice(i, 1)[0]]); } return { ob: ob.concat(iki), tek };
   }
+  // İşlek taş uyarısı açıkken atılamayan taş: masadaki pere işlenebilen. Son taş her zaman atılır; eli açılmamış oyuncunun bütün taşları işlekse de atılır ki oyun kilitlenmesin
+  const atilmaz = (H, mas, t, ok, acti) => H.length > 1 && yerler(mas, t, ok).length > 0 && (!!acti || H.some(x => !yerler(mas, x, ok).length)), uyarVar = A => !!A.cz && A.uy !== 0;
   // Elden masaya işlenebilecek taşların en iyisi: [[taş, per], ...] sırayla. Değeri en büyük takım aranır, atmaya bir taş kalır. koru: dokunulmayacak taşlar (elde per olanlar), sol: soldan alınan, mutlaka kullanılacak taş
   // Okey elde tutulur; ancak işlenince el bitiyorsa ya da orta tükenmek üzereyse (kal) o da gider
   function hepsi(H, mas, ok, o = {}) {
@@ -43,5 +45,5 @@
     const ara = (K, m, y, p) => { if (p > en.p) en = { p, y, m }; if (y.length >= H.length - 1 || ++dg > 1200) return; for (const t of K) for (const i of yerler(m, t, ok)) { const y2 = [...y, [t, i]], a = y2.map(q => q.join()).sort().join(' '); if (gor.has(a)) continue; gor.add(a); ara(K.filter(x => x !== t), m.map((q, x) => x === i ? ekle(q, t, yeri(q, t, ok)) : q), y2, p + deger(t, ok) + 1 + (t === o.sol ? 900 : 0)); } }; ara(L, mas, [], 0);
     let { y, m } = en; if (J.length && (H.length - y.length - J.length < 2 || o.kal !== undefined && o.kal < 6 || J.includes(o.sol))) for (const t of J) { if (y.length >= H.length - 1) break; const i = yerler(m, t, ok)[0]; if (i === undefined) break; y = [...y, [t, i]]; const q = i; m = m.map((z, x) => x === q ? ekle(z, t, yeri(z, t, ok)) : z); } return y;
   }
-  g.YUZBIR = { oku, ciftMi, deger, toplam, yeri, yerler, ekle, hepsi, enIyi, ciftler, bol, diz };
+  g.YUZBIR = { oku, ciftMi, deger, toplam, yeri, yerler, ekle, hepsi, atilmaz, uyarVar, enIyi, ciftler, bol, diz };
 })(typeof globalThis !== 'undefined' ? globalThis : window);

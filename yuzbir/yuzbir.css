@@ -5,6 +5,7 @@
 .yb .okY:nth-child(14n+1),.yb .okY:nth-child(14n){border-radius:0}
 .yb .okY:nth-child(16n+1){border-radius:7px 0 0 7px}.yb .okY:nth-child(16n){border-radius:0 7px 7px 0}
 .yb .okY.cft::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:5px;background:#BFE2F0;z-index:1}
+.yb .okY.kir::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:6px;background:#FF3B30;box-shadow:0 0 0 1px rgba(60,6,2,.55);z-index:2}
 .yb .okT.islek::after{content:"";position:absolute;inset:0;border:4px solid #17A862;border-radius:inherit;pointer-events:none}
 .yb .okCk .okT.islek::after{border-width:3px}
 .yb .okI .okT.sol{outline:3px solid #FF8A5C}
@@ -43,3 +44,4 @@
 .yb .okK.u b{font-size:14px}.yb .okK.u strong{font-size:17px}.yb .okK.u{padding:3px 9px 4px}.yb .okK.u>span{gap:5px}
 .yb .okCk.sira .ac,.yb .okCk.sira [data-ok=geri]{font-size:clamp(15px,calc(var(--W)*.0235),19px)}.yb .okCk.sira .oDug:not(:disabled) span{white-space:nowrap}
 .alcak.yb .okCk.sira{gap:4px}.alcak.yb .okCk.sira .oDug{padding:0 6px;min-height:0;font-size:15px}
+.yb .okK.a small{white-space:nowrap}

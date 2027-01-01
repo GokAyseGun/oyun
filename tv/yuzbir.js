@@ -1477,6 +1477,7 @@ var __values = (this && this.__values) || function(o) {
         }
         return { ob: ob.concat(iki), tek: tek };
     }
+    var atilmaz = function (H, mas, t, ok, acti) { return H.length > 1 && yerler(mas, t, ok).length > 0 && (!!acti || H.some(function (x) { return !yerler(mas, x, ok).length; })); }, uyarVar = function (A) { return !!A.cz && A.uy !== 0; };
     function hepsi(H, mas, ok, o) {
         var e_2, _a;
         if (o === void 0) { o = {}; }
@@ -1487,7 +1488,7 @@ var __values = (this && this.__values) || function(o) {
             var e_3, _a;
             if (p > en.p)
                 en = { p: p, y: y, m: m };
-            if (y.length >= H.length - 1 || ++dg > 3000)
+            if (y.length >= H.length - 1 || ++dg > 1200)
                 return;
             var _loop_3 = function (t) {
                 var e_4, _b;
@@ -1557,7 +1558,7 @@ var __values = (this && this.__values) || function(o) {
         }
         return y;
     }
-    g.YUZBIR = { oku: oku, ciftMi: ciftMi, deger: deger, toplam: toplam, yeri: yeri, yerler: yerler, ekle: ekle, hepsi: hepsi, enIyi: enIyi, ciftler: ciftler, bol: bol, diz: diz };
+    g.YUZBIR = { oku: oku, ciftMi: ciftMi, deger: deger, toplam: toplam, yeri: yeri, yerler: yerler, ekle: ekle, hepsi: hepsi, atilmaz: atilmaz, uyarVar: uyarVar, enIyi: enIyi, ciftler: ciftler, bol: bol, diz: diz };
 })(typeof globalThis !== 'undefined' ? globalThis : window);
 
 ;
