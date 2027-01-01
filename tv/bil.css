@@ -1,4 +1,4 @@
-/* Bil Bakalım Kim'in TV görünümü. Eski TV tarayıcıları için ızgara, boşluk (gap) ve değişken kullanılmaz */
+/* Kim Bu'nun TV görünümü. Eski TV tarayıcıları için ızgara, boşluk (gap) ve değişken kullanılmaz */
 .e-bil #pano{display:none}
 .bilv{position:absolute;left:0;top:0;right:0;bottom:0;overflow:hidden;background:#1E242C;background:-webkit-radial-gradient(50% 20%,ellipse farthest-corner,#3F4B59 0,#28303A 50%,#171C22 100%);background:radial-gradient(ellipse farthest-corner at 50% 20%,#3F4B59 0,#28303A 50%,#171C22 100%);color:#F5F0E4}
 #bvU{position:absolute;left:1vw;right:1vw;top:1.500vh;height:12vh}

@@ -1,4 +1,4 @@
-// Bil Bakalım Kim: 2 kişi düello, 3 kişi halka (herkes sağındakinin kişisini arar), 4 ve üstü iki takım, tek kişi bilgisayara karşı.
+// Kim Bu: 2 kişi düello, 3 kişi halka (herkes sağındakinin kişisini arar), 4 ve üstü iki takım, tek kişi bilgisayara karşı.
 // Panoda her taraf bir satırdır (X). Gizli kişiler yayına girmez; herkes yalnız kendi tarafının gizli kişisini "benim" ile alır.
 (function (g) {
   'use strict';

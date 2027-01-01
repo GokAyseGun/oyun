@@ -1,4 +1,4 @@
-// Bil Bakalım Kim: 60 kişinin özellikleri ve sorular. Resimler bil/yuz içinde, sıra numarasıyla. Sunucu da telefon da bu dosyayı kullanır.
+// Kim Bu: 60 kişinin özellikleri ve sorular. Resimler bil/yuz içinde, sıra numarasıyla. Sunucu da telefon da bu dosyayı kullanır.
 // Ten rengi, cinsiyet ve isim soruları kural gereği yoktur. Resimler bil/uret ile çizildi; özellik değişirse resim de yeniden çizilmelidir.
 (function (g) {
   'use strict';

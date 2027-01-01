@@ -1,4 +1,4 @@
-// Bil Bakalım Kim, telefon ekranı: kendi panon, kapanan yüzler, soru listesi, Evet/Hayır, özellik kartı, tahmin, el sonu ve sonuç.
+// Kim Bu, telefon ekranı: kendi panon, kapanan yüzler, soru listesi, Evet/Hayır, özellik kartı, tahmin, el sonu ve sonuç.
 // Gizli kişi yayında gelmez; herkes yalnız kendi tarafınınkini sunucunun kendi cevabından öğrenir (benim).
 (function (g) {
   'use strict';
@@ -60,7 +60,7 @@
     const kisiS = (i, t) => { const k = D.kisi[i]; return `<li class="${i === ben ? 'ben' : ''}">${t === undefined ? harf(i) : ''}<span><b>${kac(k.ad)}</b>${k.yok ? '<small>Telefonu kapalı</small>' : ''}</span>${t !== undefined && (ev() || i === ben) ? `<button class="oDai" data-ok="taraf" data-v="${i}" aria-label="Öbür takıma geçir">${ik('degis')}</button>` : ''}</li>`; };
     function lobi() {
       const T = D.takim, n = D.kisi.length, bos = T && T.some(L => !L.length);
-      yaz('lobi', `<header class="oBas"><button class="oDai" data-ok="cik" aria-label="Geri">${ik('geri')}</button><h1>Bil Bakalım Kim</h1><button class="oDai sag" data-ok="kural" aria-label="Kurallar">?</button></header><div class="oOrta ust">
+      yaz('lobi', `<header class="oBas"><button class="oDai" data-ok="cik" aria-label="Geri">${ik('geri')}</button><h1>Kim Bu</h1><button class="oDai sag" data-ok="kural" aria-label="Kurallar">?</button></header><div class="oOrta ust">
         ${kod ? `<section class="oKodK"><span>Masa kodu</span><b>${kod.slice(0, 3)} ${kod.slice(3)}</b><button class="oDug" data-ok="paylas">${ik('paylas')}Çağır</button></section>` : ''}
         ${T ? `<div class="bkTk">${T.map((L, t) => `<section class="t${t}"><h3>${TR[t]}</h3><ul class="oKisi bkLs">${L.map(i => kisiS(i, t)).join('')}</ul></section>`).join('')}</div>${ev() ? '<button class="oDug sade" data-ok="karistir">Takımları karıştır</button>' : ''}` : `<ul class="oKisi bkLs">${D.sira.map(i => kisiS(i)).join('')}</ul><p class="oNot">${n < 2 ? 'Şimdi başlatırsan bilgisayara karşı oynarsın. Biri katılırsa düello olur.' : n < 3 ? 'Karşılıklı düello. Birbirinizin gizli kişisini ararsınız.' : 'Üçlü halka. Herkes kendinden sonraki kişinin gizli yüzünü arar, ilk bulan kazanır.'}</p>`}
         <section class="oAy">${ev() ? `<button class="oSat" data-ok="tvE"><b>TV kullan</b><span>${D.ayar.tv ? 'Bağlı' : 'Kapalı'}</span></button>${ayarlar()}` : ozet()}</section></div>
@@ -128,7 +128,7 @@
     async function ayarYolla(a) { const c = await yolla('ayar', { ayar: a }); if (c) { const y = { ...c.ayar }; delete y.tv; delete y.hiz; K.yaz('ayar_bil', { ...y, ses: !!y.ses, ys: !!y.ys, gz: !!y.gz }); } return c; }
     const IS = {
       cik: () => { kapat(); o.cik(false); }, git: () => onay('Masadan kalkıyor musun?', 'Aynı kodla yeniden girebilirsin.', 'Kalk', async () => { const c = await iste({ is: 'bil', jeton, h: { t: 'git' } }); if (c || D.durum === 'lobi') bitti(1); }),
-      cikarE: d => { const i = +d.v; onay(`${kac(ad(i))} çıkarılsın mı?`, 'Aynı kodla yeniden girebilir.', 'Çıkar', () => yolla('cikar', { i })); }, paylas: () => A_.paylas(A_.davet(kod), `Bil Bakalım Kim masamıza gel, kod ${A_.kodY(kod)}`),
+      cikarE: d => { const i = +d.v; onay(`${kac(ad(i))} çıkarılsın mı?`, 'Aynı kodla yeniden girebilir.', 'Çıkar', () => yolla('cikar', { i })); }, paylas: () => A_.paylas(A_.davet(kod), `Kim Bu masamıza gel, kod ${A_.kodY(kod)}`),
       ay: d => ayarYolla({ [d.k]: ['ses', 'ys', 'gz'].includes(d.k) ? d.v === '1' : +d.v }), taraf: d => yolla('taraf', { i: +d.v }), karistir: () => yolla('karistir'), tvE: () => pen('tv'), async tvK() { penKapat(); await yolla('ayar', { ayar: { tv: false } }); }, tvG() { tvG = tvG ? 0 : 1; penKapat(); ciz(); }, gecE: () => pen('gecis'),
       basla: () => yolla('basla'), lobi: () => yolla('lobi'), devam: () => yolla('devam'), bitir: () => onay('Gece bitsin mi?', 'Sıralama gösterilir.', 'Bitir', () => yolla('bitir')), oyunBitE: () => onay('Oyun bitsin mi?', 'Şimdiki ellerle sonuç gösterilir.', 'Bitir', () => yolla('oyunBit')),
       secBos: () => yolla('secBos'), async secY(d) { penKapat(); await yolla('sec', { i: +d.v }); }, sorE() { soru = ''; pen('sor'); }, sorS(d) { soru = soru === d.v ? '' : d.v; penCiz(); }, async sorY() { const q = soru; if (!q) return; penKapat(); soru = ''; await yolla('sor', { q }); },
