@@ -3,7 +3,7 @@ require('./yukle');const A=require('assert');let an=1.8e12;const depo=require('.
 (async()=>{const c=(await S({is:'kurulum',sifre:'123456'},'a')).cihaz;A((await S({is:'masaAc',oyun:'yok',cihaz:c,ad:'K'},'a')).ok===0);A((await S({is:'masaAc',oyun:'constructor',cihaz:c,ad:'K'},'a')).ok===0);A((await S({is:'masaAc',oyun:'tombala',cihaz:'x',ad:'K'},'a')).ok===0);
 const a=await S({is:'masaAc',oyun:'tombala',cihaz:c,ad:'Gökay',piyon:2},'a');A.equal(a.oyun,'tombala');const id=a.jeton.split('.')[0],m=()=>depo._.M.get(id),J=[a.jeton];const d=await S({is:'durum',jeton:J[0]});const kod=d.benim.kod,izle=d.izle;
 for(let i=1;i<8;i++){const r=await S({is:'katil',kod,ad:'K'+i,piyon:2},'x'+i);A(r.ok&&r.oyun==='tombala',r.hata);J.push(r.jeton);}for(let i=0;i<4;i++)A((await S({is:'tb',jeton:J[0],h:{t:'bot'}})).ok);A.equal(m().kisi.length,12);
-await S({is:'tb',jeton:J[0],h:{t:'ayar',ayar:{fiyat:25,tv:true,hiz:'y'}}});
+await S({is:'tb',jeton:J[0],h:{t:'ayar',ayar:{fiyat:25,tv:true,hiz:'y',oto:true}}});A(m().kisi.every(k=>k.oto));
 let r=await S({is:'oyunDegis',jeton:J[1],oyun:'monopoly'});A(!r.ok);r=await S({is:'oyunDegis',jeton:J[0],oyun:'monopoly'});A(!r.ok&&/2 kişi/.test(r.hata),r.hata);console.log(r.hata);A.equal(m().kisi.length,12);
 A((await S({is:'tb',jeton:J[3],h:{t:'git'}})).ok);A((await S({is:'tb',jeton:J[5],h:{t:'git'}})).ok);const G=[0,1,2,4,6,7].map(i=>J[i]);
 // el sürerken geçilemez

@@ -3,7 +3,7 @@
   'use strict';
   const GRUP = {
     kahve:   { ad: 'Kahverengi', renk: '#7A3B2A', yazi: '#fff' },
-    acik:    { ad: 'Açık mavi',  renk: '#A9D3E6', yazi: '#1F2E63' },
+    acik:    { ad: 'Açık mavi',  renk: '#A9D3E6', yazi: '#0A0A0A' },
     pembe:   { ad: 'Pembe',      renk: '#B8307F', yazi: '#fff' },
     turuncu: { ad: 'Turuncu',    renk: '#DD7A22', yazi: '#1F1408' },
     kirmizi: { ad: 'Kırmızı',    renk: '#C22A33', yazi: '#fff' },

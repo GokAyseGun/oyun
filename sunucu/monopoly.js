@@ -175,7 +175,7 @@
   function neYapti(T, M, K, h) {
     const S = T.S, i = S.is[0], y = p => K[p] ? K[p].ad : '', t = h.t, p = i && i.poz;
     return { zar: 'zar attı', kefalet: 'ödeyip kodesten çıktı', kartCik: 'kartıyla kodesten çıktı', al: `${y(p)} tapusunu aldı`, almadi: `${y(p)} tapusunu almadı`, gaz: h.e ? '1 kare fazla gitmeyi seçti' : '1 kare fazla gitmedi', otobus: 'otobüsle gitti', ulasim: h.e ? 'bedava geçişi kullandı' : 'bedava geçişi kullanmadı', bitir: 'turunu bitirdi', iflas: 'iflas etti',
-      koy: `${y(h.p)} arsasına yapı kurdu`, sok: `${y(h.p)} arsasından yapı sattı`, ipotek: S.m[h.p] && S.m[h.p].ip ? `${y(h.p)} ipoteğini kaldırdı` : `${y(h.p)} tapusunu ipotek etti`, bosalt: 'bir takımın yapılarını sattı', artir: `${M.tl(h.f)} teklif verdi`, cekil: 'artırmadan çekildi', zarf: 'zarfını yazdı',
+      koy: `${y(h.p)} arsasına yapı kurdu`, sok: Array.isArray(h.L) && h.L.length > 1 ? `${h.L.length} yapı sattı` : `${y(Array.isArray(h.L) ? h.L[0] : h.p)} arsasından yapı sattı`, ipotek: S.m[h.p] && S.m[h.p].ip ? `${y(h.p)} ipoteğini kaldırdı` : `${y(h.p)} tapusunu ipotek etti`, bosalt: 'bir takımın yapılarını sattı', artir: `${M.tl(h.f)} teklif verdi`, cekil: 'artırmadan çekildi', zarf: 'zarfını yazdı',
       takas: 'takas teklif etti', takasGeri: 'takas teklifini geri aldı', takasCevap: h.c === 'kabul' ? 'takası kabul etti' : h.c === 'karsi' ? 'karşı teklif verdi' : 'takası reddetti', ayril: 'oyundan ayrıldı' }[t];
   }
 
@@ -191,7 +191,7 @@
   const TIP = { zar: 1, kodes: 1, al: 1, borc: 1, bitir: 1, gaz: 1, otobus: 1, ulasim: 1 };
   // Her işlemden sonra: adımların süresi, yeni kararın bitiş anı ve uyanma zamanı
   function saat(T, M, simdi, uzakMi, once) {
-    let ms = 0, o = once; const hz = T.ayar.hiz === 'h' ? .62 : yavas(T) ? 1.6 : 1; for (const a of T.adim) { ms += adimSure(o, a) * (T.ayar.tv ? 1.2 : 1) + (T.ayar.tv ? TVEK[a.t] || 0 : 0); o = a.s; } ms *= hz;
+    let ms = 0, o = once; const hz = T.ayar.hiz === 'h' ? .62 : yavas(T) ? 1.6 : 1; for (const a of T.adim) { ms += a.t === 'sok' ? 450 : adimSure(o, a) * (T.ayar.tv ? 1.2 : 1) + (T.ayar.tv ? TVEK[a.t] || 0 : 0); o = a.s; } ms *= hz;
     T.bas = Math.max(T.adim.length ? Math.min(T.bas || 0, simdi + 1200) : 0, simdi) + Math.round(ms); if (T.bas > simdi + 90000) T.bas = simdi + 90000;
     const k = karar(T, M), an = k && k.tip === 'onay' ? 'onay|' + T.onNo : k ? `${k.tip}|${T.S.hamle}|${T.S.sira}|${T.S.is.length}|${k.tip === 'takas' ? T.tk.no + '-' + T.takasSay : k.tip === 'zarf' ? T.zf.tur : k.tip === 'artirma' ? T.art.say || 0 : ''}|${T.S.asama}|${T.S.tur}|${T.S.cift}` : '';
     if (an !== T.kan) {
@@ -251,6 +251,8 @@
           if (t === 'gaz') { sira('gaz'); so(M.gazSec(S, !!h.e)); return adimYaz(T, 'yuru'); } if (t === 'otobus') { sira('otobus'); so(M.otobusSec(S, h.n)); return adimYaz(T, 'yuru'); } if (t === 'ulasim') { sira('ulasim'); so(M.ulasimSec(S, !!h.e)); return adimYaz(T, 'yuru'); }
           if (t === 'bitir') { sira('bitir'); return sart(sonraki(T, M), 'Önce bu hamleyi bitir'); }
           if (t === 'iflas') { sira('borc'); so(M.iflas(S)); return adimYaz(T, 'iflas', { kim: i }); }
+          // Telefon hızlı satışları biriktirip topluca yollar; her satış ayrı adım olur ki tahtada tek tek insin
+          if (t === 'sok' && Array.isArray(h.L)) { sart(bende && TIP[ka.tip], 'Bunu sıran gelince yaparsın'); sart(h.L.length > 0 && h.L.length <= 12 && h.L.every(p => Number.isInteger(p) && p >= 0 && p < 40), 'Satılacak yeri seç'); for (const p of h.L) { sart(M.kimin(S, p) === i, 'Bu tapu senin değil'); so(M.sok(S, p)); adimYaz(T, 'sok', { kim: i, poz: p }); } T.ugras = 1; return; }
           if (t === 'koy' || t === 'sok' || t === 'ipotek') { sart(bende && TIP[ka.tip], 'Bunu sıran gelince yaparsın'); sart(M.kimin(S, poz) === i, 'Bu tapu senin değil'); so(M[t](S, poz)); T.ugras = 1; return adimYaz(T, t, { kim: i, poz }); }
           if (t === 'bosalt') { sart(bende && TIP[ka.tip], 'Bunu sıran gelince yaparsın'); sart(ARSA.includes(h.g), 'Takımı seç'); so(M.bosalt(S, h.g, i)); T.ugras = 1; return adimYaz(T, 'sok', { kim: i }); }
           if (t === 'artir') { sart(ka.tip === 'artirma' && bende, T.art && T.art.kim === i ? 'En yüksek teklif zaten senin' : 'Teklif veremezsin'); const f = h.f; sart(Number.isInteger(f) && f >= (T.art.en ? T.art.en + 10 : 10), `Teklif en az ${M.tl(T.art.en ? T.art.en + 10 : 10)} olur`); sart(f <= S.o[i].para, 'Paran yetmiyor'); artVer(T, i, f); return artBak(T, M); }

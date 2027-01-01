@@ -333,3 +333,5 @@
 
 .oSr{position:sticky;top:0;z-index:3;display:block;width:100%;min-height:52px;margin:0 0 10px;padding:10px 14px;border-radius:14px;background:var(--hd);color:#1B2550;font-size:18px;font-weight:900;box-shadow:0 6px 16px rgba(27,37,80,.25)}
 
+.oMes{padding:14px 16px;border-radius:14px;background:#F0BE3C;color:#141D45}.oMes b{font-size:22px}.oDurum.oMes div p{color:#141D45;font-size:18px;font-weight:600}
+.oYel .oEv{display:flex;flex-wrap:wrap;gap:3px;padding-top:4px}

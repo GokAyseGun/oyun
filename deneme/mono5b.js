@@ -1,0 +1,19 @@
+// Hızlı satış, kamera, bekletme yazısı, zar kutusu, açık mavi
+module.exports=async({cek,tik,uyu,T,X,Q,S,m,i,bekle,sv})=>{const A=require('assert'),s0=S(),p0=s0.o[i].para,mes=()=>T.$eval('#ust',e=>e.className+'|'+e.textContent);console.log('TV yazısı',await mes(),'| öteki',await Q.$eval('.oPanel',e=>e.textContent));
+A(/mes/.test(await mes()));
+// en hızlı: sırayla en çok evi olandan, 9 ev, arada bekleme yok denecek kadar
+const kam=()=>T.evaluate(()=>{const k=TV._.oy()._.Y()._.kam;return [k.hx,k.hz,k.uzak,k.egim].map(x=>+x.toFixed(2));});await uyu(1200);const K=[await kam()],v0=m().v,t0=Date.now();
+for(const p of [6,8,9,6,8,9,6,8,9]){const r=await X.evaluate(p=>{const b=document.querySelector(`.oPen [data-on=mk][data-v=sok][data-p="${p}"]`);if(!b||b.disabled)return 'KAPALI';b.click();return [...document.querySelectorAll('.oPen .oEv')].map(e=>e.children.length).join('')+' '+document.querySelector('.oOzt b').textContent;},p);console.log(p,r);if(r==='KAPALI')break;await uyu(70);}
+console.log('dokunma süresi',Date.now()-t0,'ms');await cek(X,'satis');for(let n=0;n<14;n++){await uyu(350);K.push(await kam());if(n===1||n===4)await cek(T,'satis'+n);}await bekle(()=>S().m[6].ev+S().m[8].ev+S().m[9].ev===0,9000);console.log('sunucuda bitti',Date.now()-t0,'ms, sürüm',m().v-v0,'para',S().o[i].para-p0);A.equal(S().o[i].para-p0,225);
+const ar=j=>Math.max(...K.map(k=>k[j]))-Math.min(...K.map(k=>k[j]));console.log('kamera oynaması',[0,1,2,3].map(j=>ar(j).toFixed(2)).join(' '));
+await uyu(1500);console.log('TV evleri',await T.evaluate(()=>{const g=TV._.oy()._.GS();return [6,8,9].map(p=>g.m[p].ev).join()}),'telefon',await X.evaluate(()=>[6,8,9].map(p=>ONLINE._.GS().m[p].ev).join()+' '+document.querySelector('.oOzt b').textContent));
+// ev kur, hemen sat
+await X.evaluate(()=>document.querySelector('.oPen [data-on=mk][data-v=koy][data-p="6"]').click());await uyu(60);await bekle(()=>S().m[6].ev===1,8000);await bekle(()=>X.evaluate(()=>!!document.querySelector('.oPen [data-v=sok][data-p="6"]:not(:disabled)')),9000);await X.evaluate(()=>document.querySelector('.oPen [data-v=sok][data-p="6"]').click());await bekle(()=>S().m[6].ev===0,8000);
+// hatalı liste kabul edilmez
+const r=await X.evaluate(async()=>{const q=[];for(const L of [[],[6],[11],['a'],Array(13).fill(6)]){const c=await fetch(GG_SUNUCU,{method:'POST',body:JSON.stringify({sr:1e9,is:'yap',jeton:ORT.masaOku().j,h:{t:'sok',L}})});q.push((await c.json()).hata);}return q;});console.log('hatalı',r);A(r.every(x=>x));sv.hatalar.length=0;
+await X.evaluate(()=>document.querySelector('.oPen [data-on=kapat]').click());await uyu(1500);console.log('kapanınca',await mes(),'|',await Q.$eval('.oPanel',e=>e.textContent));A(!/mes/.test(await mes()));
+await bekle(()=>X.evaluate(()=>!ONLINE._.mesgul()),20000);await tik(X,'.oNav [data-on=takasE]');await uyu(1300);console.log('takas',await mes());await cek(Q,'bekle-takas');await cek(T,'bekle-takas');A(/takas için/.test(await mes()));
+// telefon susarsa yazı kendiliğinden kalkar
+await X.setOfflineMode(true).catch(()=>{});await X.evaluate(()=>BAGM.kapat());await uyu(10500);console.log('susunca',await mes());A(!/mes/.test(await mes()));await X.setOfflineMode(false).catch(()=>{});await X.reload();await uyu(2500);
+await X.evaluate(async i=>{await ORT.iste({is:'yap',jeton:ORT.masaOku().j,h:{t:'takas',x:{a:i,b:1-i,am:[6,8],bm:[11],ap:0,bp:0,ak:0,bk:0}}});},i);await uyu(2200);await cek(T,'takas');await Q.evaluate(async()=>{const d=ONLINE._.D();await ORT.iste({is:'yap',jeton:ORT.masaOku().j,h:{t:'takasCevap',c:'ret',no:d.tk.no}});});await uyu(4200);
+await X.evaluate(()=>{const e=document.querySelector('.oPen [data-on=kapat]');e&&e.click();});await X.evaluate(async()=>{await ORT.iste({is:'yap',jeton:ORT.masaOku().j,h:{t:'zar'}});});await T.waitForSelector('#zarlar b',{timeout:25000});await uyu(250);await cek(T,'zar');};
