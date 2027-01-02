@@ -45,7 +45,7 @@
 @-webkit-keyframes ktG{from{opacity:0;-webkit-transform:translateY(3vh)}}
 @keyframes ktG{from{opacity:0;transform:translateY(3vh)}}
 .ktol.ac{-webkit-animation:none;animation:none}
-.ktR{display:inline-block;background:url(../koy/rol.webp) 0 0/400% 500%;vertical-align:middle}
+.ktR{display:inline-block;background:url(../koy/rol.webp?v=21) 0 0/400% 500%;vertical-align:middle}
 .ktro{display:inline-block;margin-top:2.400vh;padding:0 3vh 0 0;border:4.600vh solid transparent;border-image:url(../koy/doku/cerceve.webp) 72 fill/4.600vh round;text-align:left;text-shadow:none;-webkit-animation:ktG .7s ease-out;animation:ktG .7s ease-out}
 .ktro .ktR{width:22vh;height:22vh}
 .ktro span{display:inline-block;vertical-align:middle;margin-left:3.500vh;font-size:4vh;color:#DCCBA4}
