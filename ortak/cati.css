@@ -88,3 +88,6 @@ body{background:#B5DAE8}
 .cAc{background:radial-gradient(90% 55% at 50% 42%,#DDF0F7,#A9D3E3 78%)}
 .cAc b{color:#17324A}
 }
+
+/* İzbe Köy: kadın mı erkek mi */
+.cCn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}.cCn button{min-height:58px;border-radius:14px;font:800 19px/1 inherit;font-family:inherit;color:inherit;background:transparent;box-shadow:inset 0 0 0 2px currentColor;opacity:.72}.cCn [aria-pressed=true]{background:#E8B030;color:#1B1006;box-shadow:none;opacity:1}

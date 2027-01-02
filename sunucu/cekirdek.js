@@ -46,7 +46,7 @@
       /* masa açma ve listesi: yalnız şifreyle girilmiş telefon */
       async masaAc(b) {
         await sifreli(b); const O = Object.hasOwn(OY, String(b.oyun)) && OY[b.oyun]; sart(O, 'Oyunu seç'); const ad = temiz(b.ad, 14); sart(ad, 'Adını yaz'); await depo.temizle(simdiki() - 45 * GUN); sart((await depo.liste()).length < EN_MASA, 'Çok fazla masa var, eskilerden birini sil');
-        const r = { id: crypto.randomUUID(), v: 1, konu: rasg(16), izle: rasg(12), durum: 'lobi', kisi: [], veri: { oyun: b.oyun, ...O.veri() }, gor: {} }; O.ayarAl(r.veri, b.ayar, 1); r.veri.ayar.tv = 0; r.kisi.push(O.kisi(r, { ad, piyon: b.piyon, pul: b.pul, ev: 1 })); const jeton = await jetonla(r, 0);
+        const r = { id: crypto.randomUUID(), v: 1, konu: rasg(16), izle: rasg(12), durum: 'lobi', kisi: [], veri: { oyun: b.oyun, ...O.veri() }, gor: {} }; O.ayarAl(r.veri, b.ayar, 1); r.veri.ayar.tv = 0; r.kisi.push(O.kisi(r, { ad, piyon: b.piyon, pul: b.pul, cins: b.cins, ev: 1 })); const jeton = await jetonla(r, 0);
         for (let n = 0; ; n++) { r.kod = zar6(); if (await depo.ekle(r)) break; sart(n < 8, 'Masa açılamadı, bir daha dene'); } await depo.gor(r.id, 0, simdiki()); return { jeton, oyun: b.oyun };
       },
       async masalar(b) { await sifreli(b); return { masa: (await depo.liste()).map(r => ({ id: r.id, durum: r.durum, kisi: r.kisi.map(k => k.ad), oyun: r.oyun, harita: r.harita || null, tur: r.tur || 0, el: r.el || 0, an: r.guncel })) }; },

@@ -19,7 +19,7 @@
 #ktA div{display:inline-block;padding:2vh 6vh 2.200vh;background:url(../koy/doku/dg-sade.webp) 0 0/100% 100% no-repeat;font-size:3.900vh;font-weight:800;text-shadow:0 .2vh .5vh #000}
 /* ev adları */
 #ktS .kyA{padding-bottom:.6vh}
-#ktS .kyA b{display:block;padding:.3vh 1.300vh .4vh 1.100vh;border-left:.9vh solid;background:rgba(24,15,8,.86);color:#F1E4C6;font-size:3.200vh;line-height:1.25}
+#ktS .kyA b{display:table;margin:0 auto;padding:.3vh 1.300vh .4vh 1.100vh;border-left:.9vh solid;background:rgba(24,15,8,.86);color:#F1E4C6;font-size:3.200vh;line-height:1.25}
 #ktS .kyA em{font-style:normal;font-weight:600;font-size:2.600vh;color:#E0B364;margin-left:1vh}
 #ktS .kyA u{display:inline-block;text-decoration:none;min-width:4.200vh;margin-left:1.200vh;padding:0 .8vh;background:#8C3A2B;color:#fff;text-align:center}
 #ktS .kyA.ol b{background:rgba(24,15,8,.6);color:#A59A83;border-color:#5B4F3D!important}#ktS .kyA.ol em{color:#A59A83}
@@ -45,7 +45,7 @@
 @-webkit-keyframes ktG{from{opacity:0;-webkit-transform:translateY(3vh)}}
 @keyframes ktG{from{opacity:0;transform:translateY(3vh)}}
 .ktol.ac{-webkit-animation:none;animation:none}
-.ktR{display:inline-block;background:url(../koy/rol.webp?v=21) 0 0/400% 500%;vertical-align:middle}
+.ktR{display:inline-block;background:url(../koy/rol.webp?v=22) 0 0/400% 500%;vertical-align:middle}
 .ktro{display:inline-block;margin-top:2.400vh;padding:0 3vh 0 0;border:4.600vh solid transparent;border-image:url(../koy/doku/cerceve.webp) 72 fill/4.600vh round;text-align:left;text-shadow:none;-webkit-animation:ktG .7s ease-out;animation:ktG .7s ease-out}
 .ktro .ktR{width:22vh;height:22vh}
 .ktro span{display:inline-block;vertical-align:middle;margin-left:3.500vh;font-size:4vh;color:#DCCBA4}
@@ -72,3 +72,6 @@
 .ktson li b{display:block;font-size:4.200vh;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ktson li em{font-style:normal;font-size:3.300vh;color:#D0BF99}.ktson li.ol b{color:#B5A98F}
 .ktson li strong{position:absolute;right:2.200vh;bottom:1vh;font-size:3.300vh;color:#EBC27C}
 .ktson ol{max-width:50vw}.ktson ol li{padding-left:3vh;height:8.500vh}.ktson ol li strong{bottom:1.800vh;font-size:3.800vh}.ktson .bur{font-size:3.900vh}
+
+/* gece seslenen: evin üstünde söz */
+#ktS .kyA q{display:block;max-width:44vh;margin:0 auto .6vh;padding:.9vh 1.600vh;white-space:normal;text-align:left;background:#D9C79E;color:#23160B;font-size:3.300vh;line-height:1.3;quotes:none;-webkit-box-shadow:0 .4vh 1vh rgba(0,0,0,.6);box-shadow:0 .4vh 1vh rgba(0,0,0,.6);-webkit-animation:ktG .35s ease-out;animation:ktG .35s ease-out}

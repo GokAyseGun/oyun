@@ -1,4 +1,15 @@
 // Üretilen dosya, kaynakları tv/yap.js içinde. Elle değiştirme: node tv/yap.js
+var __values = (this && this.__values) || function(o) {
+    var s = typeof Symbol === "function" && Symbol.iterator, m = s && o[s], i = 0;
+    if (m) return m.call(o);
+    if (o && typeof o.length === "number") return {
+        next: function () {
+            if (o && i >= o.length) o = void 0;
+            return { value: o && o[i++], done: !o };
+        }
+    };
+    throw new TypeError(s ? "Object is not iterable." : "Symbol.iterator is not defined.");
+};
 var __read = (this && this.__read) || function (o, n) {
     var m = typeof Symbol === "function" && o[Symbol.iterator];
     if (!m) return o;
@@ -26,10 +37,11 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
 };
 (function (g) {
     'use strict';
+    var e_1, _a;
     var HIKAYE = [
         'Karakoyak’ı haritada arama, bulamazsın. İki dağın arasında, güneşin geç gelip erken kaçtığı bir köydür. Dedelerimiz bu evleri eski bir mezarlığın üstüne kurdu. Biliyorlardı, kimseye söylemediler.',
         'O gün bugündür zemheri gelince kapılar çalınır. Ses tanıdıktır, adını söyler. Açmayacaksın.',
-        'Bu kış Değirmenci açtı. Sabah sofrası kuruluydu, kendisi yoktu. Ertesi akşam kahveye geldi, çayını içti, hâl hatır sordu. Kimse bir şey demedi. Ama lambanın altında gölgesi yoktu.',
+        'Bu kış Değirmenci açtı. Sabah sofrası kuruluydu, kendisi yoktu. Ertesi akşam kahveye geldi, çayını içti, herkesin hatırını sordu. Kimse bir şey demedi. Ama lambanın altında gölgesi yoktu.',
         'Şimdi aramızdan birileri bizden değil. Yüzleri aynı, sesleri aynı.',
         'Gece çöküyor. Kapını sürgüle. Tanıdığın sese de güvenme.'
     ];
@@ -39,39 +51,77 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
         gece0: 'İlk gece. Bu gece can alınmaz. Ama pencerelerden bakıyorlar, sizi sayıyorlar.',
         gece1: 'Gece çöktü. Kapınızı sürgüleyin.', gece2: 'Ocaklar söndü. Adınızı çağırana bakmayın.', gece3: 'Köpekler sustu. İyi saatte olsunlar geziyor.', gece4: 'Ay bulutun arkasına girdi. Üç harflilerin vaktidir.', gece5: 'Çeşme kendi kendine akmaya başladı. Kimse suya inmesin.', gece6: 'Rüzgâr kesildi. Yaprak kıpırdamıyor. Biri kapıları dinliyor.',
         ay1: 'Dolunay çıktı. Mezarlıktan duman yükseliyor.', ay2: 'Ay tepsi gibi. Mezar taşlarının gölgesi uzadı. Biri toprağı eşeliyor.', ay3: 'Dolunay var. Bu gece yalnız üç harflilerden değil, insandan da korkun.',
-        iz1: 'Bakın. Köyde biri geziyor.', iz2: 'Kapılar gıcırdadı. Gölgelere iyi bakın.', iz3: 'Bir kandil yandı, bir kandil söndü. Kim çıktı, kim girdi?', iz4: 'Ayak sesi var. Topuğu önde basıyor.', iz5: 'Perdenizi aralayın. Ama sakın ses etmeyin.', kahve: 'Kahvenin ışığı yanıyor. İki gölge karşı karşıya.',
+        iz1: 'Bakın. Köyde biri geziyor.', iz2: 'Kapılar gıcırdadı. Gölgelere iyi bakın.', iz3: 'Bir kandil yandı, bir kandil söndü. Kim çıktı, kim girdi?', iz4: 'Ayak sesi var. Topuğu önde basıyor.', iz5: 'Perdenizi aralayın. Ama sakın ses etmeyin.', kahve: 'Kahvenin ışığı yanıyor. İki gölge karşı karşıya.', fenersiz: 'Dikkat edin. Birinin elinde fener yok.', mezar: 'Mezarlıkta biri var. Toprağı eşeliyor.', ses: 'Bir pencere açıldı. Biri sesleniyor.',
         sabah01: 'Gün ağardı. Herkes yerinde. Kapılar bir bir açıldı.', sabah02: 'Horozlar öttü. Bu gece kimse eksilmedi. Şükredin, ama sevinmeyin.', sabah11: 'Gün ağardı. Bir evin ocağı tütmüyor.', sabah12: 'Sabah oldu. Bir kapı açılmadı. Önünde kargalar bekliyor.', sabah21: 'Gün ağardı. Birden fazla kapı açılmadı. Köye kıran girmiş.',
         cin1: 'Yatağında buz gibiydi. Yüzü ters dönmüş, gözleri açık kalmıştı.', cin2: 'Kapısı içeriden sürgülüydü. Küllerin üstünde ayak izleri vardı. Topukları önde.', cin3: 'Sofra iki kişilik kurulmuştu. Karşısındaki tabağa kimse dokunmamıştı.', cin4: 'Aynası duvara çevrilmişti. Tırnaklarının altı is doluydu.', cin5: 'Gece kapıyı açmış. Gelen, anasının sesiyle seslenmiş.', cin6: 'Yorganın altında kendisi yoktu. Bir avuç saç, bir avuç kül vardı.',
-        buyu1: 'Eşiğinden kırk düğümlü bir ip çıktı. Kendisi kaskatıydı.', buyu2: 'Yastığının altında adı yazılı bir muska bulundu. Mürekkebi hâlâ yaştı.', buyu3: 'Ağzı iplikle dikilmişti. Mezarlıkta bir çukur kazılmış, içi boştu.',
+        buyu1: 'Eşiğinden kırk düğümlü bir ip çıktı. Kendisi kaskatıydı.', buyu2: 'Yastığının altında adı yazılı bir muska bulundu. Mürekkebi daha kurumamıştı.', buyu3: 'Ağzı iplikle dikilmişti. Mezarlıkta bir çukur kazılmış, içi boştu.',
         avci1: 'Gece bir tüfek sesi duyuldu. Kendi eşiğinde yatıyordu.', avci2: 'Göğsünde saçma yarası vardı. Ateş eden karanlığa karıştı.', aga1: 'Ağa’nın mahzenine indi, bir daha çıkmadı.', aga2: 'Mahzenden gece boyu sesler geldi, sabah sustu.', kacti1: 'Bohçasını toplayıp köyden kaçtı.',
         surgun1: 'Ormana sürüldü. Feneri ağaçların arasında söndü.', surgun2: 'Ormana sürüldü. Gece yarısı bir çığlık duyuldu, sonra sessizlik.', surgun3: 'Ormana sürüldü. Arkasına bakmadan karanlığa yürüdü.',
-        r_muhtar: 'O, köyün Muhtarıydı. Mühür sahipsiz kaldı.', r_sifaci: 'O, Şifacıydı. Artık yarayı saran yok.', r_bekci: 'O, Bekçiydi. Feneri hâlâ sıcaktı.', r_jandarma: 'O, Jandarmaydı. Düdüğü avucunda kaldı.', r_aga: 'O, köyün Ağasıydı. Mahzenin anahtarı kayıp.', r_avci: 'O, Avcıydı. Tüfeği duvarda asılı kaldı.', r_falci: 'O, Falcıydı. Fincanı kapalı duruyor.', r_kahveci: 'O, Kahveciydi. Ocağın üstünde kahve taştı.', r_koylu: 'Kendi hâlinde bir köylüydü. Günahı yoktu.',
-        r_karakon: 'O, Karakoncolostu. Üç harflilerin başı gitti.', r_cin: 'O, bizden değildi. Ayakları tersti.', r_korsak: 'O, Karakorşaktı. Kapınızı çalan sesin sahibi.', r_basan: 'O, Karabasandı. Göğsünüzdeki ağırlık kalktı.', r_deli: 'O, köyün Delisiydi. Kahkahası hâlâ sokakta.', r_kanli: 'O, Kan Davalıydı. Davası yarım kaldı.', r_buyucu: 'O, Büyücüydü. Dolunayda toprağı eşeleyen oydu.', r_kacak: 'O, Kaçaktı. Kaçtığı şey onu buldu.',
-        vasiyet: 'Yastığının altından bir kâğıt çıktı.',
+        r_muhtar: 'O, köyün Muhtarıydı. Mühür sahipsiz kaldı.', r_sifaci: 'O, Şifacıydı. Artık yarayı saran yok.', r_bekci: 'O, Bekçiydi. Feneri daha sıcaktı.', r_jandarma: 'O, Jandarmaydı. Düdüğü avucunda kaldı.', r_aga: 'O, köyün Ağasıydı. Mahzenin anahtarı kayıp.', r_avci: 'O, Avcıydı. Tüfeği duvarda asılı kaldı.', r_falci: 'O, Falcıydı. Fincanı kapalı duruyor.', r_kahveci: 'O, Kahveciydi. Ocağın üstünde kahve taştı.', r_koylu: 'Sıradan bir köylüydü. Günahı yoktu.',
+        r_karakon: 'O, Karakoncolostu. Üç harflilerin başı gitti.', r_cin: 'O, bizden değildi. Ayakları tersti.', r_korsak: 'O, Karakorşaktı. Kapınızı çalan sesin sahibi.', r_basan: 'O, Karabasandı. Göğsünüzdeki ağırlık kalktı.', r_deli: 'O, köyün Delisiydi. Kahkahası sokakta kaldı.', r_kanli: 'O, Kan Davalıydı. Davası yarım kaldı.', r_buyucu: 'O, Büyücüydü. Dolunayda toprağı eşeleyen oydu.', r_kacak: 'O, Kaçaktı. Kaçtığı şey onu buldu.',
+        vasiyet: 'Yastığının altından vasiyeti çıktı.',
         konus1: 'Köy çınarın altında toplandı. Kim nerede gezdi, söylesin.', konus2: 'Konuşun. Susan da suçludur, çok konuşan da.', konus3: 'Bu çınar yüz yıldır dinler. Yalanı bilir.', konus4: 'Herkes burada. Ama herkes bizden değil.', konus5: 'Gece bir gölge gören varsa, şimdi söylesin.',
         oyla1: 'Vakit geldi. Köyden kim gidecek?', oyla2: 'Bir isim söyleyin. Yanılırsanız vebali büyüktür.', oyla3: 'Parmağınızı uzatın. Köyden kim gidecek?',
         savun1: 'Köy seni suçluyor. Ayağa kalk, kendini savun.', savun2: 'Son sözün varsa şimdi söyle. Köy dinliyor.', savundil: 'Ağzını açıyor, sesi çıkmıyor. Göğsüne Karabasan çökmüş.',
         karar1: 'Karar sizin. Suçlu mu, suçsuz mu?', karar2: 'Vebali boynunuza. Suçlu mu, suçsuz mu?',
         surul1: 'Karar verildi. Ormana gidecek, arkasına bakmayacak.', surul2: 'Köy onu istemedi. Ağaçların arası onu bekliyor.', beraat1: 'Köy onu bağışladı. Bu gece kapısını iyi kapatsın.', beraat2: 'Eller indi. Köyde kalıyor. Şimdilik.',
-        muhur: 'Muhtar mührünü bastı. Artık sözü ağır, canı tehlikede.', kimse: 'Bugün kimse gönderilmedi. Hâlâ aranızdalar.', vakit: 'Vakit daralıyor.',
+        muhur: 'Muhtar mührünü bastı. Artık sözü ağır, canı tehlikede.', kimse: 'Bugün kimse gönderilmedi. Onlar yine aranızda.', vakit: 'Vakit daralıyor.',
         deli: 'Deli güle güle gitti. İstediği de buydu.', k_koy: 'Gün ağardı. Üç harfliler çekildi. Karakoyak bu kışı da gördü.', k_cin: 'Son kandil de söndü. Karakoyak artık onların. Kapınızı çalarlarsa, açmayın.', k_buyucu: 'Mezarlıktan son duman yükseldi. Köyde bir tek Büyücü kaldı.', k_yok: 'Köyde nefes alan kalmadı. Çeşme kendi kendine akıyor.'
     };
     var B = {
         rl_muhtar: 'Ben Muhtarım.', rl_sifaci: 'Ben Şifacıyım.', rl_bekci: 'Ben Bekçiyim.', rl_jandarma: 'Ben Jandarmayım.', rl_aga: 'Ben Ağayım.', rl_avci: 'Ben Avcıyım.', rl_falci: 'Ben Falcıyım.', rl_kahveci: 'Ben Kahveciyim.', rl_koylu: 'Ben Köylüyüm.',
-        jan1: 'Ben Jandarmayım. Gece bir eve girdim, eşikte ters ayak izi vardı. {}!', jan2: 'Saklamanın âlemi yok, Jandarmayım. {}. O evde üç harfliler oturuyor.', bek1: 'Ben Bekçiyim. Gece ölü evinin kapısında birini gördüm. {}!', bek2: 'Bekçiyim, yalan söylemem. {}. O kapıdan giren oydu.',
-        kah1: 'Ben Kahveciyim. Gece birini lafa tuttum, köyde kimse ölmedi. {}!', tem1: '{}. Kefilim, temiz.', tem2: '{}. Temizdir, sorana söylerim.', sif1: 'Gece biri ölümden döndü, bilen bilir. Üç harfliler boş durmuyor.', fal1: 'Fincanda bir isim göründü. {}.', fal2: 'Ölüler bana bir isim fısıldadı. {}.',
-        yal1: 'Ben Jandarmayım. Gece bir evi aradım, şüpheli çıktı. {}!',
-        del1: 'Ben dün gece kurtlarla horon teptim, size ne!', del2: 'Ayağı ters olan parmak kaldırsın! Ben kaldırdım, hah hah!', del3: '{}. Bana bakıp duruyor. O üç harfliyse ben de padişahım.', del4: 'Sürün beni, sürün! Ormanda baykuşlar bekliyor.', del5: 'Çeşmenin başında bir gelin saçını tarıyordu. Ayakları keçi ayağıydı. Güzeldi ama.',
-        kan1: '{}. Başka bir şey demem. Köyün belası o.', kan2: 'Dedem de söylerdi. {}. Uğursuzdur, gitsin.', kan3: 'Gece dışarıda gördüm, bu gözler gördü. {}!',
-        des1: 'Rahmetli boşuna yazmadı. {}. O gitmeli.', des2: 'Vasiyeti okudunuz. {}. Daha ne söyleyeyim?', des3: '{}. Sana soruldu, niye susuyorsun?', des4: 'Ben de aynı kanaatteyim. {}. Gitsin.', og1: 'Masumu sürerken en önde o vardı, unutmadım. {}.',
-        izc1: 'Gece bir gölge gördüm, şu evden çıktı. {}!', izc2: '{}. Gece evinden biri çıktı. Nereye gidiyordun?', izc3: 'Elinde kandille biri yürüyordu, kapısı açık kalmıştı. {}.', izg1: '{}. Gece evine biri girdi. Kimdi o?', izg2: 'Gece şu kapıdan içeri bir gölge süzüldü. {}. Söyle de bilelim.',
-        sup1: 'İçime bir kurt düştü. {}. Gözünü kaçırıyor.', sup2: '{}. Bu sabah pek sessiz.', sup3: '{}. Gece ışığın neden yanıyordu?', sup4: 'İçime doğuyor. {}. Bir şey saklıyor.', sup5: '{}. Gece köpekler havlarken neredeydin?', sup6: '{}. Lambanın altında gölgesi yok gibi geldi bana.', sup7: '{}. Selamımı aldı ama gözünü kırpmadı.',
-        bos1: 'Gece köpekler susmadı, uyuyamadım.', bos2: 'Kimseye iftira atmam, ama gözüm açık.', bos3: 'Kapımı sürgüledim, duamı ettim, sabahı buldum.', bos4: 'Bilen konuşsun, köy elden gidiyor.', bos5: 'Bu çınarın altında yalan söyleyen çarpılır.', bos6: 'Ben bir şey görmedim. Gören varsa söylesin.', bos7: 'Gece kapımı çaldılar. Anamın sesiydi. Anam öleli on yıl oldu.', bos8: 'Değirmenci gideli değirmen geceleri kendi dönüyor.', bos9: 'Ekmeği ters koydum, tuzu eşiğe döktüm. Elimden bu geliyor.', bos10: 'Mezarlığın kapısı sabah açıktı. Dün ben kapatmıştım.',
-        cde1: 'Bildin! Ya da bilemedin. Sür de gör.', cde2: 'Üç harfliyim desem inanır mısınız? Demem ki!', ctk1: 'Söyledim ya, bir daha sorma.', ctk2: 'Lafımın arkasındayım.', csk1: 'Kim olduğumu söylersem gece kapımı çalarlar. Ama köyden yanayım.', csk2: 'Önemli biriyim, üstüme gelmeyin. Gerisini siz anlayın.', cmu1: 'Köye yıllarımı verdim. Bana mı soruyorsunuz bunu?', cro1: 'Saklayacak bir şeyim yok.', cro2: 'Sordun, söyleyeyim.', cro3: 'İftira bu. Gece evimdeydim.', ciz1: 'Çeşmeye indim, su bitmişti. Günah mı?', ciz2: 'Hayvana bakıp döndüm. Ahır soğuktu.', cbi1: 'Kim girdi bilmiyorum. Uyuyordum, sabah eşikte çamur vardı.',
-        sde1: 'Sonunda! Ormana giderim, baykuşlara selam söylerim.', sde2: 'Evet benim! Yok yok, değilim. Neyse, sürün gitsin.', sav1: 'Beni sürerseniz bu gece kim rahat uyur, belli. {}!', sav2: 'Yanlış kişiyi yargılıyorsunuz, vebalim boynunuza.', sav3: 'Ayaklarıma bakın, düz basıyorum.', sav4: 'Ekmek çarpsın, ben değilim.',
-        vg1: 'Birinci gece.', vg2: 'İkinci gece.', vg3: 'Üçüncü gece.', vg4: 'Dördüncü gece.', vg5: 'Beşinci gece.', vg6: 'Altıncı gece.', vg7: 'Yedinci gece.', vg8: 'Sekizinci gece.', vte: '{}. Temiz.', vsu: '{}. Şüpheli.', vbe: 'Ölü evine giden oydu. {}.', vgo: 'Gözünüz onun üstünde olsun. {}.', vyo: 'Kimseyi göremedim. Hakkınızı helal edin.', vkt: 'Ben kimseye kötülük etmedim. Hakkınızı helal edin.'
+        jan_s1: 'Ben Jandarmayım. Gece bir eve girdim, eşikte ters ayak izi vardı. {}, o ev senin evin.', jan_s2: 'Artık saklamayacağım, Jandarma benim. {}, evini aradım, şüpheli çıktın.', jan_t1: '{}, kapısına ben baktım, temizdir. Ona dokunmayın.', jan_t2: 'Onu boşuna suçluyorsunuz. {}, temizdir, sebebini sormayın.',
+        bek_s1: 'Ben Bekçiyim. Gece ölenin kapısında bekledim. {}, o eve sen girdin.', bek_s2: 'Gördüğümü bilirim, Bekçiyim ben. {}, gece ölenin kapısındaydın.', kah_s1: 'Kahveci benim. Gece birini kahvede oyaladım, köyde kimse ölmedi. {}, bu tesadüf mü?', kah_t1: '{}, gece karşımda oturdu. Ben onu oyalarken can alındı, demek ki o değil.',
+        sif_1: 'Gece biri ölümden döndü. Kim olduğunu söylemem, bende kalsın.', fal_1: 'Ölüler bana bir isim fısıldadı. {}, ondan uzak durun.', avc_1: 'Gece duyduğunuz tüfek benimdi. Vurduğum bizden değildi, içim rahat.', mu_1: 'Bu mühür yıllardır bende. Bugün söz benim.',
+        ol_g1: '{}, köyün gözü kulağıydı. Bizi kör ettiler.', ol_s1: '{}, yaramızı sarardı. Artık bize kim bakacak?', ol_m1: '{}, köyün büyüğüydü. Sıra kimde, bilen yok.', ol_k1: '{}, kimseye zararı yoktu. Yazık oldu.', ol_k2: '{}, daha dün yanımda oturuyordu. İçim buz kesti.', ol_c1: '{}, meğer bizden değilmiş. Kim hakkından geldiyse eli dert görmesin.', ol_y1: '{}, kim olduğunu hiç anlatmamış. Bu köyde herkesin bir sırrı var.',
+        ol_01: 'Bu gece kimse ölmedi. Ya Şifacı yetişti, ya kapılar açılmadı.', ol_02: 'Herkes yerinde. Ama gece dolaşanları hepimiz gördük.', ol_03: 'İlk gece kan dökülmedi. Ama dolaşanları hepimiz gördük.', ol_21: 'Bir gecede kaç cenaze birden. Bu köy böyle gün görmedi.',
+        dn_k1: 'Dün bir masumu ormana yolladık. {}, onu ilk sen suçladın.', dn_k2: '{}, dün suçlu dedin, masum çıktı. Bugün sana niye inanalım?', dn_k3: 'Dün yanıldık, vebali hepimizin. Bugün acele etmeyelim.', dn_c1: 'Dün doğru kişiyi yolladık. {}, sen ona suçsuz dedin. Neden?', dn_c2: 'Birinden kurtulduk. Ama yalnız değildi, gerisi aramızda.', dn_d1: 'Dün Deliye uyduk, güle oynaya gitti. Bugün aklımızı başımıza alalım.',
+        vs_s1: 'Vasiyeti hepimiz duyduk. {}, rahmetli senin adını yazmış.', vs_s2: 'Rahmetli görmeden yazmazdı. {}, buna ne diyeceksin?', vs_t1: '{}, rahmetli onun için temiz yazmış. Ona dokunmayalım.',
+        iz_f1: '{}, gece evinden elinde fenerle biri çıktı. Nereye gidiyordun?', iz_f2: '{}, gece kapın açıldı, gördüm. Hayırdır?', iz_s1: '{}, gece evinden fenersiz biri çıktı. Karanlıkta yolunu kim bulur?', iz_s2: 'Fenersiz gezen bir şey saklıyordur. {}, o gölge senin kapından çıktı.', iz_g1: '{}, gece evine fenerli biri girdi. Kimdi o?', iz_g2: '{}, gece evine fenersiz biri girdi. Sana bir şey oldu mu?', iz_o1: '{}, ölmeden önce evine bir gölge girdi. Hepimiz gördük.', iz_b1: '{}, gece kapının önünde biri bekledi. Haberin var mı?', iz_m1: 'Dolunayda mezarlıkta biri geziyordu. Büyücü aramızda.', iz_k1: 'Kahvenin ışığı yanıyordu. Kahveci kimi oyaladı, söylesin.', iz_ev: '{}, gece evdeyim diye bağırdın. Peki evinden çıkan kimdi?', iz_cok: '{}, bu kaçıncı gece evinden çıkıyorsun?',
+        cv_su: 'Çeşmeye indim, evde su kalmamıştı.', cv_ah: 'Ahıra indim, hayvan huysuzlanmıştı.', cv_od: 'Odun almaya çıktım, ocak sönüyordu.', cv_ev: 'Ben evimden çıkmadım. Gözün seni yanıltmış.', cv_ka: 'Kahveye çağırdılar, oturdum, döndüm. Kahveci bilir.', cv_gi1: 'Kim girdi bilmiyorum. Uyuyordum, sabah eşikte çamur vardı.', cv_gi2: 'Kapım çalındı, açmadım. Sabaha kadar oturdum.', cv_gor: 'Gece evimdeydim, bir şey görmedim.', cv_isi: 'Gece işim vardı. Ne işi, onu sormayın, köyün iyiliği için.', cv_sak: 'Kim olduğumu söylersem gece kapımı çalarlar. Ama köyden yanayım.', cv_rol: 'Madem sordun, söyleyeyim.', cv_if1: 'İftira bu! Elinde ne var, onu söyle!', cv_if2: 'Beni suçlamak kolay. Delilin varsa göster.', cv_sen: 'Önce sen anlat. {}, gece sen neredeydin?', cv_son: 'Söyledim ya, bir daha sorma.', cv_oy: 'Dün yanıldım, saklamam. Hepimiz yanıldık.', cv_sz: 'Emin değildim, o yüzden suçsuz dedim.', cv_jy1: 'Yalan söylüyor! Gerçek Jandarma o değil!', cv_jy2: 'Asıl Jandarma benim! {}, sen kimsin?', cv_sus: 'Çok konuşan çok yanılır. Ben dinliyordum.', cv_bil: 'Daha emin değilim. Acele etmem.', cv_kim: 'Benim gözüm birinde. {}, ondan şüpheleniyorum.', cv_bas: 'Evdeydim dedim, çünkü korktum. Bir ara çıktım, doğru.',
+        yr_i1: 'Aklıma yattı. Onun üstüne gitmeyelim.', yr_i2: 'Doğru söylüyor olabilir. Başkasına da bakalım.', yr_k1: 'Bu cevap bana yetmedi.', yr_k2: 'Hep aynı bahane. Ben inanmadım.', yr_j1: 'Jandarma söylüyorsa bildiği vardır. {}, sana yol göründü.', yr_j2: 'Her Jandarmayım diyene inanmam. Önce bir düşünelim.', yr_r1: 'İki kişi aynı işi sahiplenemez. Biri yalan söylüyor.', yr_r2: '{}, o dediğin bu köyde yok. Yalanını yakaladık.', yr_r3: 'Onu toprağa verdik, sen nereden çıktın? {}, yalan söylüyorsun.', yr_b1: 'O dediğin benim. {}, yalanını herkesin önünde yakaladım.', yr_s1: '{}, sana soruldu, niye susuyorsun?', yr_d1: '{}, ağzını açıyor, sesi çıkmıyor. Göğsüne Karabasan çökmüş.', yr_de: 'Onun dediğine bakmayın, aklı başında değil.',
+        sp_s1: '{}, hiç sesin çıkmıyor. Bir şey mi saklıyorsun?', sp_o1: '{}, masumu sürerken senin de elin havadaydı. Unutmadım.', sp_z1: 'Elimde bir şey yok, içime doğuyor. {}, sana güvenemiyorum.', sp_z2: '{}, bu sabah yüzüme bakamadın.', sp_z3: '{}, gece lamban çok geç söndü.', sp_k1: 'Ben de ondan şüpheleniyorum. {}, seni bir daha dinleyelim.', sp_k2: '{}, o gölgeyi ben de gördüm.', sp_t1: 'Ben aynı fikirde değilim. {}, bana köyden yana geliyor.', sp_t2: 'Acele etmeyin. {}, suçlu olsa böyle konuşmazdı.', sp_y1: '{}, bir öyle bir böyle konuşuyorsun. Hangisine inanalım?',
+        sr_1: '{}, sen hiç konuşmadın. Gece ne gördün?', sr_2: '{}, gece neredeydin?', sr_3: '{}, sen kimsin, açık konuş.', sr_4: '{}, sen kimden şüpheleniyorsun?',
+        oy_1: 'Ben kararımı verdim. {}, oyum sana.', oy_2: '{}, elimizdeki tek isim o. Oyum ona.', oy_3: 'Elimizde bir şey yok. Boş yere kimseyi sürmeyelim.', oy_4: 'Köy bölünmesin. {}, benim oyum da sana.',
+        ps_s1: 'Kapımın altından pusula attılar. {}, senin adın yazıyor.', ps_t1: 'Biri bana pusula yazmış. {}, ona güven diyor.', ps_1: 'Gece bana imzasız bir pusula geldi. Yazan çıksın, yüzüme söylesin.',
+        del1: 'Ben dün gece kurtlarla horon teptim, size ne!', del2: 'Ayağı ters olan parmak kaldırsın! Ben kaldırdım, hah hah!', del3: '{}, bana bakıp duruyor. O üç harfliyse ben de padişahım.', del4: 'Sürün beni, sürün! Ormanda baykuşlar bekliyor.', del5: 'Çeşmenin başında bir gelin saçını tarıyordu. Ayakları keçi ayağıydı.', del6: 'Gece fenersiz gezen bendim! Ne yapacaksınız?', cde1: 'Bildin! Ya da bilemedin. Sür de gör.', cde2: 'Üç harfliyim desem inanır mısınız? Demem ki!', sde1: 'Sonunda! Ormana giderim, baykuşlara sizi anlatırım.', sde2: 'Evet benim! Yok yok, değilim. Neyse, sürün gitsin.',
+        kan1: '{}, uğursuzluk bu köye seninle girdi.', kan2: '{}, gece seni dışarıda gördüm. Yalansa gözüm çıksın.', kan3: '{}, sen gitmeden bu köy rahat etmez.',
+        bos1: 'Gece köpekler susmadı, uyuyamadım.', bos2: 'Gece kapımı çaldılar. Anamın sesiydi. Anam öleli on yıl oldu.', bos3: 'Değirmenci gideli değirmen geceleri kendi dönüyor.', bos4: 'Mezarlığın kapısı sabah açıktı. Dün ben kapatmıştım.', bos5: 'Bir şey bilen varsa şimdi söylesin. Akşama geç olur.', bos6: 'Kapımı sürgüledim, duamı ettim, sabahı buldum.',
+        sv_1: 'Yanlış kişiyi yargılıyorsunuz, vebalim boynunuza.', sv_2: 'Ayaklarıma bakın, düz basıyorum.', sv_3: 'Beni sürerseniz, bu gece kapınızı çalan yine gelir.', sv_4: 'Bir gölgeye bakıp adam sürülmez.', sv_5: 'Bana değil ona bakın. {}, gece asıl senin evinden çıktılar.', sv_6: 'Asıl suçlu karşınızda. {}, herkes sana bakıyor.', sv_7: 'Beni suçlayan kendini saklıyor. {}, neden bu kadar acele ettin?',
+        gs_kap: 'Kapımda biri var! Duyan yok mu?', gs_ev: 'Ben evimdeyim, ışığım yanıyor!', gs_tuf: 'Kapıma gelene tüfek sıkarım, haberiniz olsun!', gs_gor: 'Pencereden bakıyorum, dışarıda biri geziyor!', gs_ac: 'Kimseye kapı açmayın! Ses tanıdık da olsa açmayın!', gs_kop: 'Köpekler deliye döndü, bir şey var bu gece!', gs_mez: 'Mezarlıktan toprak sesi geliyor!', gs_ses: 'Kimin kapısı çalındıysa seslensin!', gs_kork: 'Beni unutmayın, burada yalnızım!', gs_del: 'Uyumayın! Uyuyanın ayağı ters döner, hah hah!',
+        v_t: '{}, temizdir.', v_s: '{}, şüphelidir. Eşiğinde ters ayak izi vardı.', vg1: 'Birinci gece evine baktım.', vg2: 'İkinci gece evine baktım.', vg3: 'Üçüncü gece evine baktım.', vg4: 'Dördüncü gece evine baktım.', vg5: 'Beşinci gece evine baktım.', vg6: 'Altıncı gece evine baktım.', vg7: 'Yedinci gece evine baktım.', vg8: 'Sekizinci gece evine baktım.', v_b: '{}, ölenin evine giren oydu. Gözümle gördüm.', v_k: '{}, onu kahvede oyaladığım gece kimse ölmedi.', v_su: '{}, ondan şüpheleniyordum.', vr_iz: 'Gece evinden fenersiz biri çıkmıştı.', vr_oy: 'Masumu sürerken onun da eli havadaydı.', vr_ic: 'Delilim yok, içime doğmuştu.', v_y: 'Kimseyi göremedim. Hakkınızı helal edin.',
+        v_c1: 'Ben gittim, kapınız yine çalınacak.', v_c2: '{}, o da bizdendi. İster inanın, ister inanmayın.', v_c3: 'Yüzüme güldünüz, ayağıma bakmadınız.', v_de: 'Ayakkabılarımı baykuşlara bırakıyorum.', v_kn: 'Davam yarım kaldı. {}, onun yakasını bırakmayın.', v_bu: 'Muskalarımı yakmayın, dumanı sizi de alır.', v_ka: 'Çok kaçtım. Kaçtığım şey beni burada buldu.'
     };
-    var parca = function (m) { return m.split('{}').map(function (x) { return x.replace(/^[.!]\s*/, '').trim(); }); }, pid = function (id, i, n) { return n > 1 ? id + '_' + i : id; };
+    var M = { jan_s1: { k: 's', nd: 'jan', rol: 'jandarma' }, jan_s2: { k: 's', nd: 'jan', rol: 'jandarma' }, jan_t1: { k: 't', nd: 'jan' }, jan_t2: { k: 't', nd: 'jan' }, bek_s1: { k: 's', nd: 'bek', rol: 'bekci' }, bek_s2: { k: 's', nd: 'bek', rol: 'bekci' }, kah_s1: { k: 's', nd: 'kah', rol: 'kahveci' }, kah_t1: { k: 't', nd: 'kah', rol: 'kahveci' }, fal_1: { k: 's', nd: 'fal' }, dn_k1: { k: 's', z: 1, nd: 'oy' }, dn_k2: { k: 's', z: 1, nd: 'oy' }, dn_c1: { k: 's', z: 1, nd: 'sz' }, vs_s1: { k: 's', z: 1, nd: 'vs' }, vs_s2: { k: 's', z: 1, nd: 'vs' }, vs_t1: { k: 't', z: 1, nd: 'vs' },
+        iz_f1: { k: 's', z: 1, nd: 'iz' }, iz_f2: { k: 's', z: 1, nd: 'iz' }, iz_s1: { k: 's', z: 1, nd: 'iz' }, iz_s2: { k: 's', z: 1, nd: 'iz' }, iz_g1: { sr: 'gir' }, iz_g2: { sr: 'gir' }, iz_b1: { sr: 'gir' }, iz_ev: { k: 's', z: 1, nd: 'ev' }, iz_cok: { k: 's', z: 1, nd: 'iz' },
+        cv_su: { cv: 'iz' }, cv_ah: { cv: 'iz' }, cv_od: { cv: 'iz' }, cv_ev: { cv: 'yok' }, cv_ka: { cv: 'iz' }, cv_gi1: { cv: 'gir' }, cv_gi2: { cv: 'gir' }, cv_gor: { cv: 'yok' }, cv_isi: { cv: 'isi' }, cv_sak: { cv: 'sak' }, cv_rol: { cv: 'rol' }, cv_if1: { cv: 'ift' }, cv_if2: { cv: 'ift' }, cv_sen: { cv: 'ift', sr: 'gece' }, cv_son: { cv: 'son' }, cv_oy: { cv: 'oy' }, cv_sz: { cv: 'oy' }, cv_jy1: { cv: 'jan' }, cv_jy2: { cv: 'jan', rol: 'jandarma', k: 's', z: 1, nd: 'yal' }, cv_sus: { cv: 'sus' }, cv_bil: { cv: 'kim' }, cv_kim: { cv: 'kim', k: 's', z: 1, nd: 'ic' }, cv_bas: { cv: 'iz' },
+        yr_i1: { yr: 'i' }, yr_i2: { yr: 'i' }, yr_k1: { yr: 'k' }, yr_k2: { yr: 'k' }, yr_j1: { k: 's', z: 1, nd: 'kat' }, yr_r2: { k: 's', nd: 'yal' }, yr_r3: { k: 's', nd: 'yal' }, yr_b1: { k: 's', nd: 'yal' }, yr_s1: { sr: 'sus' },
+        sp_s1: { k: 's', z: 1, nd: 'sus' }, sp_o1: { k: 's', z: 1, nd: 'oy' }, sp_z1: { k: 's', z: 1, nd: 'ic' }, sp_z2: { k: 's', z: 1, nd: 'ic' }, sp_z3: { k: 's', z: 1, nd: 'ic' }, sp_k1: { k: 's', z: 1, nd: 'kat' }, sp_k2: { k: 's', z: 1, nd: 'kat' }, sp_t1: { k: 't', z: 1, nd: 'ic' }, sp_t2: { k: 't', z: 1, nd: 'ic' }, sp_y1: { k: 's', z: 1, nd: 'yal' },
+        sr_1: { sr: 'sus' }, sr_2: { sr: 'gece' }, sr_3: { sr: 'rol' }, sr_4: { sr: 'kim' }, oy_1: { oy: 1 }, oy_2: { oy: 1 }, oy_3: { oy: -1 }, oy_4: { oy: 1 }, ps_s1: { k: 's', z: 1, nd: 'ps' }, ps_t1: { k: 't', z: 1, nd: 'ps' }, del3: { k: 's', z: 1, nd: 'deli' }, kan1: { k: 's', z: 1, nd: 'ic' }, kan2: { k: 's', z: 1, nd: 'ic' }, kan3: { k: 's', z: 1, nd: 'ic' }, sv_5: { k: 's', z: 1, nd: 'iz' }, sv_6: { k: 's', z: 1, nd: 'ic' }, sv_7: { k: 's', z: 1, nd: 'ic' } };
+    try {
+        for (var _b = __values(['muhtar', 'sifaci', 'bekci', 'jandarma', 'aga', 'avci', 'falci', 'kahveci', 'koylu']), _c = _b.next(); !_c.done; _c = _b.next()) {
+            var r = _c.value;
+            M['rl_' + r] = { rol: r, cv: 'rol' };
+        }
+    }
+    catch (e_1_1) { e_1 = { error: e_1_1 }; }
+    finally {
+        try {
+            if (_c && !_c.done && (_a = _b.return)) _a.call(_b);
+        }
+        finally { if (e_1) throw e_1.error; }
+    }
+    var MENU = {
+        suc: [['iz_s1', 'Gece evinden fenersiz biri çıktı'], ['iz_f1', 'Gece evinden fenerli biri çıktı'], ['jan_s2', 'Jandarmayım, evini aradım: şüpheli', 'jandarma'], ['bek_s2', 'Bekçiyim, ölenin evine girdi', 'bekci'], ['kah_s1', 'Kahveciyim, onu oyaladım, kimse ölmedi', 'kahveci'], ['iz_ev', '“Evdeyim” dedi ama evinden biri çıktı'], ['sp_o1', 'Masumu sürerken o da el kaldırdı'], ['sp_y1', 'Bir öyle bir böyle konuşuyor'], ['sp_s1', 'Hiç sesi çıkmıyor'], ['sp_z1', 'Kanıtım yok, içime doğuyor']],
+        kef: [['jan_t1', 'Evine baktım, temiz'], ['kah_t1', 'Kahveciyim, o gece yanımdaydı', 'kahveci'], ['sp_t1', 'Bana köyden yana geliyor'], ['sp_t2', 'Suçlu olsa böyle konuşmazdı']],
+        sor: [['sr_2', 'Gece neredeydin?'], ['sr_3', 'Sen kimsin?'], ['sr_4', 'Kimden şüpheleniyorsun?'], ['sr_1', 'Hiç konuşmadın, ne gördün?']],
+        cev: [['cv_su', 'Çeşmeye indim'], ['cv_ah', 'Ahıra indim'], ['cv_od', 'Odun almaya çıktım'], ['cv_ka', 'Kahveye çağırdılar'], ['cv_ev', 'Evimden çıkmadım'], ['cv_gor', 'Evdeydim, bir şey görmedim'], ['cv_gi1', 'Kim girdi bilmiyorum'], ['cv_isi', 'İşim vardı, sormayın'], ['cv_sak', 'Kim olduğumu söyleyemem'], ['cv_if1', 'İftira bu, kanıtın ne?'], ['cv_jy1', 'O gerçek Jandarma değil'], ['cv_oy', 'Dün yanıldım, saklamam'], ['cv_sus', 'Dinliyordum']],
+        oy: [['oy_1', 'Oyum sana']], bos: [['oy_3', 'Bugün kimseyi sürmeyelim'], ['ol_01', 'Kimse ölmedi, Şifacı yetişmiştir'], ['iz_k1', 'Kahveci kimi oyaladı, söylesin'], ['iz_m1', 'Mezarlıkta biri geziyordu'], ['bos5', 'Bir şey bilen şimdi söylesin']],
+        sav: [['sv_1', 'Yanlış kişiyi yargılıyorsunuz'], ['sv_2', 'Ayaklarıma bakın, düz basıyorum'], ['sv_3', 'Beni sürseniz de kapınız çalınır'], ['sv_4', 'Bir gölgeye bakıp adam sürülmez'], ['cv_sak', 'Kim olduğumu söyleyemem, köydenim']], svk: [['sv_5', 'Ona bakın, asıl onun evinden çıktılar'], ['sv_6', 'Asıl suçlu o'], ['sv_7', 'Beni suçlayan kendini saklıyor']],
+        gece: [['gs_kap', 'Kapımda biri var!'], ['gs_ev', 'Evdeyim, ışığım yanıyor!'], ['gs_gor', 'Dışarıda biri geziyor!'], ['gs_tuf', 'Kapıma gelene tüfek sıkarım!'], ['gs_ac', 'Kimseye kapı açmayın!'], ['gs_kop', 'Köpekler deliye döndü!'], ['gs_mez', 'Mezarlıktan ses geliyor!'], ['gs_ses', 'Kapısı çalınan seslensin!'], ['gs_kork', 'Beni unutmayın!']]
+    };
+    var PUS = [['sup', '#, ona dikkat et. Bizden değil.', 'Şu kişi şüpheli'], ['tem', '#, temiz. Ona güvenebilirsin.', 'Şu kişi temiz'], ['oy', 'Bugün oyunu # için kullan.', 'Oyunu şuna ver'], ['oyma', 'Bugün # için el kaldırma.', 'Şuna oy verme'], ['koru', 'Bu gece # korunmalı, sıra onda.', 'Bu gece şunu koru'], ['bak', 'Bu gece # evinde olacak mı, bir bak.', 'Bu gece şunun evine bak'], ['uyar', 'Bu gece kapını sakın açma. Sıra sende.', 'Bu gece sıra sende'], ['kim', 'Sen kimsin? Bana söyle, kimseye demem.', 'Sen kimsin?'], ['bil', 'Kim olduğunu biliyorum.', 'Kim olduğunu biliyorum'], ['dost', 'İkimiz aynı taraftayız. Birbirimizi kollayalım.', 'Aynı taraftayız']];
+    var parca = function (m) { return m.split('{}').map(function (x) { return x.replace(/^[.,!]\s*/, '').trim(); }); }, pid = function (id, i, n) { return n > 1 ? id + '_' + i : id; };
     function de(ad, id) {
         var K = [];
         for (var _i = 2; _i < arguments.length; _i++) {
@@ -101,12 +151,14 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
         _loop_1(id);
     } return L; };
     var IZ = { 'ç': 'c', 'ğ': 'g', 'ı': 'i', 'ö': 'o', 'ş': 's', 'ü': 'u', 'â': 'a', 'î': 'i', 'û': 'u' }, slug = function (s) { return String(s).replace(/İ/g, 'i').replace(/I/g, 'ı').toLowerCase().replace(/[çğıöşüâîû]/g, function (c) { return IZ[c]; }).replace(/[^a-z]+/g, '-').replace(/^-|-$/g, ''); };
-    var ADLAR = ['Hasan Dayı', 'Emine Teyze', 'Nuri Usta', 'Fadime Nine', 'Çoban Ali', 'Zeliha Abla', 'Bakkal Rıza', 'Hatçe Gelin', 'Demirci Osman', 'Naciye Hala', 'Terzi Şükrü', 'Sultan Nine', 'Temel Kaptan', 'Kâmil Amca'];
+    var ADLAR = ['Hasan Dayı', 'Emine Teyze', 'Nuri Usta', 'Fadime Nine', 'Çoban Ali', 'Zeliha Abla', 'Bakkal Rıza', 'Hatçe Gelin', 'Demirci Osman', 'Naciye Hala', 'Terzi Şükrü', 'Sultan Nine', 'Temel Kaptan', 'Cemil Amca'];
     var INSAN = 'Gökay Ayşe Barış Emre Abdullah Adem Ahmet Akın Ali Alper Arda Arif Asım Aslı Asuman Atakan Ayhan Aydın Aylin Aynur Aysel Aysun Ayten Banu Batuhan Bayram Begüm Bekir Belgin Berk Berna Bilal Birol Buğra Burak Burcu Burhan Bülent Büşra Can Canan Cem Cemal Cemre Cengiz Ceren Cihan Cüneyt Çağla Çağrı Çetin Çiğdem Damla Defne Demet Deniz Derya Dilek Doğan Duygu Ebru Ece Eda Ege Ekrem Elif Emel Emin Emine Engin Ercan Erdem Erdoğan Eren Erhan Erkan Erol Ersin Esin Esra Eylül Ezgi Fadime Faruk Fatih Fatma Ferhat Figen Filiz Furkan Gamze Gizem Gonca Gökhan Gül Gülay Gülcan Gülşen Gürkan Güven Hacer Hakan Halil Halime Halit Hamza Handan Harun Hasan Hatice Havva Hayriye Hülya Hüseyin Ilgın İbrahim İlhan İlker İlknur İpek İrem İsmail Kadir Kaan Kemal Kenan Kerem Kübra Leyla Levent Mahmut Mehmet Melek Melike Melis Meltem Meral Merve Mert Meryem Mesut Metin Mine Muhammed Murat Musa Mustafa Mücahit Müge Nalan Nazlı Necati Nermin Neslihan Nihat Nilay Nilgün Nuray Nurcan Nuri Oğuz Oğuzhan Okan Onur Orhan Osman Ozan Ömer Özge Özgür Özlem Pelin Pınar Ramazan Recep Refik Rıza Sabri Salih Sedat Seda Selçuk Selim Selin Selma Semih Semra Serap Serdar Serhat Serkan Sevda Sevgi Sevim Sevinç Sibel Sinan Songül Suat Sultan Süleyman Şahin Şebnem Şenay Şengül Şerife Şükrü Taner Tarık Tolga Tuğba Tuğçe Tuncay Turgut Tülay Türkan Ufuk Uğur Umut Ümit Veli Volkan Yağmur Yakup Yasemin Yasin Yaşar Yavuz Yeliz Yılmaz Yiğit Yunus Yusuf Zafer Zehra Zeliha Zeki Zeynep'.split(' ');
     var SL = new Set(ADLAR.concat(INSAN).map(slug)), adSes = function (ad) { var a = slug(ad); if (SL.has(a))
         return a; var b = a.split('-'); return b.length > 1 && SL.has(b[0]) ? b[0] : ''; };
-    var SESI = { 'hasan-dayi': ['e1', .93], 'emine-teyze': ['k1', .96], 'nuri-usta': ['e2', 1], 'fadime-nine': ['k2', .9], 'coban-ali': ['e1', 1.07], 'zeliha-abla': ['k1', 1.03], 'bakkal-riza': ['e2', 1.07], 'hatce-gelin': ['k2', 1.06], 'demirci-osman': ['e2', .92], 'naciye-hala': ['k2', .97], 'terzi-sukru': ['e1', 1], 'sultan-nine': ['k1', .89], 'temel-kaptan': ['e2', .96], 'kamil-amca': ['e1', .89] };
-    g.KOY_SOZ = { HIKAYE: HIKAYE, A: A, B: B, de: de, bir: bir, dosyalar: dosyalar, slug: slug, adSes: adSes, ADLAR: ADLAR, INSAN: INSAN, SESI: SESI };
+    var KADIN = new Set('Ayşe Aslı Asuman Aylin Aynur Aysel Aysun Ayten Banu Begüm Belgin Berna Burcu Büşra Canan Cemre Ceren Çağla Çiğdem Damla Defne Demet Derya Dilek Duygu Ebru Ece Eda Elif Emel Emine Esin Esra Eylül Ezgi Fadime Fatma Figen Filiz Gamze Gizem Gonca Gül Gülay Gülcan Gülşen Hacer Halime Handan Hatice Havva Hayriye Hülya Ilgın İlknur İpek İrem Kübra Leyla Melek Melike Melis Meltem Meral Merve Meryem Mine Müge Nalan Nazlı Nermin Neslihan Nilay Nilgün Nuray Nurcan Özge Özlem Pelin Pınar Seda Selin Selma Semra Serap Sevda Sevgi Sevim Sevinç Sibel Songül Şebnem Şenay Şengül Şerife Tuğba Tuğçe Tülay Türkan Yağmur Yasemin Yeliz Zehra Zeliha Zeynep'.split(' ').map(slug)), cinsi = function (ad) { return KADIN.has(slug(ad).split('-')[0]) ? 'k' : 'e'; };
+    var SESI = { 'hasan-dayi': ['e2', .95], 'emine-teyze': ['k2', 1], 'nuri-usta': ['e3', 1], 'fadime-nine': ['k2', .91], 'coban-ali': ['e1', 1.05], 'zeliha-abla': ['k1', .97], 'bakkal-riza': ['e3', 1.06], 'hatce-gelin': ['k1', 1.06], 'demirci-osman': ['e2', 1.02], 'naciye-hala': ['k2', 1.05], 'terzi-sukru': ['e1', .98], 'sultan-nine': ['k2', .88], 'temel-kaptan': ['e3', .94], 'cemil-amca': ['e2', .9], 'kamil-amca': ['e2', .9] };
+    var sesi = function (k, n) { return k.bot ? SESI[slug(k.ad)] || ['e1', 1] : (k.c || cinsi(k.ad)) === 'k' ? [['k1', 1.01], ['k2', 1.07], ['k1', .94], ['k2', .97]][n % 4] : [['e1', 1.01], ['e3', 1.02], ['e2', 1.04], ['e1', .94]][n % 4]; };
+    g.KOY_SOZ = { HIKAYE: HIKAYE, A: A, B: B, M: M, MENU: MENU, PUS: PUS, KADIN: KADIN, cinsi: cinsi, sesi: sesi, de: de, bir: bir, dosyalar: dosyalar, slug: slug, adSes: adSes, ADLAR: ADLAR, INSAN: INSAN, SESI: SESI };
 })(typeof globalThis !== 'undefined' ? globalThis : window);
 
 ;
@@ -163,7 +215,7 @@ var __values = (this && this.__values) || function(o) {
     }
     var sira = function (k, n) { return Array.from({ length: n }, function (x, i) { return A[k + (i + 1)]; }); }, NED = { cin: sira('cin', 6), buyu: sira('buyu', 3), avci: sira('avci', 2), aga: sira('aga', 2), kacti: sira('kacti', 1), surgun: sira('surgun', 3) };
     var HIZ = { y: 1.5, n: 1, h: .7 }, sah = function (c) { return Math.max(.88, c || 1); };
-    var izS = function (iz, kv, c) { var e = sah(c), L = [], t = (kv ? 7400 : 3700) * e; iz.forEach(function (q, i) { return L.push({ t: t + i * 4800 * e, s: 6200 * e, y: q[0], e: q[1] }); }); return { L: L, top: t + (Math.max(0, iz.length - 1) * 4800 + 7000) * e }; };
+    var izS = function (iz, kv, c) { var e = sah(c), L = [], t = (kv ? 7400 : 3700) * e; iz.forEach(function (q, i) { return L.push({ t: t + i * 4800 * e, s: 6200 * e, y: q[0], e: q[1], f: q[2] }); }); return { L: L, top: t + (Math.max(0, iz.length - 1) * 4800 + 7000) * e }; };
     var AC = 9800, VT = 14600, vasS = function (vs) { return vs ? Math.min(15000, 4200 + vs * 75) : 0; }, olS = function (o, e) { return (VT + 700 + vasS(o.vs)) * e; };
     var sabah = function (ol, c) { var e = sah(c), L = [{ t: 0, s: (ol.length ? 7600 : 8200) * e }]; var t = L[0].s; ol.forEach(function (o, i) { var s = olS(o, e); L.push({ t: t, s: s, i: i }); t += s; }); return { L: L, top: t, ac: AC * e, vt: VT * e }; };
     var SU = 5800, RO = SU + 6200, sonucS = function (s, c) { return (s.sur ? RO + 5000 + vasS(s.vs) + (s.deli ? 3800 : 0) : 7200) * sah(c); };
@@ -195,8 +247,14 @@ var __values = (this && this.__values) || function(o) {
                     L.push([1100, [se('rol', 2, v.mac)]]);
                 else if (f === 'gece')
                     L.push([bos + 1500, [t === 1 ? 'gece0' : t % 2 ? se('gece', 6, (t - 3) / 2 + v.mac) : se('ay', 3, t / 2 - 1 + v.mac)]]);
-                else if (f === 'iz')
+                else if (f === 'iz') {
                     L.push([300, [se('iz', 5, t + v.mac)].concat(S.kv ? ['kahve'] : [])]);
+                    var Q = izS(S.iz, S.kv, S.hk).L, m = Q.filter(function (q) { return q.y === 'm'; })[0], z = Q.filter(function (q) { return !q.f && q.y !== 'm'; })[0];
+                    if (m)
+                        L.push([m.t + 700, ['mezar']]);
+                    if (z && (t < 3 || (t + v.mac) % 2))
+                        L.push([z.t + 900, ['fenersiz']]);
+                }
                 else if (f === 'sabah') {
                     var q_1 = sabah(S.ol.map(function (n) { return ({ vs: (S.K[n].vs || '').length }); }), S.hk);
                     L.push([1500, [S.ol.length > 1 ? 'sabah21' : S.ol.length ? se('sabah1', 2, t) : se('sabah0', 2, t)]]);
@@ -266,6 +324,7 @@ var __assign = (this && this.__assign) || function () {
     var YOL = { meydan: [[905, 728], [1010, 745], [1090, 772], [1086, 850], [1020, 905], [900, 938], [760, 968]], onu: [[1180, 716], [1130, 736], [1060, 742], [960, 724], [884, 694]], toprak: [[90, 1078], [420, 1032], [640, 992], [860, 938], [1010, 902]], kopru: [[1935, 724], [1760, 707], [1640, 691], [1480, 663], [1400, 684], [1345, 700]], mezar: [[20, 872], [180, 862], [330, 884], [430, 930]], duvar: [[178, 1000], [300, 966], [430, 940], [560, 905], [648, 876]], cati: [[678, 622], [780, 657], [886, 694]], tarla: [[1930, 792], [1800, 776], [1692, 770]], tarla2: [[1930, 866], [1830, 858], [1760, 842]], cesme: [[820, 640], [900, 700], [1010, 740], [1110, 775], [1140, 790]], kahve: [[1390, 690], [1250, 715], [1120, 745], [1040, 800], [990, 850]], cami: [[790, 660], [900, 690], [1030, 690], [1110, 672]] };
     var GUNDUZ = [['kangal', 'meydan', 34], ['dede', 'kahve', 16, 60], ['horoz', 'toprak', 17], ['kadin', 'cesme', 24], ['tavuk', 'toprak', 14, 60], ['koyun', 'kopru', 19], ['adam', 'kopru', 26, 260], ['tavuk', 'toprak', 15, 100], ['tavuk', 'onu', 12, 190], ['sarman', 'duvar', 22], ['koyun', 'kopru', 19, 48], ['koyun', 'kopru', 18, 92], ['adam2', 'toprak', 25, 420], ['esek', 'kopru', 22, 190], ['inek', 'tarla', 10], ['koyun', 'tarla2', 9, 60], ['kaz', 'onu', 15], ['kaz', 'onu', 15, 40], ['kaz', 'onu', 15, 76], ['sarman', 'cati', 15, 30], ['dede', 'cami', 14, 120]];
     var GECE = [['kurt', 'toprak', 30], ['kurt', 'toprak', 27, 130], ['tilki', 'mezar', 34], ['karakedi', 'cati', 20], ['karakedi', 'duvar', 24, 70], ['kirpi', 'onu', 9], ['kirpi', 'meydan', 8, 260], ['tilki', 'kopru', 36, 90], ['kurt', 'tarla', 22, 60]];
+    var MZ = [[200, 868], [262, 872], [330, 884], [384, 902], [436, 930]];
     var DERE = [[1612, 520, 12], [1604, 560, 20], [1590, 605, 24], [1572, 640, 24], [1545, 742, 26], [1556, 782, 28], [1590, 832, 34], [1640, 880, 40], [1712, 926, 46], [1790, 972, 50], [1858, 1020, 46]];
     var SES = { kangal: ['kopek', 4, .8], horoz: ['horoz', 3, .7], tavuk: ['tavuk', 3, .55], sarman: ['kedi', 3, .5], karakedi: ['kedi', 3, .6], koyun: ['koyun', 3, .6], esek: ['esek', 1, .7], inek: ['inek', 2, .7], kaz: ['kaz', 2, .5], kurt: ['kurt', 3, .9], tilki: ['tilki', 1, .6], baykus: ['baykus', 3, .8], karga: ['karga', 3, .7], leylek: ['leylek', 1, .7] };
     var mpx = function (y) { return Math.max(9, 22.8 + (y - 663) * .0974); }, rst = Math.random;
@@ -408,40 +467,82 @@ var __assign = (this && this.__assign) || function () {
             }
         }
         function iz(l, gec) { izl = l ? { l: l.map(function (q) { return (__assign({}, q)); }), t0: Date.now() - gec } : null; basla(); }
+        function yuru(x, y, m, ters, f, z, sf) { var k = Math.floor(z / 120) % 8; if (f) {
+            var fx = x + (ters ? -1 : 1) * m * .42, fy = y - m * .85;
+            lek(ND.i, fx, fy, m * 5.2, m * 4.4, sf * (.5 + .12 * Math.sin(z / 90)));
+            ciz('fener', k, x, y, m, ters, .3 * sf, sf);
+            lek(ND.k, fx, fy, m * .7, m * .7, sf);
+        }
+        else {
+            lek(ND.s, x, y - m * .8, m * 4, m * 3.6, sf * .34);
+            ciz('aba', k, x, y, m, ters, .45 * sf, sf);
+        } }
         function gecIz() {
-            var z = Date.now() - izl.t0, kb = o.hafif ? 52 : 32;
+            var z = Date.now() - izl.t0, kb = (o.hafif ? 58 : 42) / 1.75, al = function (ad, x, g_) { if (o.ses)
+                o.ses(ad, x / W * 2 - 1, g_); }, yumus = function (a) { return a * a * (3 - 2 * a); };
             izl.l.forEach(function (q) {
                 var u = (z - q.t) / q.s;
                 if (u < 0 || u > 1)
                     return;
-                var P = Y[q.e].g, b = boyl(P), c = q.y === 'c', k = P[0];
+                if (q.y === 'm') {
+                    if (!q.sg) {
+                        q.sg = 1;
+                        al('adim', MZ[0][0], .6);
+                    }
+                    var b_1 = boyl(MZ), w_1 = u < .36 ? yumus(u / .36) * .5 : u < .7 ? .5 : .5 + yumus((u - .7) / .3) * .5, p_1 = yer(MZ, w_1 * b_1), sf_1 = Math.min(1, u * 7) * Math.min(1, (1 - u) * 6), m = Math.max(kb, mpx(p_1[1])), dur_ = u >= .36 && u < .7;
+                    if (dur_ && !q.sk) {
+                        q.sk = 1;
+                        al('adim', p_1[0], .8);
+                    }
+                    yuru(p_1[0], p_1[1] + (dur_ ? Math.abs(Math.sin(z / 230)) * m * .16 : 0), m * (dur_ ? .92 : 1), false, 0, dur_ ? 0 : z, sf_1);
+                    return;
+                }
+                var P = Y[q.e].g, b = boyl(P), k = P[0], s = Math.max(kb, mpx(k[1])), bh = s * 1.95;
+                if (q.y === 'b') {
+                    if (!q.sg) {
+                        q.sg = 1;
+                        al('adim', k[0], .6);
+                    }
+                    var w_2 = u < .3 ? 1 - yumus(u / .3) * .62 : u < .74 ? .38 : .38 + yumus((u - .74) / .26) * .62, p_2 = yer(P, w_2 * b), sf_2 = Math.min(1, u * 8) * Math.min(1, (1 - u) * 8), dur_ = u >= .3 && u < .74, don = u >= .74;
+                    yuru(p_2[0], p_2[1], Math.max(kb, mpx(p_2[1])), dur_ ? Math.floor(z / 1100) % 2 === 0 : (p_2[2] < 0) === don, q.f, dur_ ? 0 : z, sf_2);
+                    return;
+                }
+                var c = q.y === 'c';
                 if (!q.sg) {
                     q.sg = 1;
-                    if (o.ses && u < .5) {
-                        if (c)
-                            o.ses('gicir' + (1 + q.e % 2), k[0] / W * 2 - 1, .8);
-                        o.ses('adim', k[0] / W * 2 - 1, .55);
-                    }
+                    if (c)
+                        al('gicir' + (1 + q.e % 2), k[0], .8);
+                    al('adim', k[0], .55);
                 }
                 if (!c && u > .78 && !q.sk) {
                     q.sk = 1;
-                    if (o.ses)
-                        o.ses('gicir' + (1 + q.e % 2), k[0] / W * 2 - 1, .8);
+                    al('gicir' + (1 + q.e % 2), k[0], .8);
                 }
-                var ka = c ? u < .26 ? Math.sin(u / .26 * Math.PI) : 0 : u > .76 ? Math.sin((u - .76) / .24 * Math.PI) : 0, s = Math.max(kb / 1.75, mpx(k[1])), bh = s * 1.95;
+                var ka = c ? u < .26 ? Math.sin(u / .26 * Math.PI) : 0 : u > .76 ? Math.sin((u - .76) / .24 * Math.PI) : 0;
                 if (ka > 0) {
                     hx.fillStyle = 'rgba(255,178,92,' + .85 * ka + ')';
                     hx.fillRect(k[0] - bh * .17, k[1] - bh, bh * .3, bh);
                     lek(ND.i, k[0], k[1] - bh * .4, bh * 3.4, bh * 2.6, .6 * ka);
                     kirli.push([k[0] - bh * .2, k[1] - bh - 1, bh * .4, bh + 2]);
                 }
-                var w = c ? Math.max(0, (u - .12) / .88) : Math.min(1, u / .9), yl = c ? w * b : (1 - w) * b, p = yer(P, yl), sf = c ? Math.min(1, w * 9) * Math.min(1, (1 - w) * 2.6) : Math.min(1, w * 2.6) * Math.min(1, (1 - w) * 9), yo = c ? p[2] : -p[2], m = Math.max(kb / 1.75, mpx(p[1]));
+                var w, bk = 0;
+                if (c) {
+                    var v = Math.max(0, (u - .12) / .88);
+                    if (q.f)
+                        w = v;
+                    else {
+                        w = v < .38 ? v / .38 * .45 : v < .58 ? .45 : .45 + (v - .58) / .42 * .55;
+                        bk = v >= .42 && v < .55 ? 1 : 0;
+                    }
+                }
+                else {
+                    var v = Math.min(1, u / .92);
+                    w = v < .62 ? v / .62 * .82 : v < .8 ? .82 : .82 + (v - .8) / .2 * .18;
+                }
+                var dr = c ? !q.f && w === .45 : w === .82, p = yer(P, c ? w * b : (1 - w) * b), sf = c ? Math.min(1, w * 9) * Math.min(1, (1 - w) * 2.6) : Math.min(1, w * 2.6) * Math.min(1, (1 - w) * 9);
                 if (sf <= .01)
                     return;
-                var f = Math.floor(z / 120) % 8, fx = p[0] + (yo < 0 ? -1 : 1) * m * .42, fy = p[1] - m * .85;
-                lek(ND.i, fx, fy, m * 5.2, m * 4.4, sf * (.5 + .12 * Math.sin(z / 90)));
-                ciz('fener', f, p[0], p[1], m, yo < 0, .3 * sf, sf);
-                lek(ND.k, fx, fy, m * .7, m * .7, sf);
+                yuru(p[0], p[1], Math.max(kb, mpx(p[1])), ((c ? p[2] : -p[2]) < 0) !== !!bk, q.f, dr ? 0 : z, sf);
             });
         }
         function kare(z) {
@@ -671,14 +772,14 @@ var __assign = (this && this.__assign) || function () {
                 C.push(['a/ad/' + a, 1, .95]);
         }
         else if (q.v !== undefined) {
-            var s_1 = D.SESI[D.slug(o.ad(q.v))] || ['e1', 1];
+            var s_1 = D.sesi(o.kisi(q.v) || { ad: o.ad(q.v) }, q.v);
             q.L.forEach(function (x) { if (typeof x === 'number') {
                 var a = D.adSes(o.ad(x));
                 if (a)
-                    C.push([s_1[0] + '/ad/' + a, s_1[1], .12]);
+                    C.push([s_1[0] + '/ad/' + a, s_1[1], .07]);
             }
             else
-                C.push([s_1[0] + '/' + x, s_1[1], .1]); });
+                C.push([s_1[0] + '/' + x, s_1[1], .05]); });
         } }); return C; }
         function sustur(hemen) { kuy = []; if (calan) {
             var ac_2 = dugum();
@@ -727,8 +828,9 @@ var __assign = (this && this.__assign) || function () {
             return; if (cik())
             dosya(q[1]).forEach(function (c) { return al(c[0]); }); is.push(setTimeout(function () { if (!acik)
             return; kuy.push({ L: q[1] }); oyna(); }, Math.max(0, t))); }); }
-        function soz(n, L) { if (!L || !L.length || !cik())
-            return; kuy = kuy.filter(function (q, i) { return !q.oy || i >= kuy.length - 1; }); kuy.push({ L: [{ v: n, L: L }], oy: 1 }); oyna(); }
+        function soz(n, L, gece) { if (!L || !L.length || !cik())
+            return; if (gece)
+            efekt('gicir' + (1 + n % 2), 0, .7); kuy = kuy.filter(function (q, i) { return !q.oy || i >= kuy.length - 1; }); kuy.push({ L: [{ v: n, L: L }], oy: 1 }); oyna(); }
         var zm = setInterval(tik, 900);
         return { efekt: efekt, ortam: ortam, alt: alt, anlat: anlat, soz: soz, sustur: sustur, al: al, konusuyor: function () { return !!calan; }, sonu: function () { return son; }, kapat: function () { sustur(1); alt(null); hedef = {}; for (var k in YT)
                 try {
@@ -819,14 +921,14 @@ var __values = (this && this.__values) || function(o) {
     var resim = function (id, s) { var n = RL[id].n; return "<i class=\"ktR ".concat(s || '', "\" style=\"background-position:").concat(n % 4 * 33.333, "% ").concat(Math.floor(n / 4) * 25, "%\"></i>"); };
     function kur(T) {
         var kok = T.sahne, nota = T.nota, gur = T.gur, simdi = T.simdi;
-        var D = null, acik = true, tikT = 0, yer = 0, dv = 0, an_ = '', sonSn = -1, kamK = '', havK = '', izK = 0, hik = -1, sonMes = 0, mesT = 0, popT = 0;
+        var D = null, acik = true, tikT = 0, yer = 0, dv = 0, an_ = '', sonSn = -1, kamK = '', havK = '', izK = 0, hik = -1, sonMes = 0, mesT = 0, popT = 0, seslen = -1, sesT = 0;
         kok.innerHTML = '<div class="ktv"><div id="ktS"></div><div id="ktG"></div><div id="ktB"></div><div id="ktZ"></div><div id="ktP"></div><div id="ktO"></div><div id="ktA"></div><div id="ktM"></div><div id="ktK"></div></div>';
         var V = kok.firstChild, $ = function (s) { return kok.querySelector(s); }, yaz = function (s, h) { var e = $(s); if (e && e.getAttribute('data-h') !== h) {
             e.setAttribute('data-h', h);
             e.innerHTML = h;
             return true;
         } return false; };
-        var SE = g.KOY_SES.kur({ kok: 'koy/ses/', v: 2, cikis: function () { return T.sesCikis(); }, ad: function (n) { return D && D.S && D.S.K[n] ? D.S.K[n].ad : ''; }, parca: function (L) { var i = typeof L[0] === 'string' && /^h\d$/.test(L[0]) ? +L[0].slice(1) - 1 : -1; if (D && D.durum === 'lobi' && i !== hik) {
+        var SE = g.KOY_SES.kur({ kok: 'koy/ses/', v: 3, kisi: function (n) { return D && D.S && D.S.K[n]; }, cikis: function () { return T.sesCikis(); }, ad: function (n) { return D && D.S && D.S.K[n] ? D.S.K[n].ad : ''; }, parca: function (L) { var i = typeof L[0] === 'string' && /^h\d$/.test(L[0]) ? +L[0].slice(1) - 1 : -1; if (D && D.durum === 'lobi' && i !== hik) {
                 hik = i;
                 koy();
             } } });
@@ -934,9 +1036,15 @@ var __values = (this && this.__values) || function(o) {
             if (Y && Y.length && Y[Y.length - 1].an > sonMes) {
                 var y = Y[Y.length - 1];
                 if (e.S) {
-                    mesaj(v.S.K[y.i].ad, y.m, y.i);
-                    v.S.Y.forEach(function (z) { if (z.an > sonMes && z.s && ['konus', 'oyla', 'savun'].indexOf(v.S.faz) >= 0)
-                        SE.soz(z.i, z.s); });
+                    if (!y.gs)
+                        mesaj(v.S.K[y.i].ad, y.m, y.i);
+                    v.S.Y.forEach(function (z) { if (z.an > sonMes && z.s && ['konus', 'oyla', 'savun', 'gece'].indexOf(v.S.faz) >= 0)
+                        SE.soz(z.i, z.s, z.gs); if (z.an > sonMes && z.gs) {
+                        seslen = z.i;
+                        clearTimeout(sesT);
+                        sesT = setTimeout(function () { seslen = -1; if (acik)
+                            koy(); }, 7000);
+                    } });
                 }
                 sonMes = y.an;
             }
@@ -949,6 +1057,7 @@ var __values = (this && this.__values) || function(o) {
         var izN = function () { var S = D.S, t = simdi() - S.bas; var j = -1; X.izS(S.iz, S.kv, S.hk).L.forEach(function (q, i) { if (t >= q.t - 900)
             j = i; }); return j; }, suN = function () { var S = D.S, t = simdi() - S.bas, e = X.sah(S.hk); return !S.sn || !S.sn.sur || t < X.SU * e ? 0 : t < X.RO * e ? 1 : 2; };
         var olum = function (n, a) { var k = D.S.K[n]; return "<div class=\"ktol".concat(a ? ' ac' : '', "\"><h1>").concat(kac(k.ad), "</h1><p>").concat(X.NED[k.cik.n][k.cik.c], "</p>").concat(a ? "<div class=\"ktro rl".concat(RL[k.rol].t, "\">").concat(resim(k.rol), "<span>Asl\u0131nda<b>").concat(RL[k.rol].ad, "</b></span></div>").concat(k.vs ? "<blockquote><b>Vasiyeti</b>".concat(kac(k.vs).replace(/\n/g, '<br>'), "</blockquote>") : '') : '', "</div>"); };
+        var balon = function (n) { var y = D.S.Y.filter(function (q) { return q.gs && q.i === n && q.g === D.S.tur; }).pop(); return y ? "<q>".concat(kac(y.m), "</q>") : ''; };
         var bas = function (b, s) { return yaz('#ktB', "<h1>".concat(b, "</h1>").concat(s ? "<p>".concat(s, "</p>") : '')); }, kam = function (k, f) { if (kamK !== k) {
             kamK = k;
             f();
@@ -983,7 +1092,7 @@ var __values = (this && this.__values) || function(o) {
                 SH.ver({ gece: Q_1.trf === 'koy' ? 0 : 1, tur: 2, isik: Q_1.K.map(function (k) { return Q_1.trf === 'koy' ? k.sag : 0; }) });
                 SH.etiket([]);
                 bas('');
-                yaz('#ktO', "<div class=\"ktson z".concat(Q_1.trf, "\"><h1>").concat(Z[0], "</h1><p>").concat(Z[1], "</p><ul class=\"n").concat(Q_1.K.length > 10 ? 3 : Q_1.K.length > 5 ? 2 : 1, "\">").concat(Q_1.K.map(function (k, n) { return [k, n]; }).sort(function (a, b) { return (Q_1.kz.indexOf(b[1]) >= 0) - (Q_1.kz.indexOf(a[1]) >= 0) || RL[a[0].rol].n - RL[b[0].rol].n; }).map(function (q) { return "<li class=\"rl".concat(RL[q[0].rol].t).concat(Q_1.kz.indexOf(q[1]) >= 0 ? ' kz' : '').concat(q[0].sag ? '' : ' ol', "\">").concat(resim(q[0].rol), "<span><b>").concat(kac(q[0].ad), "</b><em>").concat(RL[q[0].rol].ad, "</em></span>").concat(Q_1.kz.indexOf(q[1]) >= 0 ? '<strong>Kazandı</strong>' : '', "</li>"); }).join(''), "</ul>").concat(Q_1.bur >= 0 ? "<p class=\"bur\">Burnu en iyi koku alan: <b>".concat(kac(Q_1.K[Q_1.bur].ad), "</b></p>") : '', "</div>"));
+                yaz('#ktO', "<div class=\"ktson z".concat(Q_1.trf, "\"><h1>").concat(Z[0], "</h1><p>").concat(Z[1], "</p><ul class=\"n").concat(Q_1.K.length > 10 ? 3 : Q_1.K.length > 5 ? 2 : 1, "\">").concat(Q_1.K.map(function (k, n) { return [k, n]; }).sort(function (a, b) { return (Q_1.kz.indexOf(b[1]) >= 0) - (Q_1.kz.indexOf(a[1]) >= 0) || RL[a[0].rol].n - RL[b[0].rol].n; }).map(function (q) { return "<li class=\"rl".concat(RL[q[0].rol].t).concat(Q_1.kz.indexOf(q[1]) >= 0 ? ' kz' : '').concat(q[0].sag ? '' : ' ol', "\">").concat(resim(q[0].rol), "<span><b>").concat(kac(q[0].ad), "</b><em>").concat(RL[q[0].rol].ad, "</em></span>").concat(Q_1.kz.indexOf(q[1]) >= 0 ? '<strong>Kazandı</strong>' : '', "</li>"); }).join(''), "</ul>").concat(Q_1.df ? "<p class=\"bur\">En do\u011Fru defter: <b>".concat(Q_1.dfK.map(function (n) { return kac(Q_1.K[n].ad); }).join(', '), "</b></p>") : '').concat(Q_1.bur >= 0 ? "<p class=\"bur\">Burnu en iyi koku alan: <b>".concat(kac(Q_1.K[Q_1.bur].ad), "</b></p>") : '', "</div>"));
                 return;
             }
             var f = S.faz, gz = f === 'iz', gc = f === 'gece' || f === 'rol' || gz, an = sabahAn(), yeni = an && an.i >= 0 ? S.ol[an.i] : -1, gizli = function (n) { return an && S.ol.indexOf(n) > an.i; };
@@ -999,7 +1108,7 @@ var __values = (this && this.__values) || function(o) {
                 SH.iz(null);
             }
             SH.karga(yeni >= 0 ? yeni : null);
-            SH.etiket(S.K.map(function (k, n) { var o = S.oy ? oyu(n) : 0; return { i: n, s: (k.sag || gizli(n) ? '' : 'ol') + (S.san === n ? ' sn' : '') + (yeni === n ? ' yn' : ''), h: "<b style=\"border-color:".concat(X.RENK[n % X.RENK.length], "\">").concat(kac(k.ad)).concat(k.mh && k.sag ? '<em>Muhtar</em>' : '').concat(!k.sag && !gizli(n) ? "<em>".concat(RL[k.rol].ad, "</em>") : '').concat(o ? "<u>".concat(o, "</u>") : '', "</b>") }; }));
+            SH.etiket(S.K.map(function (k, n) { var o = S.oy ? oyu(n) : 0; return { i: n, s: (k.sag || gizli(n) ? '' : 'ol') + (S.san === n ? ' sn' : '') + (yeni === n ? ' yn' : '') + (f === 'gece' && balon(n) ? ' se' : ''), h: "".concat(f === 'gece' ? balon(n) : '', "<b style=\"border-color:").concat(X.RENK[n % X.RENK.length], "\">").concat(kac(k.ad)).concat(k.mh && k.sag ? '<em>Muhtar</em>' : '').concat(!k.sag && !gizli(n) ? "<em>".concat(RL[k.rol].ad, "</em>") : '').concat(o ? "<u>".concat(o, "</u>") : '', "</b>") }; }));
             var o = '', a = '', p = '';
             if (f === 'rol') {
                 bas('İzbe Köy', 'Telefonuna bak, kim olduğunu öğren');
@@ -1009,11 +1118,11 @@ var __values = (this && this.__values) || function(o) {
             else if (f === 'gece') {
                 bas("".concat(S.tur, ". gece"), S.tur % 2 ? S.tur === 1 ? 'İlk gece kimse ölmez' : 'Herkes evinde, kapılar sürgülü' : 'Dolunay var');
                 a = "".concat(S.hz, " / ").concat(S.sagN, " ki\u015Fi karar\u0131n\u0131 verdi");
-                kam('genel', function () { return SH.bak(null); });
+                kam('gc' + seslen, function () { return seslen >= 0 ? SH.bak(seslen, 1.7, .6) : SH.bak(null); });
             }
             else if (gz) {
-                var j_1 = izN(), P_1 = j_1 >= 0 ? g.KOY_YER.ev[S.iz[j_1][1]].g[1] : S.kv ? [700, 790] : null;
-                bas('Gölgelere bakın', S.kv && j_1 < 0 ? 'Kahvede iki kişi oturuyor' : 'Kim çıktı, kim girdi?');
+                var j_1 = izN(), P_1 = j_1 >= 0 ? S.iz[j_1][0] === 'm' ? [310, 870] : g.KOY_YER.ev[S.iz[j_1][1]].g[1] : S.kv ? [700, 790] : null;
+                bas('Gölgelere bakın', S.kv && j_1 < 0 ? 'Kahvede iki kişi oturuyor' : 'Kim çıktı, kim girdi, kimin feneri yok?');
                 kam('iz' + D.kn + '.' + j_1, function () { return P_1 ? SH.bak(P_1, j_1 < 0 ? 1.7 : 1.45, .55) : SH.bak(null); });
             }
             else if (f === 'sabah') {
@@ -1072,7 +1181,7 @@ var __values = (this && this.__values) || function(o) {
             an_ = q;
             koy();
         } }, 250);
-        function kapat() { acik = false; clearTimeout(tikT); clearTimeout(mesT); clearTimeout(popT); clearInterval(dv); SE.kapat(); g.removeEventListener('resize', boy); SH.kapat(); kok.innerHTML = ''; }
+        function kapat() { acik = false; clearTimeout(tikT); clearTimeout(mesT); clearTimeout(popT); clearTimeout(sesT); clearInterval(dv); SE.kapat(); g.removeEventListener('resize', boy); SH.kapat(); kok.innerHTML = ''; }
         T.pano('');
         document.body.className = 'e-koy';
         return { al: al, yerlestir: yerlestir, kapat: kapat, sohbet: function () { }, sonV: function () { return D.v; }, yer: function () { return ({ v: yer, a: 99, b: 0 }); }, nabiz: function (y) { D.kisi.forEach(function (k, i) { k.yok = y.indexOf(i) >= 0 ? 1 : 0; }); }, bilgi: function () { return "koy v".concat(D && D.v); }, _: { D: function () { return D; }, mesgul: function () { return false; }, yer: function () { return yer; }, SH: SH, SE: SE } };

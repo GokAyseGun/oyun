@@ -2,7 +2,7 @@
 (function (g) {
   'use strict';
   const D = g.KOY_SOZ;
-  // o: { kok: ses klasörü, cikis(): çalabiliyorsa ses çıkışı (AudioContext) ya da null, ad(n): n. evin sahibi, v: sürüm }
+  // o: { kok: ses klasörü, cikis(): çalabiliyorsa ses çıkışı (AudioContext) ya da null, ad(n): n. evin sahibinin adı, kisi(n): kendisi (c: 'k' kadın, 'e' erkek), v: sürüm }
   function kur(o) {
     const BF = {}, sonK = [], V = '?v=' + (o.v || 1); let ana = null, yat = null, acik = true, hedef = {}, YT = {}, alt_ = null, simdiC = null, is = [], kuy = [], calan = null, son = 0;
     const cik = () => acik ? o.cikis() : null;
@@ -23,7 +23,7 @@
 
     /* ---------- konuşma ---------- */
     // Parça listesi dosyalara çevrilir: [dosya, hız, kuyruk payı]. Adı hazır olmayan kişinin adı atlanır
-    function dosya(L) { const C = []; L.forEach(q => { if (typeof q === 'string') C.push(['a/' + q, 1, .95]); else if (q.n !== undefined) { const a = D.adSes(o.ad(q.n)); if (a) C.push(['a/ad/' + a, 1, .95]); } else if (q.v !== undefined) { const s = D.SESI[D.slug(o.ad(q.v))] || ['e1', 1]; q.L.forEach(x => { if (typeof x === 'number') { const a = D.adSes(o.ad(x)); if (a) C.push([s[0] + '/ad/' + a, s[1], .12]); } else C.push([s[0] + '/' + x, s[1], .1]); }); } }); return C; }
+    function dosya(L) { const C = []; L.forEach(q => { if (typeof q === 'string') C.push(['a/' + q, 1, .95]); else if (q.n !== undefined) { const a = D.adSes(o.ad(q.n)); if (a) C.push(['a/ad/' + a, 1, .95]); } else if (q.v !== undefined) { const s = D.sesi(o.kisi(q.v) || { ad: o.ad(q.v) }, q.v); q.L.forEach(x => { if (typeof x === 'number') { const a = D.adSes(o.ad(x)); if (a) C.push([s[0] + '/ad/' + a, s[1], .07]); } else C.push([s[0] + '/' + x, s[1], .05]); }); } }); return C; }
     function sustur(hemen) { kuy = []; if (calan) { const ac = dugum(); calan.S.forEach(s => { try { if (hemen || s.bas > (ac ? ac.currentTime : 0)) s.stop(); } catch (e) { void e; } }); clearTimeout(calan.t); calan = null; } kis(0); }
     function kis(a) { const ac = dugum(); if (ac && yat) yumusat(yat.gain, a ? .34 : 1, a ? .35 : 1.1, ac); }
     function oyna() {
@@ -32,8 +32,8 @@
     }
     // Anlatıcı sırası: [[gecikme ms, parçalar], ...]. gec: bölüm başlayalı geçen süre. Yeni bölüm gelince bekleyenler düşer
     function anlat(L, gec) { is.forEach(clearTimeout); is = []; kuy = []; if (calan && calan.oy) sustur(); L.forEach(q => { const t = q[0] - (gec || 0); if (t < -1500) return; if (cik()) dosya(q[1]).forEach(c => al(c[0])); is.push(setTimeout(() => { if (!acik) return; kuy.push({ L: q[1] }); oyna(); }, Math.max(0, t))); }); }
-    // Köylünün sözü: gerideyse eskiler atlanır
-    function soz(n, L) { if (!L || !L.length || !cik()) return; kuy = kuy.filter((q, i) => !q.oy || i >= kuy.length - 1); kuy.push({ L: [{ v: n, L }], oy: 1 }); oyna(); }
+    // Köylünün sözü: gerideyse eskiler atlanır. gece: önce pencere gıcırdar
+    function soz(n, L, gece) { if (!L || !L.length || !cik()) return; if (gece) efekt('gicir' + (1 + n % 2), 0, .7); kuy = kuy.filter((q, i) => !q.oy || i >= kuy.length - 1); kuy.push({ L: [{ v: n, L }], oy: 1 }); oyna(); }
     const zm = setInterval(tik, 900);
     return { efekt, ortam, alt, anlat, soz, sustur, al, konusuyor: () => !!calan, sonu: () => son, kapat: () => { sustur(1); alt(null); hedef = {}; for (const k in YT) try { YT[k].s && YT[k].s.stop(); } catch (e) { void e; } acik = false; clearInterval(zm); is.forEach(clearTimeout); }, _: { YT: () => YT, kuy: () => kuy } };
   }

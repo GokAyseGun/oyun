@@ -39,8 +39,8 @@
   const sira = (k, n) => Array.from({ length: n }, (x, i) => A[k + (i + 1)]), NED = { cin: sira('cin', 6), buyu: sira('buyu', 3), avci: sira('avci', 2), aga: sira('aga', 2), kacti: sira('kacti', 1), surgun: sira('surgun', 3) };
   // Hız: yavaşta süre sınırı yoktur, sahneler ve bilgisayarlar ağırdan alır. sah: anlatıcının okuduğu sahneler hızlıda bile kesilmesin
   const HIZ = { y: 1.5, n: 1, h: .7 }, sah = c => Math.max(.88, c || 1);
-  // Gecenin gölgeleri: önce söz, sonra her iz sırayla. iz: [[yön 'c' çıkan | 'g' giren, ev], ...], kv: kahvede ışık var mı
-  const izS = (iz, kv, c) => { const e = sah(c), L = [], t = (kv ? 7400 : 3700) * e; iz.forEach((q, i) => L.push({ t: t + i * 4800 * e, s: 6200 * e, y: q[0], e: q[1] })); return { L, top: t + (Math.max(0, iz.length - 1) * 4800 + 7000) * e }; };
+  // Gecenin gölgeleri: önce söz, sonra her iz sırayla. iz: [[yön: c çıkan, g giren, b kapıda bekleyen, m mezarlıkta; ev; feneri var mı], ...], kv: kahvede ışık var mı
+  const izS = (iz, kv, c) => { const e = sah(c), L = [], t = (kv ? 7400 : 3700) * e; iz.forEach((q, i) => L.push({ t: t + i * 4800 * e, s: 6200 * e, y: q[0], e: q[1], f: q[2] })); return { L, top: t + (Math.max(0, iz.length - 1) * 4800 + 7000) * e }; };
   // Sabahın akışı: önce haber, sonra her ölü için bir sahne. Süreler ms. ac: rolün açıldığı an, vt: vasiyetin okunduğu an
   const AC = 9800, VT = 14600, vasS = vs => vs ? Math.min(15000, 4200 + vs * 75) : 0, olS = (o, e) => (VT + 700 + vasS(o.vs)) * e;
   const sabah = (ol, c) => { const e = sah(c), L = [{ t: 0, s: (ol.length ? 7600 : 8200) * e }]; let t = L[0].s; ol.forEach((o, i) => { const s = olS(o, e); L.push({ t, s, i }); t += s; }); return { L, top: t, ac: AC * e, vt: VT * e }; };
@@ -57,7 +57,7 @@
       else if (a.t === 'faz' && S) {
         const f = a.f, e = sah(S.hk); if (f === 'rol') L.push([1100, [se('rol', 2, v.mac)]]);
         else if (f === 'gece') L.push([bos + 1500, [t === 1 ? 'gece0' : t % 2 ? se('gece', 6, (t - 3) / 2 + v.mac) : se('ay', 3, t / 2 - 1 + v.mac)]]);
-        else if (f === 'iz') L.push([300, [se('iz', 5, t + v.mac)].concat(S.kv ? ['kahve'] : [])]);
+        else if (f === 'iz') { L.push([300, [se('iz', 5, t + v.mac)].concat(S.kv ? ['kahve'] : [])]); const Q = izS(S.iz, S.kv, S.hk).L, m = Q.filter(q => q.y === 'm')[0], z = Q.filter(q => !q.f && q.y !== 'm')[0]; if (m) L.push([m.t + 700, ['mezar']]); if (z && (t < 3 || (t + v.mac) % 2)) L.push([z.t + 900, ['fenersiz']]); }
         else if (f === 'sabah') { const q = sabah(S.ol.map(n => ({ vs: (S.K[n].vs || '').length })), S.hk); L.push([1500, [S.ol.length > 1 ? 'sabah21' : S.ol.length ? se('sabah1', 2, t) : se('sabah0', 2, t)]]); S.ol.forEach((n, i) => { const k = S.K[n], b = q.L[i + 1].t; L.push([b + 900, [{ n }, k.cik.n + (k.cik.c + 1)]]); L.push([b + q.ac + 300, [rol(k.rol)]]); vas(n, b + q.vt); }); }
         else if (f === 'konus') L.push([500, [se('konus', 5, t - 1 + v.mac)]]); else if (f === 'oyla') L.push([400, [se('oyla', 3, t + (S.mah || 0))]]); else if (f === 'savun') L.push([500, [{ n: S.san }, S.dil ? 'savundil' : se('savun', 2, t)]]); else if (f === 'karar') L.push([500, [se('karar', 2, t)]]);
         else if (f === 'sonuc') { const q = S.sn, k = S.K[q.n]; L.push([600, [q.sur ? se('surul', 2, t) : se('beraat', 2, t)]]); if (q.sur) { L.push([(SU + 300) * e, [k.cik.n + (k.cik.c + 1)]]); L.push([(RO + 200) * e, [rol(k.rol)].concat(q.deli ? ['deli'] : [])]); vas(q.n, (RO + 4900 + (q.deli ? 3800 : 0)) * e); } }
