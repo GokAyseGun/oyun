@@ -39,15 +39,15 @@
   const sira = (k, n) => Array.from({ length: n }, (x, i) => A[k + (i + 1)]), NED = { cin: sira('cin', 6), buyu: sira('buyu', 3), avci: sira('avci', 2), aga: sira('aga', 2), kacti: sira('kacti', 1), surgun: sira('surgun', 3) };
   // Hız: yavaşta süre sınırı yoktur, sahneler ve bilgisayarlar ağırdan alır. sah: anlatıcının okuduğu sahneler hızlıda bile kesilmesin
   const HIZ = { y: 1.5, n: 1, h: .7 }, sah = c => Math.max(.88, c || 1);
-  // Gecenin gölgeleri: önce söz, sonra her iz sırayla. iz: [[yön: c çıkan, g giren, b kapıda bekleyen, m mezarlıkta; ev; feneri var mı], ...], kv: kahvede ışık var mı
-  const izS = (iz, kv, c) => { const e = sah(c), L = [], t = (kv ? 7400 : 3700) * e; iz.forEach((q, i) => L.push({ t: t + i * 4800 * e, s: 6200 * e, y: q[0], e: q[1], f: q[2] })); return { L, top: t + (Math.max(0, iz.length - 1) * 4800 + 7000) * e }; };
+  // Gecenin gölgeleri: önce söz, sonra her iz sırayla. iz: [[yön: c çıkan, g giren, b kapıda bekleyen, m mezarlıkta; ev; feneri var mı; kılığı], ...], kv: kahvede ışık var mı
+  const izS = (iz, kv, c) => { const e = sah(c), L = [], t = (kv ? 7400 : 3700) * e; iz.forEach((q, i) => L.push({ t: t + i * 4800 * e, s: 6200 * e, y: q[0], e: q[1], f: q[2], v: q[3] === undefined ? i % 6 : q[3] })); return { L, top: t + (Math.max(0, iz.length - 1) * 4800 + 7000) * e }; };
   // Sabahın akışı: önce haber, sonra her ölü için bir sahne. Süreler ms. ac: rolün açıldığı an, vt: vasiyetin okunduğu an
   const AC = 9800, VT = 14600, vasS = vs => vs ? Math.min(15000, 4200 + vs * 75) : 0, olS = (o, e) => (VT + 700 + vasS(o.vs)) * e;
   const sabah = (ol, c) => { const e = sah(c), L = [{ t: 0, s: (ol.length ? 7600 : 8200) * e }]; let t = L[0].s; ol.forEach((o, i) => { const s = olS(o, e); L.push({ t, s, i }); t += s; }); return { L, top: t, ac: AC * e, vt: VT * e }; };
   // Sürgün: karar okunur, sonra ormana yürür, sonra rolü açılır
   const SU = 5800, RO = SU + 6200, sonucS = (s, c) => (s.sur ? RO + 5000 + vasS(s.vs) + (s.deli ? 3800 : 0) : 7200) * sah(c);
   const KAZ = { koy: ['Karakoyak kurtuldu', 'Üç harfliler çekildi. Karakoyak bu kışı da gördü.'], cin: ['Karakoyak artık onların', 'Ocaklar yine tütüyor. Ama ateşi yakan eller bizden değil.'], buyucu: ['Büyücü kazandı', 'Mezarlıktan son duman yükseldi. Köyde bir tek o kaldı.'], yok: ['Köyde kimse kalmadı', 'Evler boş, çeşme kendi kendine akıyor.'], yarim: ['Oyun yarıda kaldı', 'Kimin kim olduğu aşağıda.'] };
-  const FAZ = { rol: 'Kimsin?', gece: 'Gece', iz: 'Gölgeler', sabah: 'Sabah', konus: 'Meydan', oyla: 'Oylama', savun: 'Savunma', karar: 'Karar', sonuc: 'Köyün kararı' };
+  const FAZ = { rol: 'Kimsin?', gece: 'Gece', iz: 'Gölgeler', sabah: 'Sabah', konus: 'Meydan', oyla: 'Suçlama', savun: 'Savunma', karar: 'Köyden kovma', sonuc: 'Köyün kararı' };
   // Anlatıcının sözleri, gelen adımlara göre: [gecikme, sesler]. Sesler sırayla okunur; n: ev sahibinin adı, v: o köylünün kendi sesi
   function anlat(v) {
     const L = [], S = v.S; let bos = 0; const se = (k, n, x) => k + ((x || 0) % n + 1), rol = id => 'r_' + id, t = S ? S.tur : 0;

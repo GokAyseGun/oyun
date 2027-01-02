@@ -38,3 +38,5 @@ Hayvan, kapı ve rüzgâr kayıtları aşağıdaki serbest lisanslı kayıtlarda
 - sounds-for-focus 0.1.0, nature/wind.mp3 (npm, MIT)
 
 ESC-50: K. J. Piczak, https://github.com/karolpiczak/ESC-50
+
+Gece hayvanlarının gövdeleri (kurt, tilki, kedi, kangal): Quaternius, CC0, https://github.com/mintdotgg/free-low-poly-models. Yürüyüş, kürk ve renkler koy/uret/gecehay.py ile yapıldı.

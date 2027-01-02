@@ -3,7 +3,7 @@
 // Meydanda söylenen her söz anla() içinden geçer: kim kimi neyle suçladı, kime ne soruldu, kim cevap verdi. Sıradaki sözü Z.konu() seçer.
 (function (g) {
   'use strict';
-  const { sart, temiz, KOPUK } = g.CEKIRDEK.ARAC, X = g.KOY, Z = g.KOY_ZEKA, SZ = g.KOY_SOZ, EN = 15, AZ = 4, MAH = 2;
+  const { sart, temiz, KOPUK } = g.CEKIRDEK.ARAC, X = g.KOY, Z = g.KOY_ZEKA, SZ = g.KOY_SOZ, EN = 15, AZ = 4, MAH = 1; // günde bir yargılama: önce kim cinlikle suçlanıyor, sonra köyden kovulsun mu
   const SR = { n: { rol: 60, gece: 60, konus: 150, oyla: 60, savun: 40, karar: 30 }, h: { rol: 35, gece: 35, konus: 75, oyla: 35, savun: 25, karar: 20 }, y: {} };
   const rs = n => { const m = Math.floor(4294967296 / n) * n, a = new Uint32Array(1); do crypto.getRandomValues(a); while (a[0] >= m); return a[0] % n; };
   const metin = (s, n) => String(s == null ? '' : s).normalize('NFC').replace(/[\u0000-\u0009\u000b-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]/g, ' ').replace(/ +/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, n);
@@ -74,7 +74,7 @@
     }
     // Gölgeler gerçekten gidilen yollardan çıkar. iz: [yön, ev, fener]. Yön: c evinden çıkan, g eve giren, b kapıda bekleyen (Bekçi), m mezarlıkta gezen (Büyücü)
     // Şifacı, Jandarma, Bekçi ve kahveye çağrılan fenerle gider. Cinler, Avcı ve Büyücü feneri yakmaz; ama masumun da fenerini rüzgâr söndürebilir
-    // Bir gidişin yalnız bir ucu görünür. S.nd: gölgesi görünenin gerçek sebebi; köylüye sabah söylenir ki kendini anlatabilsin
+    // Bir gidişin yalnız bir ucu görünür. Dördüncü değer o gecelik kılık: rastgele dağılır, kişiyle ilgisi yoktur, yalnız gezenler birbirine karışmasın diyedir. S.nd: gölgesi görünenin gerçek sebebi; köylüye sabah söylenir ki kendini anlatabilsin
     function izler(S) {
       const { V, tut } = gidis(S), A = sagL(S).filter(n => n !== S.zn), L = [], top = S.K.length, var_ = e => L.some(q => q[1] === e), ek = (y, e, f, sb, k) => { if (e >= 0 && var_(e)) return 0; L.push([y, e, f]); if (sb) S.nd[k] = sb; return 1; }, FEN = ['sifaci', 'jandarma', 'bekci'];
       const buy = V.find(q => S.K[q[0]].rol === 'buyucu'), G = Z.kar(V.filter(q => q[0] !== q[1] && S.K[q[0]].rol !== 'buyucu')); V.forEach(q => { S.nd[q[0]] = 'is'; }); Object.keys(tut).forEach(h => { S.nd[h] = 'kahve'; }); if (buy) L.push(['m', -1, 0]);
@@ -82,7 +82,7 @@
       const T_ = Object.keys(tut).map(Number).filter(h => h !== S.zn); if (T_.length && n < say && Z.rnd() < .6) ek('c', T_[0], 1);
       // Suya, oduna, ahıra çıkan masumlar: gidişi olmayanlardan
       const B = Z.kar(A.filter(m => S.nd[m] === undefined && !var_(m))), m = (L.length > 1 ? 1 : 2) + (top > 8 && Z.rnd() < .5 ? 1 : 0); B.slice(0, Math.min(m, 5 - L.length)).forEach(e => ek('c', e, Z.rnd() < .62 ? 1 : 0, Z.sec(['su', 'ah', 'od']), e));
-      S.iz = Z.kar(L); S.kv = T_.length ? 1 : 0; S.iz.forEach(q => { if (q[0] === 'c') S.izL.push({ g: S.tur, y: 'c', e: q[1], f: q[2] }); });
+      const KL = Z.kar([0, 1, 2, 3, 4, 5]); S.iz = Z.kar(L).map((q, i) => [...q, KL[i % 6]]); S.kv = T_.length ? 1 : 0; S.iz.forEach(q => { if (q[0] === 'c') S.izL.push({ g: S.tur, y: 'c', e: q[1], f: q[2] }); });
     }
     function izBasla(r, T, simdi) { const S = T.S; izler(S); faz(r, T, 'iz', simdi, X.izS(S.iz, S.kv, carp(T)).top); }
     const SEB = { su: 'Gece çeşmeye indin', ah: 'Gece ahıra, hayvana bakmaya indin', od: 'Gece odun almaya çıktın' };
@@ -290,7 +290,7 @@
           if (t === 'muhur') { sart(ben.rol === 'muhtar' && !ben.mh, 'Mühür Muhtar’da'); sart(['konus', 'oyla'].includes(f), 'Mühür meydanda gösterilir'); ben.mh = 1; adimYaz(T, 'muhur', { n }); kayit(S, `Muhtar ${ben.ad} mührünü gösterdi`); if (f === 'oyla') oySay(r, T, simdi); return; }
           if (t === 'oy') { if (f !== 'oyla' || h.kn !== T.kn) return false; const s = h.s; sart(s === -1 || S.K[s] && S.K[s].sag && s !== n, 'Bir ev seç'); if (S.oy[n] === s) delete S.oy[n]; else { S.oy[n] = s; adimYaz(T, 'oy', { a: n, b: s }); } oySay(r, T, simdi); return; }
           if (t === 'sustum') { if (f !== 'savun') return false; sart(S.san === n, 'Savunmayı sanık bitirir'); faz(r, T, 'karar', simdi); return; }
-          if (t === 'karar') { if (f !== 'karar' || h.kn !== T.kn) return false; sart(n !== S.san, 'Kendi kararına oy veremezsin'); sart(h.s === 's' || h.s === 'z', 'Suçlu ya da suçsuz de'); S.kar[n] = h.s; herkes(r, T, simdi); return; }
+          if (t === 'karar') { if (f !== 'karar' || h.kn !== T.kn) return false; sart(n !== S.san, 'Kendi kararına oy veremezsin'); sart(h.s === 's' || h.s === 'z', 'Kovulsun ya da kalsın de'); S.kar[n] = h.s; herkes(r, T, simdi); return; }
           sart(0, 'Bilinmeyen işlem');
         }); const r = x.r, n = r.kisi.findIndex(q => q.h === k.h); return { ...(x.ayni ? gorunum(r, x.simdi) : x.G), benim: benim(r, n) };
       }

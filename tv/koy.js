@@ -61,10 +61,10 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
         r_karakon: 'O, Karakoncolostu. Üç harflilerin başı gitti.', r_cin: 'O, bizden değildi. Ayakları tersti.', r_korsak: 'O, Karakorşaktı. Kapınızı çalan sesin sahibi.', r_basan: 'O, Karabasandı. Göğsünüzdeki ağırlık kalktı.', r_deli: 'O, köyün Delisiydi. Kahkahası sokakta kaldı.', r_kanli: 'O, Kan Davalıydı. Davası yarım kaldı.', r_buyucu: 'O, Büyücüydü. Dolunayda toprağı eşeleyen oydu.', r_kacak: 'O, Kaçaktı. Kaçtığı şey onu buldu.',
         vasiyet: 'Yastığının altından vasiyeti çıktı.',
         konus1: 'Köy çınarın altında toplandı. Kim nerede gezdi, söylesin.', konus2: 'Konuşun. Susan da suçludur, çok konuşan da.', konus3: 'Bu çınar yüz yıldır dinler. Yalanı bilir.', konus4: 'Herkes burada. Ama herkes bizden değil.', konus5: 'Gece bir gölge gören varsa, şimdi söylesin.',
-        oyla1: 'Vakit geldi. Köyden kim gidecek?', oyla2: 'Bir isim söyleyin. Yanılırsanız vebali büyüktür.', oyla3: 'Parmağınızı uzatın. Köyden kim gidecek?',
+        oyla1: 'Vakit geldi. Aranızdaki üç harfli kim? Kimi suçluyorsunuz?', oyla2: 'Bir isim söyleyin. Suçlanan, köyün önüne çıkacak.', oyla3: 'Parmağınızı uzatın. Kim bizden değil?',
         savun1: 'Köy seni suçluyor. Ayağa kalk, kendini savun.', savun2: 'Son sözün varsa şimdi söyle. Köy dinliyor.', savundil: 'Ağzını açıyor, sesi çıkmıyor. Göğsüne Karabasan çökmüş.',
-        karar1: 'Karar sizin. Suçlu mu, suçsuz mu?', karar2: 'Vebali boynunuza. Suçlu mu, suçsuz mu?',
-        surul1: 'Karar verildi. Ormana gidecek, arkasına bakmayacak.', surul2: 'Köy onu istemedi. Ağaçların arası onu bekliyor.', beraat1: 'Köy onu bağışladı. Bu gece kapısını iyi kapatsın.', beraat2: 'Eller indi. Köyde kalıyor. Şimdilik.',
+        karar1: 'Savunmasını duydunuz. Köyden kovulsun mu, kalsın mı?', karar2: 'Vebali boynunuza. Kovulsun mu, kalsın mı?',
+        surul1: 'Karar verildi. Ormana gidecek, arkasına bakmayacak.', surul2: 'Köy onu istemedi. Ağaçların arası onu bekliyor.', beraat1: 'Köy onu kovmadı. Bu gece kapısını iyi kapatsın.', beraat2: 'Eller indi. Köyde kalıyor. Şimdilik.',
         muhur: 'Muhtar mührünü bastı. Artık sözü ağır, canı tehlikede.', kimse: 'Bugün kimse gönderilmedi. Onlar yine aranızda.', vakit: 'Vakit daralıyor.',
         deli: 'Deli güle güle gitti. İstediği de buydu.', k_koy: 'Gün ağardı. Üç harfliler çekildi. Karakoyak bu kışı da gördü.', k_cin: 'Son kandil de söndü. Karakoyak artık onların. Kapınızı çalarlarsa, açmayın.', k_buyucu: 'Mezarlıktan son duman yükseldi. Köyde bir tek Büyücü kaldı.', k_yok: 'Köyde nefes alan kalmadı. Çeşme kendi kendine akıyor.'
     };
@@ -75,10 +75,10 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
         sif_1: 'Gece biri ölümden döndü. Kim olduğunu söylemem, bende kalsın.', fal_1: 'Ölüler bana bir isim fısıldadı. {}, ondan uzak durun.', avc_1: 'Gece duyduğunuz tüfek benimdi. Vurduğum bizden değildi, içim rahat.', mu_1: 'Bu mühür yıllardır bende. Bugün söz benim.',
         ol_g1: '{}, köyün gözü kulağıydı. Bizi kör ettiler.', ol_s1: '{}, yaramızı sarardı. Artık bize kim bakacak?', ol_m1: '{}, köyün büyüğüydü. Sıra kimde, bilen yok.', ol_k1: '{}, kimseye zararı yoktu. Yazık oldu.', ol_k2: '{}, daha dün yanımda oturuyordu. İçim buz kesti.', ol_c1: '{}, meğer bizden değilmiş. Kim hakkından geldiyse eli dert görmesin.', ol_y1: '{}, kim olduğunu hiç anlatmamış. Bu köyde herkesin bir sırrı var.',
         ol_01: 'Bu gece kimse ölmedi. Ya Şifacı yetişti, ya kapılar açılmadı.', ol_02: 'Herkes yerinde. Ama gece dolaşanları hepimiz gördük.', ol_03: 'İlk gece kan dökülmedi. Ama dolaşanları hepimiz gördük.', ol_21: 'Bir gecede kaç cenaze birden. Bu köy böyle gün görmedi.',
-        dn_k1: 'Dün bir masumu ormana yolladık. {}, onu ilk sen suçladın.', dn_k2: '{}, dün suçlu dedin, masum çıktı. Bugün sana niye inanalım?', dn_k3: 'Dün yanıldık, vebali hepimizin. Bugün acele etmeyelim.', dn_c1: 'Dün doğru kişiyi yolladık. {}, sen ona suçsuz dedin. Neden?', dn_c2: 'Birinden kurtulduk. Ama yalnız değildi, gerisi aramızda.', dn_d1: 'Dün Deliye uyduk, güle oynaya gitti. Bugün aklımızı başımıza alalım.',
+        dn_k1: 'Dün bir masumu ormana yolladık. {}, onu ilk sen suçladın.', dn_k2: '{}, dün kovulsun dedin, masum çıktı. Bugün sana niye inanalım?', dn_k3: 'Dün yanıldık, vebali hepimizin. Bugün acele etmeyelim.', dn_c1: 'Dün doğru kişiyi yolladık. {}, sen ona kalsın dedin. Neden?', dn_c2: 'Birinden kurtulduk. Ama yalnız değildi, gerisi aramızda.', dn_d1: 'Dün Deliye uyduk, güle oynaya gitti. Bugün aklımızı başımıza alalım.',
         vs_s1: 'Vasiyeti hepimiz duyduk. {}, rahmetli senin adını yazmış.', vs_s2: 'Rahmetli görmeden yazmazdı. {}, buna ne diyeceksin?', vs_t1: '{}, rahmetli onun için temiz yazmış. Ona dokunmayalım.',
         iz_f1: '{}, gece evinden elinde fenerle biri çıktı. Nereye gidiyordun?', iz_f2: '{}, gece kapın açıldı, gördüm. Hayırdır?', iz_s1: '{}, gece evinden fenersiz biri çıktı. Karanlıkta yolunu kim bulur?', iz_s2: 'Fenersiz gezen bir şey saklıyordur. {}, o gölge senin kapından çıktı.', iz_g1: '{}, gece evine fenerli biri girdi. Kimdi o?', iz_g2: '{}, gece evine fenersiz biri girdi. Sana bir şey oldu mu?', iz_o1: '{}, ölmeden önce evine bir gölge girdi. Hepimiz gördük.', iz_b1: '{}, gece kapının önünde biri bekledi. Haberin var mı?', iz_m1: 'Dolunayda mezarlıkta biri geziyordu. Büyücü aramızda.', iz_k1: 'Kahvenin ışığı yanıyordu. Kahveci kimi oyaladı, söylesin.', iz_ev: '{}, gece evdeyim diye bağırdın. Peki evinden çıkan kimdi?', iz_cok: '{}, bu kaçıncı gece evinden çıkıyorsun?',
-        cv_su: 'Çeşmeye indim, evde su kalmamıştı.', cv_ah: 'Ahıra indim, hayvan huysuzlanmıştı.', cv_od: 'Odun almaya çıktım, ocak sönüyordu.', cv_ev: 'Ben evimden çıkmadım. Gözün seni yanıltmış.', cv_ka: 'Kahveye çağırdılar, oturdum, döndüm. Kahveci bilir.', cv_gi1: 'Kim girdi bilmiyorum. Uyuyordum, sabah eşikte çamur vardı.', cv_gi2: 'Kapım çalındı, açmadım. Sabaha kadar oturdum.', cv_gor: 'Gece evimdeydim, bir şey görmedim.', cv_isi: 'Gece işim vardı. Ne işi, onu sormayın, köyün iyiliği için.', cv_sak: 'Kim olduğumu söylersem gece kapımı çalarlar. Ama köyden yanayım.', cv_rol: 'Madem sordun, söyleyeyim.', cv_if1: 'İftira bu! Elinde ne var, onu söyle!', cv_if2: 'Beni suçlamak kolay. Delilin varsa göster.', cv_sen: 'Önce sen anlat. {}, gece sen neredeydin?', cv_son: 'Söyledim ya, bir daha sorma.', cv_oy: 'Dün yanıldım, saklamam. Hepimiz yanıldık.', cv_sz: 'Emin değildim, o yüzden suçsuz dedim.', cv_jy1: 'Yalan söylüyor! Gerçek Jandarma o değil!', cv_jy2: 'Asıl Jandarma benim! {}, sen kimsin?', cv_sus: 'Çok konuşan çok yanılır. Ben dinliyordum.', cv_bil: 'Daha emin değilim. Acele etmem.', cv_kim: 'Benim gözüm birinde. {}, ondan şüpheleniyorum.', cv_bas: 'Evdeydim dedim, çünkü korktum. Bir ara çıktım, doğru.',
+        cv_su: 'Çeşmeye indim, evde su kalmamıştı.', cv_ah: 'Ahıra indim, hayvan huysuzlanmıştı.', cv_od: 'Odun almaya çıktım, ocak sönüyordu.', cv_ev: 'Ben evimden çıkmadım. Gözün seni yanıltmış.', cv_ka: 'Kahveye çağırdılar, oturdum, döndüm. Kahveci bilir.', cv_gi1: 'Kim girdi bilmiyorum. Uyuyordum, sabah eşikte çamur vardı.', cv_gi2: 'Kapım çalındı, açmadım. Sabaha kadar oturdum.', cv_gor: 'Gece evimdeydim, bir şey görmedim.', cv_isi: 'Gece işim vardı. Ne işi, onu sormayın, köyün iyiliği için.', cv_sak: 'Kim olduğumu söylersem gece kapımı çalarlar. Ama köyden yanayım.', cv_rol: 'Madem sordun, söyleyeyim.', cv_if1: 'İftira bu! Elinde ne var, onu söyle!', cv_if2: 'Beni suçlamak kolay. Delilin varsa göster.', cv_sen: 'Önce sen anlat. {}, gece sen neredeydin?', cv_son: 'Söyledim ya, bir daha sorma.', cv_oy: 'Dün yanıldım, saklamam. Hepimiz yanıldık.', cv_sz: 'Emin değildim, o yüzden kalsın dedim.', cv_jy1: 'Yalan söylüyor! Gerçek Jandarma o değil!', cv_jy2: 'Asıl Jandarma benim! {}, sen kimsin?', cv_sus: 'Çok konuşan çok yanılır. Ben dinliyordum.', cv_bil: 'Daha emin değilim. Acele etmem.', cv_kim: 'Benim gözüm birinde. {}, ondan şüpheleniyorum.', cv_bas: 'Evdeydim dedim, çünkü korktum. Bir ara çıktım, doğru.',
         yr_i1: 'Aklıma yattı. Onun üstüne gitmeyelim.', yr_i2: 'Doğru söylüyor olabilir. Başkasına da bakalım.', yr_k1: 'Bu cevap bana yetmedi.', yr_k2: 'Hep aynı bahane. Ben inanmadım.', yr_j1: 'Jandarma söylüyorsa bildiği vardır. {}, sana yol göründü.', yr_j2: 'Her Jandarmayım diyene inanmam. Önce bir düşünelim.', yr_r1: 'İki kişi aynı işi sahiplenemez. Biri yalan söylüyor.', yr_r2: '{}, o dediğin bu köyde yok. Yalanını yakaladık.', yr_r3: 'Onu toprağa verdik, sen nereden çıktın? {}, yalan söylüyorsun.', yr_b1: 'O dediğin benim. {}, yalanını herkesin önünde yakaladım.', yr_s1: '{}, sana soruldu, niye susuyorsun?', yr_d1: '{}, ağzını açıyor, sesi çıkmıyor. Göğsüne Karabasan çökmüş.', yr_de: 'Onun dediğine bakmayın, aklı başında değil.',
         sp_s1: '{}, hiç sesin çıkmıyor. Bir şey mi saklıyorsun?', sp_o1: '{}, masumu sürerken senin de elin havadaydı. Unutmadım.', sp_z1: 'Elimde bir şey yok, içime doğuyor. {}, sana güvenemiyorum.', sp_z2: '{}, bu sabah yüzüme bakamadın.', sp_z3: '{}, gece lamban çok geç söndü.', sp_k1: 'Ben de ondan şüpheleniyorum. {}, seni bir daha dinleyelim.', sp_k2: '{}, o gölgeyi ben de gördüm.', sp_t1: 'Ben aynı fikirde değilim. {}, bana köyden yana geliyor.', sp_t2: 'Acele etmeyin. {}, suçlu olsa böyle konuşmazdı.', sp_y1: '{}, bir öyle bir böyle konuşuyorsun. Hangisine inanalım?',
         sr_1: '{}, sen hiç konuşmadın. Gece ne gördün?', sr_2: '{}, gece neredeydin?', sr_3: '{}, sen kimsin, açık konuş.', sr_4: '{}, sen kimden şüpheleniyorsun?',
@@ -215,12 +215,12 @@ var __values = (this && this.__values) || function(o) {
     }
     var sira = function (k, n) { return Array.from({ length: n }, function (x, i) { return A[k + (i + 1)]; }); }, NED = { cin: sira('cin', 6), buyu: sira('buyu', 3), avci: sira('avci', 2), aga: sira('aga', 2), kacti: sira('kacti', 1), surgun: sira('surgun', 3) };
     var HIZ = { y: 1.5, n: 1, h: .7 }, sah = function (c) { return Math.max(.88, c || 1); };
-    var izS = function (iz, kv, c) { var e = sah(c), L = [], t = (kv ? 7400 : 3700) * e; iz.forEach(function (q, i) { return L.push({ t: t + i * 4800 * e, s: 6200 * e, y: q[0], e: q[1], f: q[2] }); }); return { L: L, top: t + (Math.max(0, iz.length - 1) * 4800 + 7000) * e }; };
+    var izS = function (iz, kv, c) { var e = sah(c), L = [], t = (kv ? 7400 : 3700) * e; iz.forEach(function (q, i) { return L.push({ t: t + i * 4800 * e, s: 6200 * e, y: q[0], e: q[1], f: q[2], v: q[3] === undefined ? i % 6 : q[3] }); }); return { L: L, top: t + (Math.max(0, iz.length - 1) * 4800 + 7000) * e }; };
     var AC = 9800, VT = 14600, vasS = function (vs) { return vs ? Math.min(15000, 4200 + vs * 75) : 0; }, olS = function (o, e) { return (VT + 700 + vasS(o.vs)) * e; };
     var sabah = function (ol, c) { var e = sah(c), L = [{ t: 0, s: (ol.length ? 7600 : 8200) * e }]; var t = L[0].s; ol.forEach(function (o, i) { var s = olS(o, e); L.push({ t: t, s: s, i: i }); t += s; }); return { L: L, top: t, ac: AC * e, vt: VT * e }; };
     var SU = 5800, RO = SU + 6200, sonucS = function (s, c) { return (s.sur ? RO + 5000 + vasS(s.vs) + (s.deli ? 3800 : 0) : 7200) * sah(c); };
     var KAZ = { koy: ['Karakoyak kurtuldu', 'Üç harfliler çekildi. Karakoyak bu kışı da gördü.'], cin: ['Karakoyak artık onların', 'Ocaklar yine tütüyor. Ama ateşi yakan eller bizden değil.'], buyucu: ['Büyücü kazandı', 'Mezarlıktan son duman yükseldi. Köyde bir tek o kaldı.'], yok: ['Köyde kimse kalmadı', 'Evler boş, çeşme kendi kendine akıyor.'], yarim: ['Oyun yarıda kaldı', 'Kimin kim olduğu aşağıda.'] };
-    var FAZ = { rol: 'Kimsin?', gece: 'Gece', iz: 'Gölgeler', sabah: 'Sabah', konus: 'Meydan', oyla: 'Oylama', savun: 'Savunma', karar: 'Karar', sonuc: 'Köyün kararı' };
+    var FAZ = { rol: 'Kimsin?', gece: 'Gece', iz: 'Gölgeler', sabah: 'Sabah', konus: 'Meydan', oyla: 'Suçlama', savun: 'Savunma', karar: 'Köyden kovma', sonuc: 'Köyün kararı' };
     function anlat(v) {
         var e_1, _a;
         var L = [], S = v.S;
@@ -303,7 +303,7 @@ var __values = (this && this.__values) || function(o) {
 })(typeof globalThis !== 'undefined' ? globalThis : window);
 
 ;
-(function (g) { g.KOY_YER = { "ev": [{ "c": [548, 453], "t": [589, 619], "y": [360, 438, 387, 220], "k": [0, 0], "p": [[498, 516, 35, 32], [570, 511, 38, 23], [653, 500, 30, 30]], "g": [[597, 616], [660, 612], [716, 612], [765, 622]] }, { "c": [1338, 440], "t": [1301, 525], "y": [1247, 435, 204, 122], "k": [1054, 224], "p": [[1342, 485, 24, 16], [1289, 482, 10, 18], [1302, 482, 9, 18]], "g": [[1300, 503], [1340, 514], [1392, 512]] }, { "c": [647, 317], "t": [574, 406], "y": [532, 295, 237, 153], "k": [1014, 0], "p": [[678, 348, 11, 22], [637, 351, 11, 20], [654, 351, 10, 19]], "g": [[578, 424], [552, 418], [540, 388], [545, 362]] }, { "c": [1133, 887], "t": [1073, 1058], "y": [1085, 944, 295, 136], "k": [394, 224], "p": [[1144, 1045, 22, 20], [1304, 991, 15, 27], [1327, 994, 12, 20]], "g": [[1022, 985], [965, 962], [905, 950]] }, { "c": [1234, 334], "t": [1293, 406], "y": [1184, 316, 150, 123], "k": [900, 224], "p": [[1257, 364, 16, 14], [1210, 362, 12, 6], [1238, 363, 8, 9]], "g": [[1294, 408], [1304, 424], [1284, 448]] }, { "c": [365, 287], "t": [388, 388], "y": [278, 271, 186, 147], "k": [0, 224], "p": [[362, 323, 19, 18], [406, 322, 18, 17], [323, 323, 13, 17]], "g": [[385, 372], [425, 380], [470, 382]] }, { "c": [789, 417], "t": [753, 574], "y": [671, 417, 194, 217], "k": [816, 0], "p": [[767, 529, 15, 35], [801, 537, 17, 24], [762, 473, 14, 25]], "g": [[776, 580], [762, 598], [792, 634]] }, { "c": [1442, 350], "t": [1342, 417], "y": [1318, 329, 158, 122], "k": [0, 375], "p": [[1355, 374, 19, 12], [1416, 397, 21, 8], [1416, 374, 14, 12]], "g": [[1392, 402], [1432, 404], [1470, 400]] }, { "c": [455, 379], "t": [540, 447], "y": [341, 363, 203, 136], "k": [693, 224], "p": [[384, 420, 10, 22], [487, 411, 12, 18], [455, 413, 13, 16]], "g": [[388, 432], [430, 444], [505, 446]] }, { "c": [1498, 883], "t": [1401, 1066], "y": [1372, 992, 202, 88], "k": [765, 375], "p": [[1465, 1061, 48, 19], [1407, 1035, 9, 12]], "g": [[1392, 862], [1330, 850], [1262, 842]] }, { "c": [648, 257], "t": [641, 320], "y": [541, 245, 184, 110], "k": [442, 375], "p": [[614, 288, 10, 14], [631, 288, 9, 14], [672, 289, 8, 14]], "g": [[600, 312], [560, 322], [535, 345]] }, { "c": [1200, 368], "t": [1222, 440], "y": [1180, 360, 131, 103], "k": [630, 375], "p": [[1237, 400, 15, 13], [1217, 399, 7, 12], [1268, 397, 2, 13]], "g": [[1262, 432], [1278, 440], [1290, 452]] }, { "c": [991, 274], "t": [999, 335], "y": [909, 240, 140, 116], "k": [298, 375], "p": [[976, 299, 12, 11], [940, 269, 8, 9], [1002, 299, 6, 10]], "g": [[975, 338], [1010, 342], [1050, 344]] }, { "c": [729, 240], "t": [734, 270], "y": [680, 186, 132, 121], "k": [162, 375], "p": [[738, 250, 16, 9], [739, 230, 15, 8], [718, 230, 12, 10]], "g": [[740, 268], [775, 270], [812, 266]] }, { "c": [394, 259], "t": [417, 306], "y": [297, 199, 200, 143], "k": [190, 224], "p": [[416, 255, 20, 13], [392, 254, 13, 13], [445, 255, 13, 13]], "g": [[445, 300], [475, 306], [512, 318]] }], "kh": { "y": [480, 697, 421, 220], "k": [391, 0], "p": [[637, 796, 66, 37], [792, 771, 61, 34], [731, 796, 40, 38]] }, "ag": [[785, 318, 370, 347, 0, 0, 0.5], [1420, 452, 182, 203, 372, 0, 1.1], [1300, 686, 225, 200, 556, 0, 1.2], [1668, 214, 124, 346, 783, 0, 0.9], [1460, 212, 80, 192, 909, 0, 0.9], [140, 150, 156, 566, 0, 349, 0.35], [246, 250, 152, 440, 158, 349, 0.4]] }; })(typeof globalThis !== 'undefined' ? globalThis : window);
+(function (g) { g.KOY_YER = { "ev": [{ "c": [548, 453], "t": [589, 619], "y": [360, 438, 387, 220], "k": [352, 0], "p": [[498, 516, 35, 32], [570, 511, 38, 23], [653, 500, 30, 30]], "g": [[597, 616], [660, 612], [716, 612], [765, 622]] }, { "c": [1338, 440], "t": [1301, 525], "y": [1247, 435, 204, 122], "k": [864, 268], "p": [[1342, 485, 24, 16], [1289, 482, 10, 18], [1302, 482, 9, 18]], "g": [[1300, 503], [1340, 514], [1392, 512]] }, { "c": [647, 317], "t": [574, 406], "y": [532, 295, 237, 153], "k": [941, 0], "p": [[678, 348, 11, 22], [637, 351, 11, 20], [654, 351, 10, 19]], "g": [[578, 424], [552, 418], [540, 388], [545, 362]] }, { "c": [1133, 887], "t": [1073, 1058], "y": [1085, 944, 295, 136], "k": [204, 268], "p": [[1144, 1045, 22, 20], [1304, 991, 15, 27], [1327, 994, 12, 20]], "g": [[1022, 985], [965, 962], [905, 950]] }, { "c": [1234, 334], "t": [1293, 406], "y": [1184, 316, 150, 123], "k": [710, 268], "p": [[1257, 364, 16, 14], [1210, 362, 12, 6], [1238, 363, 8, 9]], "g": [[1294, 408], [1304, 424], [1284, 448]] }, { "c": [365, 287], "t": [388, 388], "y": [278, 271, 186, 147], "k": [1182, 0], "p": [[362, 323, 19, 18], [406, 322, 18, 17], [323, 323, 13, 17]], "g": [[385, 372], [425, 380], [470, 382]] }, { "c": [789, 417], "t": [753, 574], "y": [671, 417, 194, 217], "k": [743, 0], "p": [[767, 529, 15, 35], [801, 537, 17, 24], [762, 473, 14, 25]], "g": [[776, 580], [762, 598], [792, 634]] }, { "c": [1442, 350], "t": [1342, 417], "y": [1318, 329, 158, 122], "k": [1072, 268], "p": [[1355, 374, 19, 12], [1416, 397, 21, 8], [1416, 374, 14, 12]], "g": [[1392, 402], [1432, 404], [1470, 400]] }, { "c": [455, 379], "t": [540, 447], "y": [341, 363, 203, 136], "k": [503, 268], "p": [[384, 420, 10, 22], [487, 411, 12, 18], [455, 413, 13, 16]], "g": [[388, 432], [430, 444], [505, 446]] }, { "c": [1498, 883], "t": [1401, 1066], "y": [1372, 992, 202, 88], "k": [467, 415], "p": [[1465, 1061, 48, 19], [1407, 1035, 9, 12]], "g": [[1392, 862], [1330, 850], [1262, 842]] }, { "c": [648, 257], "t": [641, 320], "y": [541, 245, 184, 110], "k": [144, 415], "p": [[614, 288, 10, 14], [631, 288, 9, 14], [672, 289, 8, 14]], "g": [[600, 312], [560, 322], [535, 345]] }, { "c": [1200, 368], "t": [1222, 440], "y": [1180, 360, 131, 103], "k": [332, 415], "p": [[1237, 400, 15, 13], [1217, 399, 7, 12], [1268, 397, 2, 13]], "g": [[1262, 432], [1278, 440], [1290, 452]] }, { "c": [991, 274], "t": [999, 335], "y": [909, 240, 140, 116], "k": [0, 415], "p": [[976, 299, 12, 11], [940, 269, 8, 9], [1002, 299, 6, 10]], "g": [[975, 338], [1010, 342], [1050, 344]] }, { "c": [729, 240], "t": [734, 270], "y": [680, 186, 132, 121], "k": [1234, 268], "p": [[738, 250, 16, 9], [739, 230, 15, 8], [718, 230, 12, 10]], "g": [[740, 268], [775, 270], [812, 266]] }, { "c": [394, 259], "t": [417, 306], "y": [297, 199, 200, 143], "k": [0, 268], "p": [[416, 255, 20, 13], [392, 254, 13, 13], [445, 255, 13, 13]], "g": [[445, 300], [475, 306], [512, 318]] }], "kh": { "y": [573, 704, 348, 264], "k": [0, 0], "p": [[638, 772, 66, 68], [793, 762, 59, 42], [730, 783, 36, 66]], "pg": [[[638, 782], [704, 772], [704, 826], [639, 840]], [[793, 778], [851, 762], [852, 792], [794, 804]], [[730, 790], [765, 783], [766, 842], [730, 848]]] }, "ag": [[785, 318, 370, 347, 0, 0, 0.5], [1420, 452, 182, 203, 372, 0, 1.1], [1300, 686, 225, 200, 556, 0, 1.2], [1668, 214, 124, 346, 783, 0, 0.9], [1460, 212, 80, 192, 909, 0, 0.9], [140, 150, 156, 566, 0, 349, 0.35], [246, 250, 152, 440, 158, 349, 0.4]] }; })(typeof globalThis !== 'undefined' ? globalThis : window);
 
 ;
 var __assign = (this && this.__assign) || function () {
@@ -319,8 +319,12 @@ var __assign = (this && this.__assign) || function () {
 };
 (function (g) {
     'use strict';
-    var W = 1920, H = 1080, Y = g.KOY_YER.ev, KH = g.KOY_YER.kh, AG = g.KOY_YER.ag, AD = ['kangal', 'tavuk', 'horoz', 'sarman', 'koyun', 'esek', 'inek', 'kaz', 'kurt', 'tilki', 'karakedi', 'kirpi', 'baykus', 'karga', 'leylek'], IN = ['adam', 'adam2', 'kadin', 'dede', 'aba', 'fener'], HC = 112;
-    var HY = { kangal: [2.1, 1.35, 11], tavuk: [.72, 1.9, 12], horoz: [1, 1.8, 11], sarman: [1.15, 1.6, 12], koyun: [1.5, 1.4, 9], esek: [2.2, 1.3, 9], inek: [2.6, 1.3, 7], kaz: [1.05, 1.6, 10], kurt: [2.1, 1.5, 9], tilki: [1.75, 1.5, 13], karakedi: [1.15, 1.7, 11], kirpi: [.56, 2, 10], baykus: [1.5, 1.6, 14], karga: [1.15, 1.5, 16], leylek: [2, 1.6, 9], adam: [2, 1.15, 9], adam2: [2, 1.15, 9], kadin: [2, 1.12, 9], dede: [2, 1.12, 6], aba: [2, 1.15, 8], fener: [2, 1.15, 8] };
+    var W = 1920, H = 1080, Y = g.KOY_YER.ev, KH = g.KOY_YER.kh, AG = g.KOY_YER.ag, AD = ['kangal', 'tavuk', 'horoz', 'sarman', 'koyun', 'esek', 'inek', 'kaz', 'kurt', 'tilki', 'karakedi', 'kirpi', 'baykus', 'karga', 'leylek'], IN = ['adam', 'adam2', 'kadin', 'dede', 'k0', 'k1', 'k2', 'k3', 'k4', 'k5', 'f0', 'f1', 'f2', 'f3', 'f4', 'f5'], HC = 112;
+    var HY = { tavuk: [.72, 1.3, 12], horoz: [1, 1.3, 11], koyun: [1.5, 1.2, 9], esek: [2.2, 1.2, 9], inek: [2.6, 1.2, 7], kaz: [1.05, 1.25, 10], kirpi: [.56, 1.35, 10], baykus: [1.5, 1.2, 14], karga: [1.15, 1.25, 16], leylek: [2, 1.3, 9], adam: [2, 1.15, 9], adam2: [2, 1.15, 9], kadin: [2, 1.12, 9], dede: [2, 1.12, 6] };
+    for (var v = 0; v < 6; v++)
+        HY['k' + v] = HY['f' + v] = [2, 1.15, 8];
+    var H2 = { kurt: { r: 0, en: 2.12, b: 1.15, ad: .98, v: 1.25, ulu: 1 }, tilki: { r: 4, en: 1.19, b: 1.25, ad: .587, v: 1.05 }, karakedi: { r: 7, en: .672, b: 1.4, ad: .276, v: .62 }, sarman: { r: 10, en: .672, b: 1.4, ad: .276, v: .55 }, kangal: { r: 13, en: 2.27, b: 1.1, ad: .9, v: .95 } };
+    var FN = [[.42, .9], [.44, .8], [.4, .76], [.42, .83], [.52, .66], [.5, .85]];
     var YOL = { meydan: [[905, 728], [1010, 745], [1090, 772], [1086, 850], [1020, 905], [900, 938], [760, 968]], onu: [[1180, 716], [1130, 736], [1060, 742], [960, 724], [884, 694]], toprak: [[90, 1078], [420, 1032], [640, 992], [860, 938], [1010, 902]], kopru: [[1935, 724], [1760, 707], [1640, 691], [1480, 663], [1400, 684], [1345, 700]], mezar: [[20, 872], [180, 862], [330, 884], [430, 930]], duvar: [[178, 1000], [300, 966], [430, 940], [560, 905], [648, 876]], cati: [[678, 622], [780, 657], [886, 694]], tarla: [[1930, 792], [1800, 776], [1692, 770]], tarla2: [[1930, 866], [1830, 858], [1760, 842]], cesme: [[820, 640], [900, 700], [1010, 740], [1110, 775], [1140, 790]], kahve: [[1390, 690], [1250, 715], [1120, 745], [1040, 800], [990, 850]], cami: [[790, 660], [900, 690], [1030, 690], [1110, 672]] };
     var GUNDUZ = [['kangal', 'meydan', 34], ['dede', 'kahve', 16, 60], ['horoz', 'toprak', 17], ['kadin', 'cesme', 24], ['tavuk', 'toprak', 14, 60], ['koyun', 'kopru', 19], ['adam', 'kopru', 26, 260], ['tavuk', 'toprak', 15, 100], ['tavuk', 'onu', 12, 190], ['sarman', 'duvar', 22], ['koyun', 'kopru', 19, 48], ['koyun', 'kopru', 18, 92], ['adam2', 'toprak', 25, 420], ['esek', 'kopru', 22, 190], ['inek', 'tarla', 10], ['koyun', 'tarla2', 9, 60], ['kaz', 'onu', 15], ['kaz', 'onu', 15, 40], ['kaz', 'onu', 15, 76], ['sarman', 'cati', 15, 30], ['dede', 'cami', 14, 120]];
     var GECE = [['kurt', 'toprak', 30], ['kurt', 'toprak', 27, 130], ['tilki', 'mezar', 34], ['karakedi', 'cati', 20], ['karakedi', 'duvar', 24, 70], ['kirpi', 'onu', 9], ['kirpi', 'meydan', 8, 260], ['tilki', 'kopru', 36, 90], ['kurt', 'tarla', 22, 60]];
@@ -333,11 +337,11 @@ var __assign = (this && this.__assign) || function () {
         kutu.innerHTML = '<div class="kyD"><img class="kyS" alt=""><canvas class="kyG"></canvas><div class="kyT gz_"></div><div class="kyT gc_"></div><div class="kyM"></div><div class="kyB"></div><div class="kyI i1"></div><div class="kyI i2"></div><canvas class="kyH"></canvas><div class="kyE"></div></div>';
         var D = kutu.firstChild, bul = function (s) { return D.querySelector(s); }, gc = bul('.kyG'), hc = bul('.kyH'), et = bul('.kyE'), gx = gc.getContext('2d'), hx = hc.getContext('2d');
         var en = 0, ol = 1, acik = true, R = {}, hazir = 0, durum = null, rf = 0, son = 0, mode = null, L = [], kirli = [], yar = [], kus = null, krg = -1, krgT = 0, kam = { x: .5, y: .5, z: 1 }, dur = false, az = o.hafif ? 1 : 0, yuk = 0, yukN = 0, sesT = 4, izl = null, per = [], perT = 2, yap = [], DM = [];
-        var res = { gece: 'gece.webp', isik: 'isik.webp', ay: 'ay.webp', hay: 'hayvan.webp', ins: 'insan.webp' }, tum = Object.keys(res);
+        var res = { gece: 'gece.webp', isik: 'isik.webp', ay: 'ay.webp', hay: 'hayvan.webp', hay2: 'hayvan2.webp', ins: 'insan.webp' }, tum = Object.keys(res);
         bul('.kyS').src = kok + 'sabah.webp' + V;
         for (var k in { i1: 1, i2: 1 })
             bul('.' + k).style.backgroundImage = 'url(' + kok + 'sis.webp' + V + ')';
-        tum.forEach(function (k) { var r = new Image(); r.onload = function () { R[k] = k === 'hay' ? boya(r) : k === 'ins' ? boyaI(r) : r; if (++hazir === tum.length) {
+        tum.forEach(function (k) { var r = new Image(); r.onload = function () { R[k] = k === 'hay' ? boya(r) : k === 'ins' ? boyaI(r) : k === 'hay2' ? boya2(r) : r; if (++hazir === tum.length) {
             gece();
             if (o.hazir)
                 o.hazir();
@@ -346,9 +350,38 @@ var __assign = (this && this.__assign) || function () {
             return; AG.forEach(function (a, i) { var c = document.createElement('canvas'); c.width = a[2]; c.height = a[3]; c.getContext('2d').drawImage(r, a[4], a[5], a[2], a[3], 0, 0, a[2], a[3]); c.style.cssText = 'left:' + a[0] / W * 100 + '%;top:' + a[1] / H * 100 + '%;width:' + a[2] / W * 100 + '%;height:' + a[3] / H * 100 + '%'; c.className = 'kyY' + (a[6] > .8 ? 2 : 1) + ' d' + i % 3; k.appendChild(c); }); }; r.src = kok + q[1] + V; });
         var ND = (function () { var y = function (r, d) { var c = document.createElement('canvas'); c.width = c.height = 64; var x = c.getContext('2d'), q = x.createRadialGradient(32, 32, 0, 32, 32, 32); d.forEach(function (e) { return q.addColorStop(e[0], 'rgba(' + r + ',' + e[1] + ')'); }); x.fillStyle = q; x.fillRect(0, 0, 64, 64); return c; }; return { g: y('208,210,212', [[0, .8], [.5, .4], [1, 0]]), n: y('150,166,194', [[0, .6], [.5, .28], [1, 0]]), s: y('214,228,244', [[0, 1], [.35, .5], [1, 0]]), i: y('255,160,64', [[0, .85], [.25, .34], [1, 0]]), k: y('255,196,110', [[0, 1], [.4, .6], [1, 0]]) }; })();
         function boya(r) { var c = document.createElement('canvas'); c.width = r.width; c.height = r.height; var x = c.getContext('2d'); x.drawImage(r, 0, 0); x.globalCompositeOperation = 'source-atop'; AD.forEach(function (a, i) { var n = ['kurt', 'tilki', 'karakedi', 'kirpi', 'baykus'].indexOf(a) >= 0; x.fillStyle = n ? a === 'tilki' ? 'rgba(14,18,30,.46)' : 'rgba(6,11,22,.14)' : 'rgba(74,77,80,.5)'; x.fillRect(0, i * HC, c.width, HC); }); return c; }
+        function boya2(r) { var c = document.createElement('canvas'); c.width = r.width; c.height = r.height; var x = c.getContext('2d'); x.drawImage(r, 0, 0); x.globalCompositeOperation = 'source-atop'; for (var a in H2) {
+            var q = H2[a];
+            x.fillStyle = a === 'tilki' ? 'rgba(12,16,28,.34)' : a === 'kurt' ? 'rgba(8,12,22,.36)' : a === 'karakedi' ? 'rgba(6,11,22,.08)' : 'rgba(74,77,80,.34)';
+            x.fillRect(0, q.r * HC, c.width, (q.ulu ? 4 : 3) * HC);
+        } return c; }
         function boyaI(r) { var c = document.createElement('canvas'); c.width = r.width; c.height = r.height; var x = c.getContext('2d'); x.drawImage(r, 0, 0); x.globalCompositeOperation = 'source-atop'; x.fillStyle = 'rgba(62,64,66,.42)'; x.fillRect(0, 0, c.width, HC * 4); return c; }
+        var yk = 1;
+        var olcu = function () { D.style.width = en * yk + 'px'; D.style.height = en * yk * H / W + 'px'; };
+        function tuval() { var c = Math.min(o.ek || 1, 1.6), q = Math.min(W, Math.round(en * c * Math.min(yk, 2.4))); if (gc.width === q)
+            return; [gc, hc].forEach(function (t) { t.width = q; t.height = Math.round(q * H / W); }); kirli = []; gece(); }
         function boyut(w) { if (w)
-            o.en = w; en = o.en; ol = en / W; D.style.width = en + 'px'; D.style.height = en * H / W + 'px'; var c = Math.min(o.ek || 1, 1.6), q = Math.min(W, Math.round(en * c)); [gc, hc].forEach(function (t) { t.width = q; t.height = Math.round(q * H / W); }); gece(); kamera(); }
+            o.en = w; en = o.en; ol = en / W; olcu(); tuval(); kamera(); }
+        function yakin(z, px, py, bit) { z = Math.max(1, Math.min(4, z)); var a = px === undefined ? kutu.clientWidth / 2 : px, b = py === undefined ? kutu.clientHeight / 2 : py, x = (kutu.scrollLeft + a) / yk, y = (kutu.scrollTop + b) / yk; yk = z; olcu(); kutu.scrollLeft = x * yk - a; kutu.scrollTop = y * yk - b; if (bit !== 0)
+            tuval(); return yk; }
+        if (o.kaydir) {
+            var t0_1 = null;
+            var ara_1 = function (e) { var a = e.touches[0], b = e.touches[1], k = kutu.getBoundingClientRect(); return [Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), (a.clientX + b.clientX) / 2 - k.left, (a.clientY + b.clientY) / 2 - k.top]; };
+            kutu.ontouchstart = function (e) { if (e.touches.length === 2) {
+                var q = ara_1(e);
+                t0_1 = { d: q[0], z: yk, x: q[1], y: q[2] };
+            } };
+            kutu.addEventListener('touchmove', function (e) { if (!t0_1 || e.touches.length !== 2)
+                return; e.preventDefault(); var q = ara_1(e); kutu.scrollLeft -= q[1] - t0_1.x; kutu.scrollTop -= q[2] - t0_1.y; t0_1.x = q[1]; t0_1.y = q[2]; yakin(t0_1.z * q[0] / t0_1.d, q[1], q[2], 0); }, { passive: false });
+            kutu.ontouchend = kutu.ontouchcancel = function (e) { if (t0_1 && e.touches.length < 2) {
+                t0_1 = null;
+                tuval();
+                if (o.yakinlik)
+                    o.yakinlik(yk);
+            } };
+            kutu.ondblclick = function (e) { var k = kutu.getBoundingClientRect(); yakin(yk > 1.5 ? 1 : 2.3, e.clientX - k.left, e.clientY - k.top); if (o.yakinlik)
+                o.yakinlik(yk); };
+        }
         var ayTuval = (function () { var c = null, kk = ''; return function (dolu) { var a = dolu ? 'd' : 'h'; if (c && kk === a)
             return c; kk = a; c = document.createElement('canvas'); c.width = c.height = 276; var x = c.getContext('2d'); if (dolu)
             x.drawImage(R.ay, 0, 0);
@@ -399,7 +432,7 @@ var __assign = (this && this.__assign) || function () {
         function duman0() { DM = []; durum.isik.forEach(function (v, i) { if (v && Y[i])
             for (var k = 0, n = az ? 4 : 9; k < n; k++)
                 DM.push({ i: i, u: k / n + rst() * .1, h: .11 + rst() * .04, s: rst() * 7 }); }); }
-        function suru() { L = (mode === 'g' ? GECE : GUNDUZ).filter(function (q, i) { return !o.hafif || i % 2 === 0 || i < 6; }).map(function (q, i) { var P = YOL[q[1]], u = boyl(P); return { a: q[0], P: P, top: u, u: Math.min(u, (q[3] !== undefined ? q[3] * 1 : 0) + (i * 37) % 23), h: q[2], yon: 1, bek: 0, f: i, x: 0, y: 0 }; }); yar = []; if (mode === 'g')
+        function suru() { L = (mode === 'g' ? GECE : GUNDUZ).filter(function (q, i) { return !o.hafif || i % 2 === 0 || i < 6; }).map(function (q, i) { var P = YOL[q[1]], u = boyl(P); return { a: q[0], P: P, top: u, u: Math.min(u, (q[3] !== undefined ? q[3] * 1 : 0) + (i * 37) % 23), h: q[2], yon: 1, bek: 0, f: i * 3, x: 0, y: 0, v: 0, d: 'yur', z: 2 + rst() * 7 }; }); yar = []; if (mode === 'g')
             for (var i = 0; i < (o.hafif ? 4 : 7); i++)
                 yar.push({ x: 1120 + rst() * 300, y: 180 + rst() * 160, a: rst() * 7, r: 60 + rst() * 190, h: .5 + rst() * .6, e: .35 + rst() * .3, b: 15 + rst() * 16 }); kus = null; per = []; yap = []; if (mode !== 'g')
             for (var i = 0; i < (az ? 5 : 11); i++)
@@ -415,18 +448,108 @@ var __assign = (this && this.__assign) || function () {
             u -= d;
         } return [0, 0, 1]; }
         function ciz(a, k, x, y, s, ters, gl, sf) { var ins = IN.indexOf(a), i = ins >= 0 ? ins : AD.indexOf(a), q = HY[a], w = q[0] * q[1] * s * .88, h = w; if (sf !== undefined)
-            hx.globalAlpha = sf; if (gl) {
-            hx.fillStyle = 'rgba(0,0,0,' + gl + ')';
-            hx.beginPath();
-            hx.ellipse(x, y, w * (ins >= 0 ? .2 : .36), w * .075, 0, 0, 7);
-            hx.fill();
-        } hx.save(); hx.translate(x, y); if (ters)
-            hx.scale(-1, 1); hx.drawImage(ins >= 0 ? R.ins : R.hay, k * HC, i * HC, HC, HC, -w / 2, -h * .955, w, h); hx.restore(); hx.globalAlpha = 1; kirli.push([x - w * .6, y - h * 1.05, w * 1.2, h * 1.2]); }
+            hx.globalAlpha = sf; if (gl)
+            golgeY(x, y, w * (ins >= 0 ? .2 : .36), gl); hx.save(); hx.translate(x, y); if (ters)
+            hx.scale(-1, 1); hx.drawImage(ins >= 0 ? R.ins : R.hay, k * HC, i * HC, HC, HC, -w / 2, -h * (ins >= 0 ? .915 : .955), w, h); hx.restore(); hx.globalAlpha = 1; kirli.push([x - w * .6, y - h * 1.05, w * 1.2, h * 1.2]); }
+        var golgeY = function (x, y, r, gl) { hx.fillStyle = 'rgba(0,0,0,' + gl * .55 + ')'; [1, .68].forEach(function (k) { hx.beginPath(); hx.ellipse(x, y, r * k, r * .2 * k, 0, 0, 7); hx.fill(); }); };
+        function ciz2(a, kr, x, y, s, ters, gl) { var q = H2[a], w = q.en * q.b * s, h = w * .7; golgeY(x, y, w * .3, gl); hx.save(); hx.translate(x, y); if (ters)
+            hx.scale(-1, 1); hx.drawImage(R.hay2, kr % 8 * 160, (q.r + Math.floor(kr / 8)) * HC, 160, HC, -w / 2, -h * .95, w, h); hx.restore(); kirli.push([x - w * .6, y - h * 1.02, w * 1.2, h * 1.15]); }
+        function hayvan(q, dt, mp) {
+            var h = H2[q.a];
+            q.z -= dt;
+            if (q.d === 'yur') {
+                q.v += (1 - q.v) * Math.min(1, dt * 1.8);
+                if (q.z <= 0)
+                    q.d = 'yavas';
+            }
+            else if (q.d === 'yavas') {
+                q.v += (.3 - q.v) * Math.min(1, dt * 3);
+                if (q.v < .42 && q.f % 8 < 1.2) {
+                    q.v = 0;
+                    q.d = h.ulu && rst() < .22 ? 'ulu' : rst() < .6 ? 'kokla' : 'dur';
+                    q.t = 0;
+                    q.s = q.d === 'dur' ? 1.2 + rst() * 2.5 : q.d === 'ulu' ? 4.2 : 2.6 + rst() * 3;
+                    if (q.d === 'ulu' && o.ses)
+                        setTimeout(function () { return acik && duy('kurt', q.x, q.y); }, 700);
+                }
+            }
+            else {
+                q.t += dt;
+                if (q.t >= q.s) {
+                    if (q.don) {
+                        q.yon = -q.yon;
+                        q.don = 0;
+                    }
+                    q.d = 'yur';
+                    q.z = 4 + rst() * 9;
+                    q.f = 0;
+                }
+            }
+            if (q.v > 0) {
+                var yol = h.v * q.v * dt;
+                q.u += yol * mp * h.b * q.yon;
+                q.f += yol / h.ad * 16;
+                var ucta = q.yon > 0 ? q.u > q.top - 12 : q.u < 12;
+                if (ucta && !q.don) {
+                    q.don = 1;
+                    q.z = 0;
+                }
+                q.u = Math.max(0, Math.min(q.top, q.u));
+            }
+            if (q.d === 'yur' || q.d === 'yavas')
+                return Math.floor(q.f) % 16;
+            if (q.d === 'dur')
+                return 16 + (q.t > .4 && q.t < q.s - .4 ? 1 : 0);
+            var g_ = .9, e = Math.min(1, q.t / g_, (q.s - q.t) / g_), k = Math.max(0, Math.min(7, Math.round(e * 7)));
+            return (q.d === 'ulu' ? 24 : 16) + (k === 7 && q.d === 'kokla' && Math.floor(q.t * 2.6) % 2 ? 6 : k);
+        }
         var lek = function (r, x, y, w, h, a) { hx.globalAlpha = a; hx.drawImage(r, x - w / 2, y - h / 2, w, h); hx.globalAlpha = 1; kirli.push([x - w / 2, y - h / 2, w, h]); };
         function yarasa(b, t) { var k = Math.sin(t * 17 + b.a * 3) * .75, x = b.x + Math.cos(b.a) * b.r, y = b.y + Math.sin(b.a * 1.7) * b.r * .35, s = b.b / 20; hx.fillStyle = '#05070C'; hx.beginPath(); hx.moveTo(x, y - 3 * s); [1, -1].forEach(function (q) { hx.moveTo(x, y - 3 * s); hx.quadraticCurveTo(x + q * 8 * s, y - (6 + 14 * k) * s, x + q * 20 * s, y - 16 * k * s); hx.quadraticCurveTo(x + q * 12 * s, y + (1 - 4 * k) * s, x + q * 9 * s, y + (5 - 5 * k) * s); hx.quadraticCurveTo(x + q * 5 * s, y + 1 * s, x, y + 6 * s); hx.closePath(); }); hx.fill(); kirli.push([x - 24 * s, y - 24 * s, 48 * s, 48 * s]); }
         var duy = function (a, x, y, gc_) { var q = SES[a]; if (o.ses && q)
             o.ses(q[0] + (1 + Math.floor(rst() * q[1])), Math.max(-.85, Math.min(.85, x / W * 2 - 1)), q[2] * (gc_ || Math.min(1, .45 + mpx(y) / 50))); };
         function golge(x, y, h, e) { hx.beginPath(); hx.ellipse(x, y - h * .74, h * .13, h * .165, 0, 0, 7); hx.fill(); hx.beginPath(); hx.moveTo(x - h * .3 - e, y + h * .1); hx.quadraticCurveTo(x - h * .31, y - h * .5, x, y - h * .58); hx.quadraticCurveTo(x + h * .31, y - h * .5, x + h * .3 + e, y + h * .1); hx.closePath(); hx.fill(); }
+        function oturan(x, y, h, yon, bas, kol) {
+            hx.save();
+            hx.translate(x, y);
+            hx.scale(yon * h, h);
+            hx.beginPath();
+            hx.moveTo(-.34, .1);
+            hx.quadraticCurveTo(-.38, -.32, -.2, -.47);
+            hx.quadraticCurveTo(-.1, -.53, -.07, -.58);
+            hx.quadraticCurveTo(-.16, -.66, -.13, -.79);
+            hx.quadraticCurveTo(-.06, -.9, .05, -.86);
+            hx.quadraticCurveTo(.11, -.82, .11, -.75);
+            hx.lineTo(.155, -.695);
+            hx.lineTo(.11, -.675);
+            hx.lineTo(.11, -.61);
+            hx.quadraticCurveTo(.08, -.57, .02, -.565);
+            hx.quadraticCurveTo(.1, -.5, .13, -.38);
+            hx.lineTo(.34, -.24 - kol);
+            hx.lineTo(.44, -.25 - kol * 1.3);
+            hx.lineTo(.44, -.19 - kol);
+            hx.lineTo(.18, -.13);
+            hx.quadraticCurveTo(.2, 0, .24, .1);
+            hx.closePath();
+            hx.fill();
+            hx.beginPath();
+            if (bas) {
+                hx.moveTo(-.15, -.77);
+                hx.quadraticCurveTo(-.15, -.95, .02, -.93);
+                hx.quadraticCurveTo(.12, -.9, .12, -.81);
+                hx.lineTo(.22, -.775);
+                hx.lineTo(.1, -.765);
+            }
+            else {
+                hx.moveTo(-.1, -.5);
+                hx.quadraticCurveTo(-.22, -.62, -.16, -.82);
+                hx.quadraticCurveTo(-.05, -.96, .07, -.87);
+                hx.lineTo(.05, -.78);
+                hx.lineTo(0, -.55);
+            }
+            hx.closePath();
+            hx.fill();
+            hx.restore();
+        }
         function gecePerde(dt, t) {
             var I = durum.isik, C = [];
             I.forEach(function (v, i) { if (v && Y[i])
@@ -435,7 +558,7 @@ var __assign = (this && this.__assign) || function () {
                 return; var p = Y[i].p[0], k = Math.sin(t * (2.3 + i * .31) + i) * Math.sin(t * (5.1 + i * .17)) + Math.sin(t * 13 + i * 2) * .25; if (k > .12)
                 lek(ND.i, p[0] + p[2] / 2, p[1] + p[3] / 2, p[2] * 3.4, p[3] * 3, Math.min(.34, k * .4));
             else if (k < -.35) {
-                hx.fillStyle = 'rgba(20,10,4,' + Math.min(.42, -k * .4) + ')';
+                hx.fillStyle = 'rgba(20,10,4,' + Math.min(.26, -k * .26) + ')';
                 hx.fillRect(p[0], p[1], p[2], p[3]);
                 kirli.push(p);
             } });
@@ -454,34 +577,34 @@ var __assign = (this && this.__assign) || function () {
                     var p = KH.p[0];
                     hx.save();
                     hx.beginPath();
-                    hx.rect(p[0], p[1], p[2], p[3]);
+                    KH.pg[0].forEach(function (n, i) { return i ? hx.lineTo(n[0], n[1]) : hx.moveTo(n[0], n[1]); });
                     hx.clip();
                     hx.fillStyle = 'rgba(10,5,2,.86)';
                     var n = Math.sin(t * .9) * 1.6, m = Math.max(0, Math.sin(t * .55)) * 3;
-                    golge(p[0] + p[2] * .24 + n, p[1] + p[3] * 1.02, p[3] * .98, 0);
-                    golge(p[0] + p[2] * .76 - m, p[1] + p[3] * 1.04, p[3] * .96, 0);
-                    hx.fillRect(p[0] + p[2] * .42, p[1] + p[3] * .78, p[2] * .16, p[3] * .3);
+                    var hb = p[3] * .74;
+                    oturan(p[0] + p[2] * .2 + n * .5, p[1] + p[3] * .99, hb, 1, 1, Math.max(0, Math.sin(t * .7)) * .12);
+                    oturan(p[0] + p[2] * .82 - m * .5, p[1] + p[3] * .9, hb, -1, 0, Math.max(0, Math.sin(t * .7 + 2.4)) * .12);
                     hx.restore();
                     kirli.push([p[0] - 1, p[1] - 1, p[2] + 2, p[3] + 2]);
                 }
             }
         }
         function iz(l, gec) { izl = l ? { l: l.map(function (q) { return (__assign({}, q)); }), t0: Date.now() - gec } : null; basla(); }
-        function yuru(x, y, m, ters, f, z, sf) { var k = Math.floor(z / 120) % 8; if (f) {
-            var fx = x + (ters ? -1 : 1) * m * .42, fy = y - m * .85;
+        function yuru(x, y, m, ters, f, z, sf, v) { var k = Math.floor(z / 120) % 8, n = FN[v]; if (f) {
+            var fx = x + (ters ? -1 : 1) * m * n[0], fy = y - m * n[1];
             lek(ND.i, fx, fy, m * 5.2, m * 4.4, sf * (.5 + .12 * Math.sin(z / 90)));
-            ciz('fener', k, x, y, m, ters, .3 * sf, sf);
+            ciz('f' + v, k, x, y, m, ters, .5 * sf, sf);
             lek(ND.k, fx, fy, m * .7, m * .7, sf);
         }
         else {
             lek(ND.s, x, y - m * .8, m * 4, m * 3.6, sf * .34);
-            ciz('aba', k, x, y, m, ters, .45 * sf, sf);
+            ciz('k' + v, k, x, y, m, ters, .6 * sf, sf);
         } }
         function gecIz() {
             var z = Date.now() - izl.t0, kb = (o.hafif ? 58 : 42) / 1.75, al = function (ad, x, g_) { if (o.ses)
                 o.ses(ad, x / W * 2 - 1, g_); }, yumus = function (a) { return a * a * (3 - 2 * a); };
-            izl.l.forEach(function (q) {
-                var u = (z - q.t) / q.s;
+            izl.l.forEach(function (q, qi) {
+                var u = (z - q.t) / q.s, vr = q.v === undefined ? qi % 6 : q.v;
                 if (u < 0 || u > 1)
                     return;
                 if (q.y === 'm') {
@@ -494,7 +617,7 @@ var __assign = (this && this.__assign) || function () {
                         q.sk = 1;
                         al('adim', p_1[0], .8);
                     }
-                    yuru(p_1[0], p_1[1] + (dur_ ? Math.abs(Math.sin(z / 230)) * m * .16 : 0), m * (dur_ ? .92 : 1), false, 0, dur_ ? 0 : z, sf_1);
+                    yuru(p_1[0], p_1[1] + (dur_ ? Math.abs(Math.sin(z / 230)) * m * .16 : 0), m * (dur_ ? .92 : 1), false, 0, dur_ ? 0 : z, sf_1, vr);
                     return;
                 }
                 var P = Y[q.e].g, b = boyl(P), k = P[0], s = Math.max(kb, mpx(k[1])), bh = s * 1.95;
@@ -504,7 +627,7 @@ var __assign = (this && this.__assign) || function () {
                         al('adim', k[0], .6);
                     }
                     var w_2 = u < .3 ? 1 - yumus(u / .3) * .62 : u < .74 ? .38 : .38 + yumus((u - .74) / .26) * .62, p_2 = yer(P, w_2 * b), sf_2 = Math.min(1, u * 8) * Math.min(1, (1 - u) * 8), dur_ = u >= .3 && u < .74, don = u >= .74;
-                    yuru(p_2[0], p_2[1], Math.max(kb, mpx(p_2[1])), dur_ ? Math.floor(z / 1100) % 2 === 0 : (p_2[2] < 0) === don, q.f, dur_ ? 0 : z, sf_2);
+                    yuru(p_2[0], p_2[1], Math.max(kb, mpx(p_2[1])), dur_ ? Math.floor(z / 1100) % 2 === 0 : (p_2[2] < 0) === don, q.f, dur_ ? 0 : z, sf_2, vr);
                     return;
                 }
                 var c = q.y === 'c';
@@ -520,10 +643,10 @@ var __assign = (this && this.__assign) || function () {
                 }
                 var ka = c ? u < .26 ? Math.sin(u / .26 * Math.PI) : 0 : u > .76 ? Math.sin((u - .76) / .24 * Math.PI) : 0;
                 if (ka > 0) {
-                    hx.fillStyle = 'rgba(255,178,92,' + .85 * ka + ')';
-                    hx.fillRect(k[0] - bh * .17, k[1] - bh, bh * .3, bh);
-                    lek(ND.i, k[0], k[1] - bh * .4, bh * 3.4, bh * 2.6, .6 * ka);
-                    kirli.push([k[0] - bh * .2, k[1] - bh - 1, bh * .4, bh + 2]);
+                    lek(ND.i, k[0], k[1] - bh * .4, bh * 3.4, bh * 2.6, .55 * ka);
+                    lek(ND.i, k[0], k[1] - bh * .42, bh * 1.1, bh * 1.7, .8 * ka);
+                    lek(ND.k, k[0], k[1] - bh * .44, bh * .4, bh * 1.15, .5 * ka);
+                    lek(ND.i, k[0], k[1] + bh * .04, bh * 2.2, bh * .5, .6 * ka);
                 }
                 var w, bk = 0;
                 if (c) {
@@ -542,7 +665,7 @@ var __assign = (this && this.__assign) || function () {
                 var dr = c ? !q.f && w === .45 : w === .82, p = yer(P, c ? w * b : (1 - w) * b), sf = c ? Math.min(1, w * 9) * Math.min(1, (1 - w) * 2.6) : Math.min(1, w * 2.6) * Math.min(1, (1 - w) * 9);
                 if (sf <= .01)
                     return;
-                yuru(p[0], p[1], Math.max(kb, mpx(p[1])), ((c ? p[2] : -p[2]) < 0) !== !!bk, q.f, dr ? 0 : z, sf);
+                yuru(p[0], p[1], Math.max(kb, mpx(p[1])), ((c ? p[2] : -p[2]) < 0) !== !!bk, q.f, dr ? 0 : z, sf, vr);
             });
         }
         function kare(z) {
@@ -567,7 +690,11 @@ var __assign = (this && this.__assign) || function () {
             if (G)
                 gecePerde(dt, t);
             var C = [];
-            L.forEach(function (q) { var d = HY[q.a]; if (q.bek > 0) {
+            L.forEach(function (q) { var d = HY[q.a]; if (H2[q.a]) {
+                var p0 = yer(q.P, q.u);
+                q.k = hayvan(q, dt, mpx(p0[1]));
+            }
+            else if (q.bek > 0) {
                 q.bek -= dt;
                 if (q.bek <= 0 && q.don) {
                     q.yon = -q.yon;
@@ -587,7 +714,10 @@ var __assign = (this && this.__assign) || function () {
                     q.bek = 1 + rst() * 4;
             } var p = yer(q.P, q.u); q.x = p[0]; q.y = p[1]; C.push([p[1], q, p]); });
             C.sort(function (a, b) { return a[0] - b[0]; });
-            C.forEach(function (c) { var q = c[1], p = c[2]; ciz(q.a, q.bek > 0 ? 0 : Math.floor(q.f) % 8, p[0], p[1], mpx(p[1]), (p[2] * q.yon) < 0, G ? .38 : .28); });
+            C.forEach(function (c) { var q = c[1], p = c[2]; if (H2[q.a])
+                ciz2(q.a, q.k, p[0], p[1], mpx(p[1]), (p[2] * q.yon) < 0, G ? .62 : .5);
+            else
+                ciz(q.a, q.bek > 0 ? 0 : Math.floor(q.f) % 8, p[0], p[1], mpx(p[1]), (p[2] * q.yon) < 0, G ? .38 : .28); });
             yar.forEach(function (b) { b.a += b.h * dt; yarasa(b, t); });
             yap.forEach(function (q) { q.y += q.h * dt; q.x += (Math.sin(t * 1.3 + q.a) * 14 + 9) * dt; if (q.y > q.d) {
                 q.y = 420 + rst() * 150;
@@ -643,12 +773,13 @@ var __assign = (this && this.__assign) || function () {
         function kamera() { var kw = kutu.clientWidth, kh = kutu.clientHeight, h = en * H / W; if (o.kaydir || !kw)
             return; var z = kam.z, w2 = en * z, h2 = h * z, x = Math.min(0, Math.max(kw - w2, kw / 2 - kam.x * ol * z)), y = Math.min(0, Math.max(kh - h2, kh * (kam.o || .5) - kam.y * ol * z)); D.style.webkitTransform = D.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + z + ')'; }
         function bak(n, z, ort) { var p = typeof n === 'number' ? Y[n] : null; kam = p ? { x: p.c[0], y: (p.c[1] + p.t[1]) / 2, z: z || 2, o: ort } : n ? { x: n[0], y: n[1], z: z || 1.5, o: ort } : { x: W / 2, y: H / 2, z: 1 }; if (o.kaydir) {
-            var x = kam.x * ol - kutu.clientWidth / 2;
+            var x = kam.x * ol * yk - kutu.clientWidth / 2, y = kam.y * ol * yk - kutu.clientHeight / 2;
             try {
-                kutu.scrollTo({ left: x, behavior: 'smooth' });
+                kutu.scrollTo({ left: x, top: y, behavior: 'smooth' });
             }
             catch (e) {
                 kutu.scrollLeft = x;
+                kutu.scrollTop = y;
             }
         }
         else
@@ -660,7 +791,7 @@ var __assign = (this && this.__assign) || function () {
         } }
         if (o.en)
             boyut();
-        return { ver: ver, bak: bak, etiket: etiket, boyut: boyut, iz: iz, karga: function (i) { krg = i === undefined || i === null ? -1 : i; }, kapat: function () { acik = false; cancelAnimationFrame(rf); kutu.innerHTML = ''; }, durdur: function (d) { dur = d; if (!d)
+        return { ver: ver, bak: bak, etiket: etiket, boyut: boyut, iz: iz, yakin: function (k) { return yakin(yk * k); }, kat: function () { return yk; }, karga: function (i) { krg = i === undefined || i === null ? -1 : i; }, kapat: function () { acik = false; cancelAnimationFrame(rf); kutu.innerHTML = ''; }, durdur: function (d) { dur = d; if (!d)
                 basla();
             else {
                 cancelAnimationFrame(rf);
@@ -749,21 +880,36 @@ var __assign = (this && this.__assign) || function () {
                 }
             }
         }
-        function alt(ad, guc) { var ac = dugum(); if (alt_) {
-            var e = alt_;
-            alt_ = null;
-            if (e.s && ac) {
-                yumusat(e.s.k.gain, 0, 2.4, ac);
-                try {
-                    e.s.stop(ac.currentTime + 2.6);
-                }
-                catch (x) {
-                    void x;
+        function alt(ad, guc) {
+            var ac = dugum(), L = ad ? [].concat(ad) : [], ky = L.join();
+            if (alt_ && ky && alt_.ky === ky) {
+                alt_.g = guc || .5;
+                if (alt_.s && ac)
+                    yumusat(alt_.s.k.gain, alt_.g, 1.6, ac);
+                return;
+            }
+            if (alt_) {
+                var e = alt_;
+                alt_ = null;
+                clearTimeout(e.t);
+                if (e.s && ac) {
+                    yumusat(e.s.k.gain, 0, 2.4, ac);
+                    try {
+                        e.s.stop(ac.currentTime + 2.6);
+                    }
+                    catch (x) {
+                        void x;
+                    }
                 }
             }
-        } if (!ad || !ac)
-            return; var q = alt_ = { ad: ad }; al('d/' + ad).then(function (b) { if (!b || alt_ !== q || !cik())
-            return; q.s = cal(b, 0, 0, ana); yumusat(q.s.k.gain, guc || .5, 1.6, dugum()); }); }
+            if (!ky || !ac)
+                return;
+            var q = alt_ = { ky: ky, g: guc || .5 }, oku = function (n) { al('d/' + L[n % L.length]).then(function (b) { if (!b || alt_ !== q || !cik())
+                return; q.s = cal(b, 0, 0, ana); yumusat(q.s.k.gain, q.g, 1.6, dugum()); if (L.length > 1)
+                q.t = setTimeout(function () { if (alt_ === q)
+                    oku(n + 1); }, b.duration * 1000 + 5000); }); };
+            oku(0);
+        }
         function dosya(L) { var C = []; L.forEach(function (q) { if (typeof q === 'string')
             C.push(['a/' + q, 1, .95]);
         else if (q.n !== undefined) {
@@ -840,29 +986,30 @@ var __assign = (this && this.__assign) || function () {
                     void e;
                 } acik = false; clearInterval(zm); is.forEach(clearTimeout); }, _: { YT: function () { return YT; }, kuy: function () { return kuy; } } };
     }
-    function hava(d) {
+    var DUA = ['dua-e1', 'dua-k1', 'dua-e2', 'dua-k2'], dualar = function (d, S) { var n = ((d.mac || 0) * 3 + S.tur) % 4; return [0, 1, 2, 3].map(function (k) { return DUA[(n + k) % 4]; }); }, ezan = function (n) { return n % 2 ? 'ezan2' : 'ezan'; };
+    function hava(d, i) {
         var S = d.S, f = S && S.faz;
         if (d.durum === 'lobi')
-            return [{ gece: .75, derin: .5, ates: .5 }];
+            return [{ gece: .7, derin: .5, ates: .5 }];
         if (d.durum !== 'oyun' || !S) {
             var t = d.sonuc && d.durum === 'son' ? d.sonuc.trf : '';
-            return t === 'koy' ? [{ gunduz: .8 }, 'ezan', .5] : t === 'yarim' || !t ? [{ gece: .6, derin: .4 }] : [{ gece: .6, derin: .9 }, 'dua', .5];
+            return t === 'koy' ? [{ gunduz: .8 }, 'ezan', .5] : t === 'yarim' || !t ? [{ gece: .6, derin: .4 }] : [{ gece: .6, derin: .9 }, DUA, .45];
         }
         if (f === 'rol')
             return [{ gece: .7, derin: .55, ates: .4 }];
         if (f === 'gece')
-            return [{ gece: 1, derin: .35 }, S.tur % 2 ? null : 'dua', .3];
+            return [{ gece: 1, derin: .35 }, dualar(d, S), .36];
         if (f === 'iz')
-            return [{ gece: .75, derin: .85 }, S.tur % 2 ? null : 'dua', .3];
+            return [{ gece: .75, derin: .8 }, dualar(d, S), .36];
         if (f === 'sabah')
-            return S.ol.length ? [{ gunduz: .55, derin: .7 }, 'ezan', .5] : [{ gunduz: .9 }];
+            return S.ol.length ? [{ gunduz: .55, derin: .7 }, i >= 0 ? ezan(S.tur + i) : null, .5] : [{ gunduz: .9 }];
         if (f === 'konus')
             return [{ gunduz: .5, derin: .8 }];
         if (f === 'oyla')
             return [{ gunduz: .3, derin: .95 }];
         if (f === 'savun')
             return [{ derin: 1, gunduz: .2 }];
-        return [{ derin: 1, gunduz: .15 }, f === 'karar' || S.sn && S.sn.sur ? 'dua' : null, .55];
+        return [{ derin: 1, gunduz: .15 }, f === 'sonuc' && S.sn && S.sn.sur && i > 0 ? ezan(S.tur + 1) : f === 'karar' || S.sn && S.sn.sur ? ['dua-e1'] : null, .5];
     }
     g.KOY_SES = { kur: kur, hava: hava };
 })(typeof globalThis !== 'undefined' ? globalThis : window);
@@ -928,7 +1075,7 @@ var __values = (this && this.__values) || function(o) {
             e.innerHTML = h;
             return true;
         } return false; };
-        var SE = g.KOY_SES.kur({ kok: 'koy/ses/', v: 3, kisi: function (n) { return D && D.S && D.S.K[n]; }, cikis: function () { return T.sesCikis(); }, ad: function (n) { return D && D.S && D.S.K[n] ? D.S.K[n].ad : ''; }, parca: function (L) { var i = typeof L[0] === 'string' && /^h\d$/.test(L[0]) ? +L[0].slice(1) - 1 : -1; if (D && D.durum === 'lobi' && i !== hik) {
+        var SE = g.KOY_SES.kur({ kok: 'koy/ses/', v: 4, kisi: function (n) { return D && D.S && D.S.K[n]; }, cikis: function () { return T.sesCikis(); }, ad: function (n) { return D && D.S && D.S.K[n] ? D.S.K[n].ad : ''; }, parca: function (L) { var i = typeof L[0] === 'string' && /^h\d$/.test(L[0]) ? +L[0].slice(1) - 1 : -1; if (D && D.durum === 'lobi' && i !== hik) {
                 hik = i;
                 koy();
             } } });
@@ -948,9 +1095,11 @@ var __values = (this && this.__values) || function(o) {
         function al(v) { if (v.v <= D.v)
             return; var e = D; D = v; yer = v.v; adimlar(v, e); T.bildir(); koy(); tik(); }
         function yerlestir(c) { D = c; yer = c.v; T.bildir(); koy(); tik(); hava(); }
+        var sesI = function () { var S = D.S; if (!S || D.durum !== 'oyun')
+            return -1; return S.faz === 'sabah' ? sabahAn().i : S.faz === 'sonuc' && suN() ? 1 : 0; };
         function hava() { if (!D || !T.sesCikis())
-            return; var S = D.S, k = D.durum + (S ? S.faz + S.tur + '.' + (S.sn ? S.sn.sur : '') : ''); if (k === havK)
-            return; var e = havK; havK = k; var h = g.KOY_SES.hava(D); SE.ortam(h[0]); SE.alt(h[1] || null, h[2] || .4); if (D.durum === 'lobi' && e.slice(0, 4) !== 'lobi') {
+            return; var S = D.S, k = D.durum + (S ? S.faz + S.tur + '.' + (S.sn ? S.sn.sur : '') + '.' + sesI() : ''); if (k === havK)
+            return; var e = havK; havK = k; var h = g.KOY_SES.hava(D, sesI()); SE.ortam(h[0]); SE.alt(h[1] || null, h[2] || .4); if (D.durum === 'lobi' && e.slice(0, 4) !== 'lobi') {
             if (!g.KOY_ANLATILDI) {
                 g.KOY_ANLATILDI = 1;
                 SE.anlat(g.KOY_SOZ.HIKAYE.map(function (x, i) { return [1500 + i, ['h' + (i + 1)]]; }).concat([[1600, ['lobi1']]]));
@@ -1020,7 +1169,7 @@ var __values = (this && this.__values) || function(o) {
                     else if (a.t === 'hiz')
                         pop("<b>".concat({ y: 'Yavaş', n: 'Normal', h: 'Hızlı' }[a.h], "</b><p>Oyunun h\u0131z\u0131 de\u011Fi\u015Fti</p>"), 2200);
                     else if (a.t === 'bosgec')
-                        pop('<b>Bugün kimse sürülmedi</b>', 2600);
+                        pop('<b>Bugün kimse kovulmadı</b>', 2600);
                     else if (a.t === 'macson')
                         cal(a.trf === 'koy' ? 'iyi' : 'kotu');
                 }
@@ -1057,7 +1206,7 @@ var __values = (this && this.__values) || function(o) {
         var izN = function () { var S = D.S, t = simdi() - S.bas; var j = -1; X.izS(S.iz, S.kv, S.hk).L.forEach(function (q, i) { if (t >= q.t - 900)
             j = i; }); return j; }, suN = function () { var S = D.S, t = simdi() - S.bas, e = X.sah(S.hk); return !S.sn || !S.sn.sur || t < X.SU * e ? 0 : t < X.RO * e ? 1 : 2; };
         var olum = function (n, a) { var k = D.S.K[n]; return "<div class=\"ktol".concat(a ? ' ac' : '', "\"><h1>").concat(kac(k.ad), "</h1><p>").concat(X.NED[k.cik.n][k.cik.c], "</p>").concat(a ? "<div class=\"ktro rl".concat(RL[k.rol].t, "\">").concat(resim(k.rol), "<span>Asl\u0131nda<b>").concat(RL[k.rol].ad, "</b></span></div>").concat(k.vs ? "<blockquote><b>Vasiyeti</b>".concat(kac(k.vs).replace(/\n/g, '<br>'), "</blockquote>") : '') : '', "</div>"); };
-        var balon = function (n) { var y = D.S.Y.filter(function (q) { return q.gs && q.i === n && q.g === D.S.tur; }).pop(); return y ? "<q>".concat(kac(y.m), "</q>") : ''; };
+        var balon = function (n) { var y = D.S.Y.filter(function (q) { return q.gs && q.i === n && q.g === D.S.tur && simdi() - q.an < 60000; }).pop(); return y ? "<q>".concat(kac(y.m), "</q>") : ''; };
         var bas = function (b, s) { return yaz('#ktB', "<h1>".concat(b, "</h1>").concat(s ? "<p>".concat(s, "</p>") : '')); }, kam = function (k, f) { if (kamK !== k) {
             kamK = k;
             f();
@@ -1108,7 +1257,7 @@ var __values = (this && this.__values) || function(o) {
                 SH.iz(null);
             }
             SH.karga(yeni >= 0 ? yeni : null);
-            SH.etiket(S.K.map(function (k, n) { var o = S.oy ? oyu(n) : 0; return { i: n, s: (k.sag || gizli(n) ? '' : 'ol') + (S.san === n ? ' sn' : '') + (yeni === n ? ' yn' : '') + (f === 'gece' && balon(n) ? ' se' : ''), h: "".concat(f === 'gece' ? balon(n) : '', "<b style=\"border-color:").concat(X.RENK[n % X.RENK.length], "\">").concat(kac(k.ad)).concat(k.mh && k.sag ? '<em>Muhtar</em>' : '').concat(!k.sag && !gizli(n) ? "<em>".concat(RL[k.rol].ad, "</em>") : '').concat(o ? "<u>".concat(o, "</u>") : '', "</b>") }; }));
+            SH.etiket(S.K.map(function (k, n) { var o = S.oy ? oyu(n) : 0; return { i: n, s: (k.sag || gizli(n) ? '' : 'ol') + (S.san === n ? ' sn' : '') + (yeni === n ? ' yn' : '') + (gc && balon(n) ? ' se' : ''), h: "".concat(gc ? balon(n) : '', "<b style=\"border-color:").concat(X.RENK[n % X.RENK.length], "\">").concat(kac(k.ad)).concat(k.mh && k.sag ? '<em>Muhtar</em>' : '').concat(!k.sag && !gizli(n) ? "<em>".concat(RL[k.rol].ad, "</em>") : '').concat(o ? "<u>".concat(o, "</u>") : '', "</b>") }; }));
             var o = '', a = '', p = '';
             if (f === 'rol') {
                 bas('İzbe Köy', 'Telefonuna bak, kim olduğunu öğren');
@@ -1138,18 +1287,18 @@ var __values = (this && this.__values) || function(o) {
             }
             else if (f === 'konus') {
                 bas('Meydan', "".concat(S.tur, ". g\u00FCn, k\u00F6y \u00E7\u0131nar\u0131n alt\u0131nda"));
-                a = S.hz.length ? "".concat(S.hz.length, " ki\u015Fi oylama istiyor, ").concat(S.ist, " ki\u015Fi olunca ba\u015Flar") : 'Konuşun, suçlayın, sorun';
+                a = S.hz.length ? "".concat(S.hz.length, " ki\u015Fi su\u00E7lamaya ge\u00E7mek istiyor, ").concat(S.ist, " ki\u015Fi olunca ba\u015Flar") : 'Konuşun, suçlayın, sorun';
                 kam('genel', function () { return SH.bak(null); });
             }
             else if (f === 'oyla') {
-                bas('Oylama', 'Köyden kim gidecek?');
+                bas('Suçlama', 'Aranızdaki üç harfli kim?');
                 a = "San\u0131k olmak i\u00E7in ".concat(S.gr, " oy gerekir");
                 kam('genel', function () { return SH.bak(null); });
                 var H_1 = {};
                 for (var n in S.oy)
                     (H_1[S.oy[n]] = H_1[S.oy[n]] || []).push(+n);
                 var L = Object.keys(H_1).map(Number).sort(function (x, y) { return oyu(y) - oyu(x); });
-                p = L.length ? "<ul>".concat(L.slice(0, 6).map(function (h) { return "<li><strong>".concat(oyu(h), "</strong><span><b>").concat(h < 0 ? 'Kimse sürülmesin' : ad(h), "</b><em>").concat(H_1[h].map(ad).join(', '), "</em></span></li>"); }).join(''), "</ul>") : '';
+                p = L.length ? "<ul>".concat(L.slice(0, 6).map(function (h) { return "<li><strong>".concat(oyu(h), "</strong><span><b>").concat(h < 0 ? 'Kimseyi suçlamıyor' : ad(h), "</b><em>").concat(H_1[h].map(ad).join(', '), "</em></span></li>"); }).join(''), "</ul>") : '';
             }
             else if (f === 'savun') {
                 bas('');
@@ -1158,13 +1307,13 @@ var __values = (this && this.__values) || function(o) {
             }
             else if (f === 'karar') {
                 bas('');
-                o = "<div class=\"ktol\"><h1>".concat(ad(S.san), " su\u00E7lu mu?</h1><p>Herkes telefonundan gizlice karar veriyor</p><div class=\"ktkv\">").concat(Array(S.sagN - 1).fill(0).map(function (x, i) { return "<i class=\"".concat(i < S.kv.length ? 'v' : '', "\"></i>"); }).join(''), "</div></div>");
+                o = "<div class=\"ktol\"><h1>".concat(ad(S.san), " k\u00F6yden kovulsun mu?</h1><p>Herkes telefonundan gizlice karar veriyor</p><div class=\"ktkv\">").concat(Array(S.sagN - 1).fill(0).map(function (x, i) { return "<i class=\"".concat(i < S.kv.length ? 'v' : '', "\"></i>"); }).join(''), "</div></div>");
                 kam('san' + S.san, function () { return SH.bak(S.san, 2, .62); });
             }
             else if (f === 'sonuc') {
                 var q_1 = S.sn, u_1 = suN(), N = function (L) { return L.length ? L.map(ad).join(', ') : 'Kimse'; };
                 bas('');
-                o = !u_1 ? "<div class=\"ktol\"><h1>".concat(ad(q_1.n), "</h1><p>").concat(q_1.sur ? 'Köy kararını verdi, ormana gidiyor.' : 'Köyde kalıyor. Şimdilik.', "</p><div class=\"ktoy\"><section><b>Su\u00E7lu</b><strong>").concat(q_1.a, "</strong><p>").concat(N(q_1.su), "</p></section><section class=\"z\"><b>Su\u00E7suz</b><strong>").concat(q_1.b, "</strong><p>").concat(N(q_1.sz), "</p></section></div></div>") : olum(q_1.n, u_1 > 1 ? 1 : 0) + (q_1.deli && u_1 > 1 ? '<p class="ktdl">İstediği buydu. Köyün Delisi kazandı!</p>' : '');
+                o = !u_1 ? "<div class=\"ktol\"><h1>".concat(ad(q_1.n), "</h1><p>").concat(q_1.sur ? 'Köy kararını verdi, ormana gidiyor.' : 'Köyde kalıyor. Şimdilik.', "</p><div class=\"ktoy\"><section><b>Kovulsun</b><strong>").concat(q_1.a, "</strong><p>").concat(N(q_1.su), "</p></section><section class=\"z\"><b>Kals\u0131n</b><strong>").concat(q_1.b, "</strong><p>").concat(N(q_1.sz), "</p></section></div></div>") : olum(q_1.n, u_1 > 1 ? 1 : 0) + (q_1.deli && u_1 > 1 ? '<p class="ktdl">İstediği buydu. Köyün Delisi kazandı!</p>' : '');
                 kam('hk' + (q_1.sur ? 1 : 0) + (u_1 > 0), function () { return q_1.sur ? SH.bak(u_1 ? [300, 130] : q_1.n, u_1 ? 1.7 : 2, u_1 ? .5 : .62) : SH.bak(null); });
             }
             yaz('#ktO', o);
@@ -1177,7 +1326,7 @@ var __values = (this && this.__values) || function(o) {
             return; if (t > 0 && t <= 10 && t !== sonSn)
             cal('tik'); sonSn = t; yaz('#ktZ', t < 0 ? '' : "<b class=\"".concat(t <= 10 ? 'az' : '', "\">").concat(t > 59 ? Math.floor(t / 60) + '.' + ('0' + t % 60).slice(-2) : t, "</b>")); }
         dv = setInterval(function () { if (!acik || !D)
-            return; saat(); hava(); var S = D.S, q = S && D.durum === 'oyun' ? S.faz === 'sabah' ? JSON.stringify(sabahAn()) : S.faz === 'sonuc' ? 's' + suN() : S.faz === 'iz' ? 'z' + izN() : '' : ''; if (q !== an_) {
+            return; saat(); hava(); var S = D.S, q = S && D.durum === 'oyun' ? S.faz === 'sabah' ? JSON.stringify(sabahAn()) : S.faz === 'sonuc' ? 's' + suN() : S.faz === 'iz' ? 'z' + izN() : S.faz === 'gece' ? 'g' + S.Y.filter(function (y) { return y.gs && simdi() - y.an < 60000; }).length : '' : ''; if (q !== an_) {
             an_ = q;
             koy();
         } }, 250);

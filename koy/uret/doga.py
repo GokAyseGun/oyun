@@ -60,9 +60,11 @@ def hepsi():
     # eşya ve insan izi
     yaz('tokmak',kirp(esc('3-144510-A','asetrate=44100*.8,aresample=32000')),yan=.5,guc=.17);yaz('gicir1',kirp(esc('1-51805-D','asetrate=44100*.85,aresample=32000')),yan=.4,guc=.1);yaz('gicir2',kirp(esc('3-101381-A','asetrate=44100*.8,aresample=32000')),yan=.4,guc=.12)
     yaz('adim',foc('nature/walk-on-gravel',4,11),yan=.35,guc=.1,kuy=.6);yaz('ates',dongu(foc('nature/campfire',5,30),20),yan=0,uc=0,guc=.08)
-    # yataklar
-    P=44;v=foc('places/night-village',20,70);r=foc('nature/howling-wind',3,52);r=np.concatenate([r,r])[:len(v)];d=foc('nature/river',5,56)[:len(v)];nz=lambda a:a/np.sqrt((a**2).mean());m=min(len(v),len(r),len(d));yaz('gece',dongu(nz(v[:m])*.5+nz(r[:m])*.75+nz(d[:m])*.14,P),'56k',.09,0,uc=0)
-    v=foc('nature/wind-in-trees',5,56);k=foc('nature/wind',5,56);m=min(len(v),len(k),len(d));yaz('gunduz',dongu(nz(v[:m])*.7+nz(k[:m])*.5+nz(d[:m])*.3,P),'56k',.07,0,uc=0)
+    yatak()
+def yatak():
+    """gece ve gündüz yatağı: rüzgâr ve dere kısık, uzaktan duyulur"""
+    P=44;v=foc('places/night-village',20,70);r=foc('nature/howling-wind',3,52);r=np.concatenate([r,r])[:len(v)];d=foc('nature/river',5,56)[:len(v)];nz=lambda a:a/np.sqrt((a**2).mean());m=min(len(v),len(r),len(d));yaz('gece',dongu(nz(v[:m])*.8+nz(r[:m])*.2+nz(d[:m])*.03,P),'56k',.055,0,uc=0)
+    v=foc('nature/wind-in-trees',5,56);k=foc('nature/wind',5,56);m=min(len(v),len(k),len(d));yaz('gunduz',dongu(nz(v[:m])*.5+nz(k[:m])*.16+nz(d[:m])*.05,P),'56k',.034,0,uc=0)
 def derin():
     """çınarın altındaki uğultu: dört çok pes ve uzun ses, arada uzaktan tek kaval nefesi. Telefonda da duyulsun diye her sesin üst doğuşkanları vardır"""
     P=64;n=int((P+4)*SR);t=np.arange(n)/SR;x=np.zeros(n);OL=[(0,36.71,15),(13,55.0,16),(27,43.65,17),(42,32.7,18),(57,36.71,11)]
@@ -77,4 +79,4 @@ def derin():
     y=SG.fftconvolve(y,UZAK)[:n]*.9;x=np.tanh(x*.55)*1.1+y*.34;yaz('derin',dongu(x,P,3),'64k',.15,0,uc=0,pes=28)
 def kaynak():open(K+'/KAYNAK.md','w').write('# Ses kaynakları\n\nHayvan, kapı ve rüzgâr kayıtları aşağıdaki serbest lisanslı kayıtlardan kırpıldı, bir kısmının perdesi değiştirildi ve yankı eklendi. Konuşmalar yapay sestir (Supertonic 3).\n\n'+'\n'.join('- '+re.sub(r'\\x[0-9a-f]{2}','',k) for k in KAY)+'\n\nESC-50: K. J. Piczak, https://github.com/karolpiczak/ESC-50\n')
 if __name__=='__main__':
-    hepsi();derin();kaynak()
+    hepsi() if len(sys.argv)<4 else yatak();derin() if len(sys.argv)<4 else 0;kaynak() if len(sys.argv)<4 else 0

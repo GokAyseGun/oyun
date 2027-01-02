@@ -18,8 +18,12 @@
       const ac = dugum(); if (!ac) return; for (const k in hedef) if (hedef[k] > 0 && !YT[k]) { const q = YT[k] = { v: 0, g: null }; al('d/' + k).then(b => { if (!b || YT[k] !== q || !cik()) { if (YT[k] === q) delete YT[k]; return; } const s = ac.createBufferSource(); q.g = ac.createGain(); q.g.gain.value = 0; s.buffer = b; s.loop = true; s.loopStart = .5; s.loopEnd = b.duration - .55; s.connect(q.g); q.g.connect(yat); s.start(0, .5 + Math.random() * 20); q.s = s; }); }
       for (const k in YT) { const q = YT[k], v = hedef[k] || 0; if (q.g && q.v !== v) { q.v = v; q.z = Date.now(); yumusat(q.g.gain, v, 2.6, ac); } if (q.g && !v && Date.now() - q.z > 3200) { try { q.s.stop(); } catch (e) { void e; } delete YT[k]; } }
     }
-    // Alttan gelen ezan ya da dua; null susturur
-    function alt(ad, guc) { const ac = dugum(); if (alt_) { const e = alt_; alt_ = null; if (e.s && ac) { yumusat(e.s.k.gain, 0, 2.4, ac); try { e.s.stop(ac.currentTime + 2.6); } catch (x) { void x; } } } if (!ad || !ac) return; const q = alt_ = { ad }; al('d/' + ad).then(b => { if (!b || alt_ !== q || !cik()) return; q.s = cal(b, 0, 0, ana); yumusat(q.s.k.gain, guc || .5, 1.6, dugum()); }); }
+    // Alttan gelen ezan ya da dualar; null susturur. ad dizi olabilir: biri bitince biraz sonra öteki başlar. Aynısı çalıyorsa kesilmez, yalnız gücü ayarlanır
+    function alt(ad, guc) {
+      const ac = dugum(), L = ad ? [].concat(ad) : [], ky = L.join(); if (alt_ && ky && alt_.ky === ky) { alt_.g = guc || .5; if (alt_.s && ac) yumusat(alt_.s.k.gain, alt_.g, 1.6, ac); return; }
+      if (alt_) { const e = alt_; alt_ = null; clearTimeout(e.t); if (e.s && ac) { yumusat(e.s.k.gain, 0, 2.4, ac); try { e.s.stop(ac.currentTime + 2.6); } catch (x) { void x; } } } if (!ky || !ac) return;
+      const q = alt_ = { ky, g: guc || .5 }, oku = n => { al('d/' + L[n % L.length]).then(b => { if (!b || alt_ !== q || !cik()) return; q.s = cal(b, 0, 0, ana); yumusat(q.s.k.gain, q.g, 1.6, dugum()); if (L.length > 1) q.t = setTimeout(() => { if (alt_ === q) oku(n + 1); }, b.duration * 1000 + 5000); }); }; oku(0);
+    }
 
     /* ---------- konuşma ---------- */
     // Parça listesi dosyalara çevrilir: [dosya, hız, kuyruk payı]. Adı hazır olmayan kişinin adı atlanır
@@ -37,10 +41,12 @@
     const zm = setInterval(tik, 900);
     return { efekt, ortam, alt, anlat, soz, sustur, al, konusuyor: () => !!calan, sonu: () => son, kapat: () => { sustur(1); alt(null); hedef = {}; for (const k in YT) try { YT[k].s && YT[k].s.stop(); } catch (e) { void e; } acik = false; clearInterval(zm); is.forEach(clearTimeout); }, _: { YT: () => YT, kuy: () => kuy } };
   }
-  // Bölüme göre ortam ve alttan gelen ses: [yataklar, ezan/dua, gücü]
-  function hava(d) {
-    const S = d.S, f = S && S.faz; if (d.durum === 'lobi') return [{ gece: .75, derin: .5, ates: .5 }]; if (d.durum !== 'oyun' || !S) { const t = d.sonuc && d.durum === 'son' ? d.sonuc.trf : ''; return t === 'koy' ? [{ gunduz: .8 }, 'ezan', .5] : t === 'yarim' || !t ? [{ gece: .6, derin: .4 }] : [{ gece: .6, derin: .9 }, 'dua', .5]; }
-    if (f === 'rol') return [{ gece: .7, derin: .55, ates: .4 }]; if (f === 'gece') return [{ gece: 1, derin: .35 }, S.tur % 2 ? null : 'dua', .3]; if (f === 'iz') return [{ gece: .75, derin: .85 }, S.tur % 2 ? null : 'dua', .3]; if (f === 'sabah') return S.ol.length ? [{ gunduz: .55, derin: .7 }, 'ezan', .5] : [{ gunduz: .9 }]; if (f === 'konus') return [{ gunduz: .5, derin: .8 }]; if (f === 'oyla') return [{ gunduz: .3, derin: .95 }]; if (f === 'savun') return [{ derin: 1, gunduz: .2 }]; return [{ derin: 1, gunduz: .15 }, f === 'karar' || S.sn && S.sn.sur ? 'dua' : null, .55];
+  // Bölüme göre ortam ve alttan gelen ses: [yataklar, ezan/dua, gücü]. i: sabah kaçıncı ölünün, hükümde kaçıncı sahnenin gösterildiği. Her ölüde ezan, her gece bir kadın bir erkek dua
+  const DUA = ['dua-e1', 'dua-k1', 'dua-e2', 'dua-k2'], dualar = (d, S) => { const n = ((d.mac || 0) * 3 + S.tur) % 4; return [0, 1, 2, 3].map(k => DUA[(n + k) % 4]); }, ezan = n => n % 2 ? 'ezan2' : 'ezan';
+  function hava(d, i) {
+    const S = d.S, f = S && S.faz; if (d.durum === 'lobi') return [{ gece: .7, derin: .5, ates: .5 }]; if (d.durum !== 'oyun' || !S) { const t = d.sonuc && d.durum === 'son' ? d.sonuc.trf : ''; return t === 'koy' ? [{ gunduz: .8 }, 'ezan', .5] : t === 'yarim' || !t ? [{ gece: .6, derin: .4 }] : [{ gece: .6, derin: .9 }, DUA, .45]; }
+    if (f === 'rol') return [{ gece: .7, derin: .55, ates: .4 }]; if (f === 'gece') return [{ gece: 1, derin: .35 }, dualar(d, S), .36]; if (f === 'iz') return [{ gece: .75, derin: .8 }, dualar(d, S), .36]; if (f === 'sabah') return S.ol.length ? [{ gunduz: .55, derin: .7 }, i >= 0 ? ezan(S.tur + i) : null, .5] : [{ gunduz: .9 }]; if (f === 'konus') return [{ gunduz: .5, derin: .8 }]; if (f === 'oyla') return [{ gunduz: .3, derin: .95 }]; if (f === 'savun') return [{ derin: 1, gunduz: .2 }];
+    return [{ derin: 1, gunduz: .15 }, f === 'sonuc' && S.sn && S.sn.sur && i > 0 ? ezan(S.tur + 1) : f === 'karar' || S.sn && S.sn.sur ? ['dua-e1'] : null, .5];
   }
   g.KOY_SES = { kur, hava };
 })(typeof globalThis !== 'undefined' ? globalThis : window);
