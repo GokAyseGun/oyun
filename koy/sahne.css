@@ -1,9 +1,28 @@
-/* Karanlık Köy sahnesi: telefon ve TV ortak. Eski TV tarayıcıları için sade yazıldı */
-@font-face{font-family:Rakkas;src:url(font/rakkas-latin-ext-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+100-2AF,U+1E00-1EFF,U+20A0-20AB,U+20AD-20CF}
-@font-face{font-family:Rakkas;src:url(font/rakkas-latin-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+20-7E,U+A0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F,U+20AC,U+2212}
+/* İzbe Köy sahnesi ve yazı tipleri: telefon ve TV ortak. Eski TV tarayıcıları için sade yazıldı */
+@font-face{font-family:Oyma;font-weight:800;src:url(font/baslik-ek.woff2) format("woff2");font-display:swap;unicode-range:U+100-130,U+132-2AF}
+@font-face{font-family:Oyma;font-weight:800;src:url(font/baslik.woff2) format("woff2");font-display:swap;unicode-range:U+20-FF,U+131,U+152-153,U+2000-206F,U+20AC,U+2212}
+@font-face{font-family:Gazete;font-weight:600;src:url(font/yazi600-ek.woff2) format("woff2");font-display:swap;unicode-range:U+100-130,U+132-2AF}
+@font-face{font-family:Gazete;font-weight:600;src:url(font/yazi600.woff2) format("woff2");font-display:swap;unicode-range:U+20-FF,U+131,U+152-153,U+2000-206F,U+20AC,U+2212}
+@font-face{font-family:Gazete;font-weight:800;src:url(font/yazi800-ek.woff2) format("woff2");font-display:swap;unicode-range:U+100-130,U+132-2AF}
+@font-face{font-family:Gazete;font-weight:800;src:url(font/yazi800.woff2) format("woff2");font-display:swap;unicode-range:U+20-FF,U+131,U+152-153,U+2000-206F,U+20AC,U+2212}
 .kyD{position:absolute;left:0;top:0;overflow:hidden;-webkit-transform-origin:0 0;transform-origin:0 0;background:#0A0F16}
 .kyD>*{position:absolute;left:0;top:0;width:100%;height:100%}
-.kyG{-webkit-transition:opacity 2.6s ease;transition:opacity 2.6s ease}
+.kyG,.kyT{-webkit-transition:opacity 2.6s ease;transition:opacity 2.6s ease}
+/* sallanan ağaçlar */
+.kyT{pointer-events:none}.kyT canvas{position:absolute;-webkit-transform-origin:50% 100%;transform-origin:50% 100%}
+.gc .gz_,.gz .gc_{opacity:0}
+.kyY1{-webkit-animation:kyY1 7.5s ease-in-out infinite;animation:kyY1 7.5s ease-in-out infinite}.kyY2{-webkit-animation:kyY2 5.2s ease-in-out infinite;animation:kyY2 5.2s ease-in-out infinite}
+.kyT .d1{-webkit-animation-delay:-2.3s;animation-delay:-2.3s}.kyT .d2{-webkit-animation-delay:-4.1s;animation-delay:-4.1s}
+@-webkit-keyframes kyY1{0%,100%{-webkit-transform:skewX(-.5deg)}30%{-webkit-transform:skewX(.35deg) scaleX(1.004)}55%{-webkit-transform:skewX(-.1deg)}75%{-webkit-transform:skewX(.65deg)}}
+@keyframes kyY1{0%,100%{transform:skewX(-.5deg)}30%{transform:skewX(.35deg) scaleX(1.004)}55%{transform:skewX(-.1deg)}75%{transform:skewX(.65deg)}}
+@-webkit-keyframes kyY2{0%,100%{-webkit-transform:skewX(-1.4deg)}35%{-webkit-transform:skewX(.9deg)}60%{-webkit-transform:skewX(-.3deg)}80%{-webkit-transform:skewX(1.7deg)}}
+@keyframes kyY2{0%,100%{transform:skewX(-1.4deg)}35%{transform:skewX(.9deg)}60%{transform:skewX(-.3deg)}80%{transform:skewX(1.7deg)}}
+/* dolunayın soğuk ışığı */
+.kyM{pointer-events:none;background:rgba(150,182,232,.1);opacity:0;-webkit-transition:opacity 2.6s;transition:opacity 2.6s}.dl .kyM{opacity:1}
+/* köyün üstünden geçen bulut gölgesi */
+.kyB{pointer-events:none;width:200%!important;background:-webkit-linear-gradient(-72deg,rgba(4,7,12,0) 8%,rgba(4,7,12,.26) 20%,rgba(4,7,12,.1) 30%,rgba(4,7,12,.22) 38%,rgba(4,7,12,0) 50%,rgba(4,7,12,0) 58%,rgba(4,7,12,.26) 70%,rgba(4,7,12,.1) 80%,rgba(4,7,12,.22) 88%,rgba(4,7,12,0) 100%);-webkit-animation:kyB 46s linear infinite;animation:kyB 46s linear infinite}
+@-webkit-keyframes kyB{from{-webkit-transform:translateX(-50%)}to{-webkit-transform:translateX(0)}}
+@keyframes kyB{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 .kyI{background-repeat:repeat-x;background-size:73% 100%;pointer-events:none;height:30%!important;width:246%!important;-webkit-animation:kySis 95s linear infinite;animation:kySis 95s linear infinite}
 .kyI.i1{top:24%;opacity:.55}.kyI.i2{top:60%;opacity:.42;-webkit-animation-duration:62s;animation-duration:62s}
 .gc .kyI{opacity:.22}.gc .kyI.i2{opacity:.16}

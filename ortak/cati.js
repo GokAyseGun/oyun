@@ -66,7 +66,7 @@
 
   /* ---------- dokunuşlar ---------- */
   const IS = {
-    geri, oyun: d => git('oyun', d.o), yakinda: d => soyle(`${g.KUTULAR.find(o => o.id === d.o).ad} yakında`), kod: () => git('katil', null, { k: '' }), acikE: () => git('acik'), yonet: () => git('sifre', null, { ac: 1 }), masaKat: d => git('katil', d.o, { m: d.v }), async kilit(d) { const c = await iste({ is: 'masaKilit', cihaz: cihaz(), id: d.v, kilit: d.k === '1' }); if (c) { soyle(c.kilit ? 'Masa kilitlendi, yeni kişi giremez' : 'Kilit açıldı'); acik(1); } }, yan: d => { location.href = d.yol; }, yeniE: () => git('yeni'), masaE: () => git(cihaz() ? 'masalar' : 'sifre'), sifreE: () => pen('sifre', 'Şifreyi değiştir'), penK: penKapat, evet() { const f = P.f; penKapat(); f(); },
+    geri, oyun: d => { git('oyun', d.o); if (d.o === 'koy') hikaye(); }, yakinda: d => soyle(`${g.KUTULAR.find(o => o.id === d.o).ad} yakında`), kod: () => git('katil', null, { k: '' }), acikE: () => git('acik'), yonet: () => git('sifre', null, { ac: 1 }), masaKat: d => git('katil', d.o, { m: d.v }), async kilit(d) { const c = await iste({ is: 'masaKilit', cihaz: cihaz(), id: d.v, kilit: d.k === '1' }); if (c) { soyle(c.kilit ? 'Masa kilitlendi, yeni kişi giremez' : 'Kilit açıldı'); acik(1); } }, yan: d => { location.href = d.yol; }, yeniE: () => git('yeni'), masaE: () => git(cihaz() ? 'masalar' : 'sifre'), sifreE: () => pen('sifre', 'Şifreyi değiştir'), penK: penKapat, evet() { const f = P.f; penKapat(); f(); },
     don() { const m = A.masaOku(); if (m) location.href = m.oyun + '/'; else ciz(); }, pySec(d) { sec = +d.v; $$('.oPy button').forEach((b, i) => b.setAttribute('aria-checked', i === sec)); }, pulSec(d) { pul = +d.v; $$('.oPl button').forEach((b, i) => b.setAttribute('aria-checked', i === pul)); },
     async masaGir(d) { const c = await iste({ is: 'masaGir', cihaz: cihaz(), id: d.v }); if (c) A.masayaGir(c.jeton, c.oyun); },
     masaSil(d) { const ac = E.e === 'acik'; pen('onay', ac ? 'Masa kapatılsın mı?' : 'Masa silinsin mi?', { y: 'Masadakiler çıkar, oyun ve kaydı kalıcı olarak silinir.', e: ac ? 'Kapat' : 'Sil', async f() { if (!await iste({ is: 'masaSil', cihaz: cihaz(), id: d.v })) return; const m = A.masaOku(); if (m && m.j.startsWith(d.v)) A.masaYaz(null); if (E.e === 'acik') acik(1); else masalar(); } }); },
@@ -83,6 +83,12 @@
       else if (t === 'katil') { A.benYaz({ ad: q('a').trim(), piyon: sec, pul }); c = await iste({ is: 'katil', ...(E.m ? { masa: E.m } : { kod: q('k') }), ad: q('a'), piyon: sec, pul }); if (c) A.masayaGir(c.jeton, c.oyun); }
     } finally { if (b.isConnected) b.disabled = false; }
   });
+
+  // İzbe Köy'e her açılışın ilk dokunuşunda hikâye ekranı gelir; dosyaları o an yüklenir
+  async function hikaye() {
+    if (A.OT.oku('hikaye')) return; A.OT.yaz('hikaye', 1); const V = (/[?&]v=(\d+)/.exec(document.querySelector('script[src*="cati.js"]').src) || [0, 1])[1], yk = s => new Promise((ok, x) => { const e = document.createElement('script'); e.src = s; e.onload = ok; e.onerror = x; document.head.append(e); }), bi = s => new Promise(ok => { const e = document.createElement('link'); e.rel = 'stylesheet'; e.href = s; e.onload = e.onerror = ok; document.head.append(e); });
+    try { await Promise.all(['koy/sahne.css', 'koy/hikaye.css'].map(s => bi(s + '?v=' + V))); for (const s of ['soz', 'yer', 'sahne', 'sesler', 'hikaye']) await yk('koy/' + s + '.js?v=' + V); if (E.e !== 'oyun' || E.o !== 'koy') return; await g.KOY_HIKAYE.ac({ kok: '', v: V, cikis: A.sesCikis }); } catch (x) { console.warn('hikâye', x); }
+  }
 
   /* ---------- logo açılışı: her girişte bir kez, dokununca geçilir ---------- */
   async function logo() {

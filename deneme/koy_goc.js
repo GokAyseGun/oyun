@@ -1,0 +1,6 @@
+// Eski adlarla yarım kalmış İzbe Köy oyunu yeni sürümde bozulmadan sürer ve biter
+require('./yukle');const A=require('assert');let an=1.8e12;const depo=require('./on_depo')(()=>an),S=CEKIRDEK.kur(depo,async()=>{},()=>an),q=b=>S({sr:1e9,...b},'a');
+(async()=>{await depo.ayarYaz({sifre:await CEKIRDEK.sifreOz('123456','t'),tuz:'t'});const c=(await q({is:'giris',sifre:'123456'})).cihaz;const TR={karakon:'bas',cin:'vampir',korsak:'buyucu',basan:'dilbag',buyucu:'kurt',kahveci:'koylu'};
+for(let n=0;n<12;n++){depo._.M.clear();const a=await q({is:'masaAc',oyun:'koy',cihaz:c,ad:'Gökay'}),M=()=>[...depo._.M.values()][0],K=h=>q({is:'koy',jeton:a.jeton,h});await K({t:'ayar',ayar:{sr:'n',bs:8}});A((await K({t:'basla'})).ok);await K({t:'hazir',kn:M().veri.kn});
+ const T=M().veri,S2=T.S;delete S2.s2;const g=x=>TR[x]||x;S2.K.forEach(k=>{k.rol=g(k.rol);k.ilk=g(k.ilk);});S2.rl=S2.rl.map(g);const d=await q({is:'durum',jeton:a.jeton});A(d.ok,d.hata);A(KOY.B[d.benim.rol]);A(d.S.rl.every(r=>KOY.B[r]));
+ for(let i=0;M().durum==='oyun';i++){A(i<4000);an=Math.max(an+500,M().veri.uyan||0)+20;const r=await q({is:'tik',oyun:'koy',jeton:a.jeton});A(r.ok,r.hata);}M().veri.sonuc.K.forEach(k=>A(KOY.B[k.rol]));}console.log('tamam');})().catch(e=>{console.error(e);process.exit(1);});

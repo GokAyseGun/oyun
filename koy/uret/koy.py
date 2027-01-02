@@ -52,10 +52,11 @@ def sabah():
     q=np.clip(q*.16+.22,0,.55)[...,None]*np.clip(1.15-Y/H,0,1)[...,None];B=B*(1-q)+sis*q;gk=np.array([.60,.60,.62])+np.clip((g(L,3)-.8),-.2,.2)[...,None]*.5;B=B*(1-SM)+gk*SM
     v=1-.42*(((XX-W/2)/(W*.62))**2+((Y-H*.5)/(H*.74))**2)[...,None];return B*np.clip(v,.3,1)
 ek=lambda a:Image.fromarray((np.clip(a,0,1)*255+.5).astype(np.uint8));ton=lambda a:1-np.exp(-np.clip(a,0,None)*1.25)
-GC=gece()*1.42;SB=sabah();ORT=isik(KHV,guc=.95)+isik(CAMI,(1,.66,.32),.62,.8);G2=ton(GC+ORT);ek(G2).save(K+'/gece.webp',quality=82,method=6);ek(SB).save(K+'/sabah.webp',quality=80,method=6)
+GC=gece()*1.42;SB=sabah();ORT=isik(CAMI,(1,.66,.32),.62,.8);G2=ton(GC+ORT);ek(G2).save(K+'/gece.webp',quality=82,method=6);ek(SB).save(K+'/sabah.webp',quality=80,method=6)
 # her evin ışığı ayrı parça: karanlık fon üstünde, sahneye toplanarak çizilir
 PR=[];YER=[]
-for i,(c,t,R) in enumerate(EV):
+# son parça kahvehane: ışığı yalnız gerektiğinde yanar
+for i,(c,t,R) in enumerate(EV+[((900,905),(950,1180),KHV)]):
     E=ton(GC+ORT+isik(R))-G2;m=E.max(2);ys,xs=np.where(m>.012);x0,x1,y0,y1=max(0,xs.min()-4),min(W,xs.max()+5),max(0,ys.min()-4),min(H,ys.max()+5)
     wx,wy=[r[0] for r in R],[r[1] for r in R];bx=(min(wx)*O-95,min(wy)*O-85,max(r[2] for r in R)*O+95,max(r[3] for r in R)*O+120);x0,y0,x1,y1=int(max(x0,bx[0])),int(max(y0,bx[1])),int(min(x1,bx[2],W)),int(min(y1,bx[3],H))
     p=E[y0:y1,x0:x1];h,w=p.shape[:2];f=np.minimum.reduce([np.clip((np.arange(w)+1)/40,0,1)[None,:].repeat(h,0),np.clip((w-np.arange(w))/40,0,1)[None,:].repeat(h,0),np.clip((np.arange(h)+1)/36,0,1)[:,None].repeat(w,1),(np.clip((h-np.arange(h))/36,0,1) if y1<H else np.ones(h))[:,None].repeat(w,1)]);PR.append(ek(p*(f*f*(3-2*f))[...,None]));YER.append([x0,y0,w,h])
@@ -74,7 +75,25 @@ Image.fromarray((np.dstack([np.clip(ay*(1-.25*(rr/R)**4*(rr<R))[...,None],0,1),a
 q=np.zeros((300,1400),np.float32)
 for s,a in((60,1),(28,.55),(12,.3)):q+=a*(lambda z:(z-z.mean())/z.std())(N.gaussian_filter(rng.normal(size=q.shape).astype(np.float32),(s*.5,s*1.6),mode=('constant','wrap')))
 q=np.clip(q*.28+.34,0,1)*np.sin(np.linspace(0,math.pi,300))[:,None]**1.3;Image.fromarray((np.dstack([np.full(q.shape,.62),np.full(q.shape,.68),np.full(q.shape,.76),q*.62])*255).astype(np.uint8),'RGBA').save(K+'/sis.webp',quality=60)
-r=lambda p:[round(p[0]*O),round(p[1]*O)];open(K+'/yer.js','w',encoding='utf8').write("// Üretilen dosya (koy/uret/koy.py): evlerin 1920x1080 sahnedeki yerleri. c çatı, t kapı önü, y ışığın sahnedeki yeri, k atlastaki yeri\n(function (g) { g.KOY_YER = "+json.dumps({'ev':[{'c':r(c),'t':r(t),'y':YER[i],'k':list(kn[i])} for i,(c,t,_) in enumerate(EV)]},separators=(',',':'))+"; })(typeof globalThis !== 'undefined' ? globalThis : window);\n")
-on=GC+ORT
+# sallanan ağaçlar: [x0,y0,x1,y1, salınım]; yaprak maskeli parçalar, gece ve gündüz ayrı atlas
+AG=[(785,318,1155,665,.5),(1420,452,1602,655,1.1),(1300,686,1525,886,1.2),(1668,214,1792,560,.9),(1460,212,1540,404,.9),(140,150,296,716,.35),(246,250,398,690,.4)]
+def agac():
+    xx=yy=0;sh=0;YR=[]
+    for x0,y0,x1,y1,_ in AG:
+        w,h=x1-x0,y1-y0
+        if xx+w>1100:xx=0;yy+=sh+2;sh=0
+        YR.append((xx,yy));xx+=w+2;sh=max(sh,h)
+    yes=np.clip(((A[...,1]-A[...,0])*9+.75),0,1)*np.clip((.66-L)*6,0,1);yes=g(N.grey_closing(yes,(5,5)),1.4)
+    for ad,I in(('gece',ton(GC+ORT)),('gunduz',SB)):
+        T=Image.new('RGBA',(1100,yy+sh))
+        for (x0,y0,x1,y1,_),(a,b) in zip(AG,YR):
+            Yy,Xx=np.mgrid[y0:y1,x0:x1].astype(np.float32);u=(Xx-(x0+x1)/2)/((x1-x0)/2);v=(Yy-(y0+y1)/2)/((y1-y0)/2);e=np.clip((1-np.sqrt(u*u+np.abs(v)**3))*7,0,1);al=np.clip(yes[y0:y1,x0:x1]*1.5,0,1)*e;T.paste(Image.fromarray((np.dstack([np.clip(I[y0:y1,x0:x1],0,1),al])*255).astype(np.uint8),'RGBA'),(a,b))
+        T.save(f'{K}/agac-{ad}.webp',quality=80,method=6)
+    return [[x0,y0,x1-x0,y1-y0,a,b,s_] for (x0,y0,x1,y1,s_),(a,b) in zip(AG,YR)]
+# gölgelerin yürüdüğü kısa yollar: kapıdan karanlığa (1920x1080)
+YL=[[(597,616),(660,612),(716,612),(765,622)],[(1300,503),(1340,514),(1392,512)],[(578,424),(552,418),(540,388),(545,362)],[(1022,985),(965,962),(905,950)],[(1294,408),(1304,424),(1284,448)],[(385,372),(425,380),(470,382)],[(776,580),(762,598),(792,634)],[(1392,402),(1432,404),(1470,400)],[(388,432),(430,444),(505,446)],[(1392,862),(1330,850),(1262,842)],[(600,312),(560,322),(535,345)],[(1262,432),(1278,440),(1290,452)],[(975,338),(1010,342),(1050,344)],[(740,268),(775,270),(812,266)],[(445,300),(475,306),(512,318)]]
+r=lambda p:[round(p[0]*O),round(p[1]*O)];pn=lambda R,n:[[round(v*O) for v in(x0,y0,x1-x0,y1-y0)] for x0,y0,x1,y1 in sorted(R,key=lambda q:-(q[2]-q[0])*(q[3]-q[1]))[:n]]
+open(K+'/yer.js','w',encoding='utf8').write("// Üretilen dosya (koy/uret/koy.py): evlerin 1920x1080 sahnedeki yerleri. c çatı, t kapı önü, y ışığın sahnedeki yeri, k atlastaki yeri, p en büyük pencereler, g kapıdan karanlığa yol. kh kahvehane, ag sallanan ağaçlar [x,y,en,boy,atlas x,atlas y,salınım]\n(function (g) { g.KOY_YER = "+json.dumps({'ev':[{'c':r(c),'t':r(t),'y':YER[i],'k':list(kn[i]),'p':pn(R,3),'g':YL[i]} for i,(c,t,R) in enumerate(EV)],'kh':{'y':YER[15],'k':list(kn[15]),'p':pn(KHV,3)},'ag':agac()},separators=(',',':'))+"; })(typeof globalThis !== 'undefined' ? globalThis : window);\n")
+on=GC+ORT+isik(KHV,guc=.95)
 for e in EV:on=on+isik(e[2])
 ek(ton(on)).save('/tmp/ky/hepsi.png');ek(SB).save('/tmp/ky/sabah.png');print(at.size)

@@ -25,7 +25,7 @@
 
   /* ---------- sesler: hepsi burada üretilir. Oyun, sesIzin ile TV açıkken telefonu susturur ---------- */
   let ac = null; const acil = () => { try { ac = ac || new AudioContext(); if (ac.state !== 'running') ac.resume(); } catch (e) {} };
-  const hazirSes = () => ayar.ses && O.sesIzin() && ac && ac.state === 'running' && document.visibilityState === 'visible'; O.sesIzin = () => true;
+  const hazirSes = () => ayar.ses && O.sesIzin() && ac && ac.state === 'running' && document.visibilityState === 'visible'; O.sesIzin = () => true; O.sesCikis = () => hazirSes() ? ac : null;
   function gur(t, guc, f, sure = .04, q = 1.3) { if (!hazirSes()) return; const n = Math.floor(ac.sampleRate * sure), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 4); const s = ac.createBufferSource(), y = ac.createBiquadFilter(), v = ac.createGain(); s.buffer = b; y.type = 'bandpass'; y.frequency.value = f; y.Q.value = q; v.gain.value = guc; s.connect(y).connect(v).connect(ac.destination); s.start(ac.currentTime + t); }
   function nota(t, f, sure, guc = .1, tip = 'triangle') { if (!hazirSes()) return; const o = ac.createOscillator(), v = ac.createGain(), a = ac.currentTime + t; o.type = tip; o.frequency.value = f; v.gain.setValueAtTime(.0001, a); v.gain.exponentialRampToValueAtTime(guc, a + .012); v.gain.exponentialRampToValueAtTime(.0008, a + sure); o.connect(v).connect(ac.destination); o.start(a); o.stop(a + sure + .02); }
 

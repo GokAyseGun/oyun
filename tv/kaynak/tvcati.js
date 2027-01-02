@@ -1,7 +1,7 @@
 // GG Oyun'un TV çatısı: logo, telefonla eşleşme, masaya bağlanma, ses çıkışı. Masada hangi oyun varsa onun TV dosyasını yükler.
 (function (g) {
   'use strict';
-  const SR = 2, DV = 19, SUNUCU = g.GG_SUNUCU || 'https://zfflnrerdevnflchscqe.supabase.co/functions/v1/gg-oyun?forceFunctionRegion=ap-south-1';
+  const SR = 2, DV = 20, SUNUCU = g.GG_SUNUCU || 'https://zfflnrerdevnflchscqe.supabase.co/functions/v1/gg-oyun?forceFunctionRegion=ap-south-1';
   const kac = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])), $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s)), el = h => { const t = document.createElement('div'); t.innerHTML = h.trim(); return t.firstChild; }, sil = e => { if (e && e.parentNode) e.parentNode.removeChild(e); };
   const oku = k => { try { return JSON.parse(localStorage.getItem('gg_tv_' + k)); } catch (e) { return null; } }, yaz = (k, v) => { try { v === null ? localStorage.removeItem('gg_tv_' + k) : localStorage.setItem('gg_tv_' + k, JSON.stringify(v)); } catch (e) { void e; } };
   let izle = null, ekr = 'basla', ofs = 0, eslik = null, kalp = 0, baslaBak = 0, bosSay = 0, oy = null, oyAd = null, bagli = false;
@@ -19,7 +19,7 @@
   const pano = h => { $('#pano').innerHTML = h || ''; }, ekran = (k, h) => { ekr = k; document.body.className = 'e-' + k; pano(h); };
   const bildir = () => { if (bagli && oy) g.BAGM.gonder('tv', oy.yer()); };
   // Oyunların kullandığı ortam
-  const T = { DV, kac, $, $$, el, sil, oku, yaz, simdi, uyu, iste, gur, nota, soyle, sesAl, pano, bildir, tazele: () => tazele(), izle: () => izle, sahne: $('#sahne') };
+  const T = { DV, kac, $, $$, el, sil, oku, yaz, simdi, uyu, iste, gur, nota, soyle, sesAl, sesCikis: () => hz() ? ac : null, pano, bildir, tazele: () => tazele(), izle: () => izle, sahne: $('#sahne') };
 
   /* ---------- telefonla eşleşme ---------- */
   const kodY = k => k.slice(0, 3) + ' ' + k.slice(3), marka = '<div class="mrk"><img src="ortak/logo.webp" alt="GG"><b>Oyun</b></div>';
