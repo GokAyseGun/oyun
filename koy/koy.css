@@ -46,7 +46,7 @@
 .kyDb p{margin:8px 16px 0;padding:10px 14px;background:rgba(10,6,3,.66);border-left:5px solid #7D6A42;color:#DCCBA4;font-size:17px}.kyDb p.kt{background:#35150E;border-color:#A34B37;color:#F0C7B4}.kyDb p.iy{background:#2C2410;border-color:#C39A4E;color:#F0D291}
 .kyO{display:flex;flex-direction:column;gap:13px;padding:14px 16px 12px;width:100%;max-width:520px;margin:0 auto;flex:none}
 .kyBk{text-align:center;padding:10px 4px 2px}.kyBk h2{font-size:34px;line-height:1.08}.kyBk.kc h2{font-size:28px}.kyBk p{margin-top:8px;color:#D8C8A2;font-size:18.500px;line-height:1.45;text-wrap:pretty;text-shadow:0 1px 2px #000}.kyBk.kt h2{color:#E0977C}
-.kyR{display:block;flex:none;width:100%;aspect-ratio:1;background:url(rol.webp?v=23) 0 0/400% 500%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.6)}.kyR.kc{width:106px;box-shadow:0 0 0 3px #3A2817,0 0 0 5px #8A6B45}.kyR.kk{width:58px}
+.kyR{display:block;flex:none;width:100%;aspect-ratio:1;background:url(rol.webp?v=24) 0 0/400% 500%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.6)}.kyR.kc{width:106px;box-shadow:0 0 0 3px #3A2817,0 0 0 5px #8A6B45}.kyR.kk{width:58px}
 /* kapalı kart: kilimin üstünde */
 .kyKp{display:grid;justify-items:center;align-content:center;gap:8px;min-height:60vh;width:100%;color:#F1E4C6;border:30px solid transparent;border-image:url(doku/cerceve.webp) 72/30px round;background:radial-gradient(70% 55% at 50% 50%,rgba(14,8,4,.9),rgba(14,8,4,.25)),url(doku/kilim.webp) 50% 50%/210px auto;background-clip:padding-box;text-shadow:0 2px 4px #000}
 .kyKp i{width:104px;height:104px;border-radius:50%!important;margin-bottom:10px;background:radial-gradient(circle,#0A0B0E 0 17%,#5D93AE 18% 36%,#D9D5C8 37% 60%,#2B4A7C 61% 92%,#1B2F54 93%);box-shadow:0 10px 24px rgba(0,0,0,.7),inset -8px -10px 18px rgba(0,0,0,.45)}.kyKp b{font-family:Oyma,serif;font-size:35px;line-height:1.1}.kyKp span{color:#DCCBA4}
@@ -137,3 +137,28 @@
 .kyV.bk .kyA q{opacity:.82;max-width:116px;font-size:11.500px;padding:3px 6px}
 /* köyün görüntüsünde yaklaşma düğmeleri */
 .kyVk{position:relative;flex:none}.kyYk{position:absolute;right:8px;bottom:22px;z-index:6;display:grid;gap:6px}.kyYk button{width:42px;height:42px;background:rgba(24,15,8,.74);color:#F1E4C6;font:800 25px/1 Gazete,serif}.kyYk button:active{background:#6B5334}
+
+/* ---------- akşam, gece yarısı, gece defteri, meydandaki sözler, yüzleşme, kuyu başı ---------- */
+.kyGz{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kyGz button{display:flex;align-items:center;gap:10px;min-height:58px;padding:7px 12px;background:#EADFCB;box-shadow:inset 0 0 0 2px #9C7F58;color:#2B1C10;text-align:left;font-family:Gazete,serif}.kyGz svg{flex:none;width:28px;height:28px;color:#6E3417}.kyGz b{font-size:17px;line-height:1.15}.kyGz .gn{grid-column:1/-1;justify-content:center;min-height:48px}
+.kyGz .sc{background:#4B3A1A;box-shadow:inset 0 0 0 3px #C39A4E;color:#FBEBC2}.kyGz .sc svg{color:#F0CE8C}.kyGz button:active,.kyTp button:active{filter:brightness(.93)}
+.kyAk{display:grid;gap:9px;padding-bottom:12px;border-bottom:2px solid rgba(74,47,24,.28)}.kyAk h3{font-size:19px;color:#4A2F18}
+.kyOy{text-align:center;padding:12px 4px 2px}.kyOy h2{font-size:33px;line-height:1.08;text-wrap:balance}.kyOy.k h2,.kyOy.y h2{color:#842C1B}.kyOy p{margin-top:9px;color:#3D2A1A;font-size:19px;line-height:1.45;text-wrap:pretty}
+.kyTp{display:grid;gap:10px}.kyTp button{display:grid;gap:3px;min-height:78px;align-content:center;padding:11px 24px;background:url(doku/dg-sade.webp) 0 0/100% 100%;text-align:left;color:#EFE2C4;font-family:Gazete,serif;text-shadow:0 1px 2px rgba(0,0,0,.9);filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}.kyTp b{font-size:22px;line-height:1.15}.kyTp small{font-size:16px;line-height:1.3;color:#DCCBA4}.kyTp .sc{background-image:url(doku/dg-ana.webp);color:#1B1006;text-shadow:0 1px 0 rgba(255,236,190,.4)}.kyTp .sc small{color:#3E270B}
+/* gece defteri: çizgili kâğıt */
+.kyKt{border:24px solid transparent;border-width:20px 22px;border-image:url(doku/kagit.webp) 80 fill/30px stretch;color:#2C1B0C;display:grid;gap:0;filter:drop-shadow(0 3px 5px rgba(60,38,18,.45))}.kyKt h3{font-size:20px;color:#4A2F18;display:grid;padding-bottom:6px}.kyKt h3 small{font-weight:600;font-size:15.500px;color:#6B4B24}
+.kyKt>div{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1.500px solid rgba(107,75,36,.35)}.kyKt>div p{flex:1;min-width:0;font-size:18px;line-height:1.32}.kyKt>div p small{display:block;font-size:15px;color:#842C1B}.kyKt b{font-weight:800}.kyKt em{font-style:normal;font-weight:800;font-size:15px;color:#4C5A2E}.kyKt .ok p{opacity:.72}
+.kyKt>div button,.kyMz button,.kyKu button{flex:none;min-height:46px;padding:5px 15px;background:url(doku/dg-sade.webp) 0 0/100% 100%;color:#EFE2C4;font:800 16px/1.15 Gazete,serif;text-shadow:0 1px 2px #000}.kyKt .oDug{margin-top:10px}.koy .oPen .kyKt p{color:#2C1B0C}.koy .oPen .kyKt small{color:#6B4B24}
+/* meydandaki sözler */
+.kyMz{display:grid;gap:7px;padding:13px 14px;background:#3A2B1E;color:#EBDDBD}.kyMz h3{font-size:19px;color:#F0D9A4}.kyMz ul{list-style:none;padding:0;display:grid;gap:5px}.kyMz li{line-height:1.35;font-size:17.500px}.kyMz li>b{margin-right:7px;color:#E8CD94}.kyMz li span b{color:#fff}
+.kyMz .ce{display:flex;align-items:center;gap:10px;padding:8px 11px;background:#7C2415;color:#FFE9DD}.kyMz .ce p{flex:1;line-height:1.3;font-size:18px}.kyMz .yz{font-size:17px;line-height:1.35;color:#F0D9A4}
+/* sabah görülenler, kuyu */
+.kyIs{display:grid;gap:5px;padding:12px 14px;background:#EADFCB;box-shadow:inset 0 0 0 2px #9C7F58;color:#2B1C10}.kyIs h3{font-size:18px;color:#4A2F18}.kyIs p{line-height:1.35;font-size:18px}.kyIs .kt{color:#842C1B}
+.kyKu{display:grid;gap:9px;padding:13px 14px;background:#2E4450;color:#E6F0F4}.kyKu p{line-height:1.4;font-size:18px}.kyKu>div{display:flex;gap:9px}.kyKu>div button{flex:1}
+.kySr_ button.kt{background-image:url(doku/dg-acik.webp);color:#1B1006;text-shadow:none;text-align:left}
+.kyKr.yz button{min-height:112px;background-image:url(doku/dg-sade.webp);display:grid;align-content:center;gap:4px;padding:8px 14px}.kyKr.yz .sc{background-image:url(doku/dg-ana.webp);color:#1B1006;text-shadow:none}.kyKr.yz b{font-size:25px;line-height:1.1;overflow-wrap:anywhere}.kyKr.yz small{font-size:16px}
+.kyDy_ em{font-style:normal;font-weight:800;color:#B9CF8F}.kyDy_ .y em{color:#F0A78F}
+.kyV .kyIe{display:table;margin:2px auto 0;padding:0 5px;font:800 10.500px/1.45 Gazete,serif;background:#F0E2BF;color:#2B1C10}.kyV .kyIe.ters{background:#A12A17;color:#fff}
+.koy .oDug:disabled{cursor:default}
+@media (max-width:350px){.kyGz button{padding:6px 8px;gap:7px}.kyGz b{font-size:15.500px}.kyTp b{font-size:20px}.kyKt>div{flex-wrap:wrap}}
+.kySz{grid-template-columns:repeat(3,minmax(0,1fr))}.kySz button{min-width:0;line-height:1.15;overflow-wrap:anywhere}
+.kyO[hidden]{display:none}.kyO.alt{padding-top:4px}.k-oyun .kyY{flex:none}

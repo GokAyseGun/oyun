@@ -29,6 +29,7 @@ import 'https://cdn.jsdelivr.net/gh/GokAyseGun/oyun@SURUM/sunucu/ada.js';
 import 'https://cdn.jsdelivr.net/gh/GokAyseGun/oyun@SURUM/koy/soz.js';
 import 'https://cdn.jsdelivr.net/gh/GokAyseGun/oyun@SURUM/koy/roller.js';
 import 'https://cdn.jsdelivr.net/gh/GokAyseGun/oyun@SURUM/sunucu/koy-zeka.js';
+import 'https://cdn.jsdelivr.net/gh/GokAyseGun/oyun@SURUM/sunucu/koy-yol.js';
 import 'https://cdn.jsdelivr.net/gh/GokAyseGun/oyun@SURUM/sunucu/koy.js';
 import 'https://cdn.jsdelivr.net/gh/GokAyseGun/oyun@SURUM/sunucu/depo.js';
 

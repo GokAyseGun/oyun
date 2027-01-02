@@ -26,11 +26,17 @@
     const P0 = { ...P }; S.id.forEach(q => {
       if (q.n === n || q.r && k.rol !== 'falci') return; const m = S.K[q.n]; let w; if (q.h === n) { if (q.k === 's' && m.sag && taraf(k) === 'k' && P[q.n] !== undefined) P[q.n] += q.nd === 'jan' ? 9 : q.z ? .25 : 1.2; return; } if (P[q.h] === undefined) return;
       // Gölgeyi herkes gördü, onu dile getirmek yeni kanıt değildir
-      const ort = ['iz', 'ev', 'oy', 'sz', 'kat', 'yal', 'sus', 'vs'].includes(q.nd);
+      const ort = ['iz', 'ev', 'oy', 'sz', 'kat', 'yal', 'sus', 'vs', 'cel', 'is'].includes(q.nd);
       if (!m.sag) { const t = taraf(m); w = t === 'k' ? q.z ? ort ? .2 : .6 : ['jandarma', 'bekci'].includes(m.rol) ? 6 : 2 : t === 'v' ? -1.4 : .2; } else { const b = ['jan', 'bek'].includes(q.nd) && !q.z; w = (b ? rolDur(S, q.n) ? .9 : 2.4 : ort ? .15 : q.z ? .3 : 1) * Math.max(0, Math.min(1.2, 1 - (P0[q.n] || 0) / 6)); }
       P[q.h] += q.k === 's' ? w : -w * .8;
     });
     if (S.niy[n] !== undefined && P[S.niy[n]] !== undefined) P[S.niy[n]] += .5;
+    // Meydana konan sözler: çelişen iki kişiden biri yalancı. Kendi gördüğüne ters düşen söz daha ağırdır. Birbirini doğrulayanlar hafifler
+    const art = (h, v) => { if (P[h] !== undefined) P[h] += v; }, BU = (S.idd || []).filter(q => q.g === S.tur), B_ = ((S.def || {})[n] || []).filter(c => c.g === S.tur); (S.cel || []).filter(c => c.g === S.tur).forEach(c => { if (c.a === c.b) return art(c.a, 1); if (c.a !== n && c.b !== n) { art(c.a, .4); art(c.b, .4); } });
+    const YL = new Set(); BU.forEach(q => { if (q.n !== n && !YL.has(q.n) && B_.some(c => D.celisir(n, c, q.n, q) >= 0)) { YL.add(q.n); art(q.n, 1.1); } if (q.k === 'gac' && BU.some(x => x.k === 'gel' && x.n === q.h && x.h === q.n)) { art(q.n, -.25); art(q.h, -.25); } });
+    // Kapısında ya da yolda gördüğü kılık, evinden çıkan gölgeyle aynıysa onu tanır
+    B_.forEach(c => { if (c.k === 'kil') (S.iz || []).forEach(q => { if (q[0] === 'c' && q[3] === c.v) art(q[1], c.gy ? 2.2 : .5); }); });
+    (S.isr || []).forEach(q => { if (q[1] === 'ters') art(q[0], .8); if (q[1] === 'kapi') art(q[0], -.6); }); (S.yzs || []).filter(q => q.g === S.tur).forEach(q => { if (q.oa !== q.ob) art(q.oa > q.ob ? q.b : q.a, .5); });
     A.forEach(h => { if (es(h)) P[h] = -30; }); return P;
   }
   const enSup = (S, n) => { const P = puan(S, n), A = Object.keys(P).map(Number); return [enb(A, h => P[h]), P]; };
@@ -39,14 +45,28 @@
   // q: isi() sonucu. İnsan cin bir ev seçtiyse bilgisayar eşi ona uyar
   function geceSec(S, n, q) {
     const k = S.K[n], P = puan(S, n), H = q.h || [], A = sagL(S), insan = A.filter(m => !S.K[m].bot), is_ = k.is_ && k.is_.g === S.tur ? k.is_ : null, ist = (c, h) => is_ && is_.c === c && is_.o === h ? 2.6 * is_.w : 0;
-    if (q.t === 'tutsak') return 'bekle'; if (q.t === 'mahzen') return q.can && P[S.zn] >= 4.5 ? 'oldur' : 'birak'; if (q.t === 'muska') return rnd() < (is_ && is_.c === 'uyar' ? .95 : .5) ? 'tak' : 'takma'; if (!H.length) return -1; const r = h => P[h] + rnd() * .8;
-    if (q.t === 'suphe') return enb(H, r); const degerli = h => S.K[h].mh ? 4 : { jandarma: 3.5, sifaci: 3, bekci: 2.5, aga: 2.5, kahveci: 2.5, falci: 2, avci: 1.5 }[(taraf(k) === 'v' && S.vb[h]) || S.ri[h]] || 0;
+    if (q.t === 'tutsak') return 'bekle'; if (q.t === 'mahzen') return q.can && P[S.zn] >= 4.5 - Math.max(0, S.tur - 5) * .6 ? 'oldur' : 'birak'; if (q.t === 'muska') return rnd() < (is_ && is_.c === 'uyar' ? .95 : .5) ? 'tak' : 'takma'; if (!H.length) return -1; const r = h => P[h] + rnd() * .8;
+    if (q.t === 'gez') return -1; const degerli = h => S.K[h].mh ? 4 : { jandarma: 3.5, sifaci: 3, bekci: 2.5, aga: 2.5, kahveci: 2.5, falci: 2, avci: 1.5 }[(taraf(k) === 'v' && S.vb[h]) || S.ri[h]] || 0;
     // tek başına oynayan kişi ilk cinayette seçilmez, oyunun tadına varsın
     const koru = h => S.tur < 3 && insan.length === 1 && insan[0] === h && S.K.filter(x => !x.bot).length === 1, av = h => degerli(h) * .8 - P[h] * .35 + S.id.filter(y => y.n === h && y.k === 's' && !y.z && taraf(S.K[y.h]) === 'v').length * 1.5 + rnd() * 2.2 - (koru(h) ? 50 : 0);
     if (['karakon', 'cin'].includes(k.rol)) { const e = A.find(m => !S.K[m].bot && taraf(S.K[m]) === 'v' && H.includes(S.sec[m]) && ['karakon', 'cin'].includes(S.K[m].rol)); return e !== undefined ? S.sec[e] : enb(H, av); }
     if (k.rol === 'buyucu') return enb(H, av); if (k.rol === 'jandarma') return enb(H, h => (k.bl[h] ? -20 : 0) + r(h) + ist('bak', h)); if (k.rol === 'sifaci') return enb(H, h => degerli(h) - P[h] * .5 + (h === n ? 1 + (is_ && is_.c === 'uyar' ? 2.5 : 0) : 0) + rnd() * 2 + ist('koru', h)); if (k.rol === 'bekci') return enb(H, h => degerli(h) * .7 + rnd() * 2.4 + ist('bak', h) + ist('koru', h));
     if (k.rol === 'kahveci') return enb(H, h => P[h] + (S.izL.some(x => x.y === 'c' && x.e === h && !x.f) ? .6 : 0) + rnd() * 1.2); if (k.rol === 'avci') { const h = enb(H, x => P[x]); return P[h] >= 4 ? h : -1; } if (k.rol === 'korsak') return enb(H, h => (k.bl[h] !== undefined ? -20 : 0) + rnd()); if (k.rol === 'basan') return enb(H, h => degerli(h) + rnd() * 2); return enb(H, r);
   }
+  /* ---------- akşam ve gece yarısı ---------- */
+  // Nereye: çoğu dışarı çıkar. Misafirliğe ya merak ettiğine ya güvendiğine gider; cin de kalabalığa karışır
+  function nereye(S, n) { const k = S.K[n], H = sagL(S).filter(m => m !== n), x = rnd(); if (x < (k.rol === 'deli' ? .1 : .3)) return 'ev'; if (x < .66 && H.length) { const P = puan(S, n), y = rnd() < .5 ? 1 : -.4; return enb(H, h => P[h] * y * .5 + rnd() * 2.2); } return x < .79 ? 'ces' : x < .92 ? 'kah' : 'mez'; }
+  function tepki(S, n, e) { const v = taraf(S.K[n]) === 'v', x = rnd(); if (e.t === 'k') return x < (v ? .55 : .42) ? 'ac' : x < .75 ? 'bak' : 'acma'; if (e.t === 'y') return v ? x < .45 ? 'sel' : x < .85 ? 'sak' : 'tak' : x < .4 ? 'sel' : x < .65 ? 'sak' : 'tak'; if (e.t === 'n') return x < .55 ? 'bak' : x < .9 ? 'din' : 'don'; return x < .45 ? 'pen' : x < .9 ? 'din' : 'uyu'; }
+  // Cinlerin sahte ters ayak izi: şüphesi büyümeye hazır bir masumun eşiğine
+  function sahte(S, n) { if (rnd() > .4) return -1; const P = puan(S, n); return enb(sagL(S).filter(m => m !== n && taraf(S.K[m]) !== 'v' && !S.K[m].mh), m => P[m] * .5 + rnd() * 1.5); }
+  const kartSoz = (S, c) => { const de = De(S), z = c.k === 'kil' ? { ...D.bir(de('kt_kil'), de('kl_' + c.v)), id: 'kt_kil' } : c.h === undefined ? de('kt_' + c.k) : de('kt_' + c.k, c.h); return { ...z, cv: 'iz', kt: c.k === 'kil' ? { k: 'kil', v: c.v } : { k: c.k, ...(c.h === undefined ? {} : { h: c.h }) } }; };
+  const koydu = (S, n, c) => S.idd.some(q => q.g === S.tur && q.n === n && q.k === c.k && q.h === c.h && q.v === c.v), defim = (S, n) => ((S.def || {})[n] || []).filter(c => c.g === S.tur), YERK = ['ev', 'ces', 'kah', 'mez', 'mhz', 'gac', 'gyo', 'gse', 'gel', 'gla'];
+  // Kendi gecesini anlatan gerçek kartı
+  const yerim = (S, n) => defim(S, n).find(c => YERK.includes(c.k));
+  // Yalancının uydurduğu: köyden birini dışarıda görmüş ya da evde bulamamış gibi yapar. Günde bir kez kurar
+  function uydur(S, n) { const k = S.K[n]; if (k.uy && k.uy.g === S.tur) return k.uy.c; const P = puan(S, n), h = enb(sagL(S).filter(m => m !== n && taraf(S.K[m]) !== 'v' && !S.K[m].mh), m => P[m] + rnd() * 1.5), c = rnd() < .5 && h !== null ? { k: Z_(['gor', 'gyo', 'gmz']), h } : null; k.uy = { g: S.tur, c }; return c; }
+  const Z_ = L => L[Math.floor(rnd() * L.length)];
+
   /* ---------- vasiyet ---------- */
   // Son nefeste yazılır: yalnız o an köyde olanlar, kanıtıyla. rl: söyleyeceği rol (insan isterse başkasını seçer)
   function vasiyet(S, n, rl) {
@@ -94,6 +114,11 @@
       if (cin(n) && t > 1 && !S.yj && S.rl.includes('jandarma') && !Object.values(S.ri).includes('jandarma') && !S.K.some(q => !q.sag && q.rol === 'jandarma') && !S.ri[n] && rnd() < .05) { const h = enb(A.filter(m => m !== n && !cin(m) && !S.K[m].mh), m => pn(n)[m] + rnd()); if (h !== null) ek(120, n, 'bl' + n, () => { S.yj = 1; return L1(['jan_s1', 'jan_s2'], h); }); }
       if (k.pm && S.K[k.pm.h === undefined ? n : k.pm.h].sag) { const q = k.pm; ek(70, n, 'ps' + n, () => { k.pm = null; return q.k === 's' ? L1('ps_s1', q.h) : q.k === 't' ? L1('ps_t1', q.h) : L1('ps_1'); }); }
     });
+    /* gece defteri: kim nereye gitti, kim kimi gördü */
+    const KA = { gyo: 82, gse: 62, gor: 78, gcs: 56, gkh: 40, gmz: 80, bos: 88, cal: 58, kil: 74, kap: 42, gel: 50, gac: 52, gla: 60, ces: 32, kah: 32, mez: 36, ev: 22, mhz: 62 }, kad = S.idd.filter(q => q.g === t && S.K[q.n].bot).length; if (kad < Math.min(6, 2 + B.length * .6)) B.forEach(n => { if (S.idd.some(q => q.g === t && q.n === n)) return; const k = S.K[n], w = cin(n) ? uydur(S, n) : null, gizli_ = ['sifaci', 'jandarma', 'bekci'].includes(k.rol) ? 26 : 0; (w ? [w] : defim(S, n)).forEach(c => { if (koydu(S, n, c) || c.h !== undefined && (!S.K[c.h].sag && c.k !== 'gel' || kor(n, c.h) && !['gac', 'gel'].includes(c.k))) return; const sc = c.h !== undefined && S.id.some(q => q.h === c.h && q.k === 's' && q.g === t); ek(KA[c.k] - gizli_ - kad * 7 + (sc && ['gac', 'gel'].includes(c.k) ? 40 : 0), n, 'kt' + n, () => kartSoz(S, c)); }); });
+    S.cel.filter(c => c.g === t).forEach(c => { if (c.a === c.b) { if (S.K[c.a].sag) her(104, 'cl' + c.a + '.' + c.b, () => L1('sp_y1', c.a), n => n !== c.a && !kor(n, c.a)); } else her(112, 'cl' + c.a + '.' + c.b, n => { const h = n === c.a ? c.b : n === c.b ? c.a : pn(n)[c.a] + rnd() > pn(n)[c.b] + rnd() ? c.a : c.b; return S.K[h].sag && !kor(n, h) ? L1(['cel_1', 'cel_2'], h) : null; }); });
+    S.isr.forEach(([e, y]) => { if (!S.K[e].sag) return; if (y === 'ters') her(90, 'ist', () => L1('is_t', e), n => n !== e && !kor(n, e)); if (y === 'kapi') her(56, 'isk', () => L1('is_k', e), n => n !== e); });
+    if ((S.kug || []).some(q => q.g === t)) her(46, 'kf', () => L1('kf_1'), n => !S.kug.some(q => q.g === t && (q.a === n || q.b === n)));
     /* 3. gece ölenler, dünkü karar, vasiyet */
     if (S.ol.length > 1) her(118, 'cn', () => L1('ol_21')); else if (!S.ol.length) her(t === 1 ? 84 : 98, 'ol', () => L1(t === 1 ? 'ol_03' : ['ol_01', 'ol_02']));
     S.ol.forEach(m => { const k = S.K[m], tr_ = taraf(k); her(S.ol.length > 1 ? 80 : 118, 'ol' + m, n => L1(tr_ === 'v' ? 'ol_c1' : tr_ === 'y' ? 'ol_y1' : ['jandarma', 'bekci', 'falci'].includes(k.rol) ? 'ol_g1' : k.rol === 'sifaci' ? 'ol_s1' : ['muhtar', 'aga'].includes(k.rol) ? 'ol_m1' : ['ol_k1', 'ol_k2'], m), n => !(tr_ === 'v' && S.K[n].rol === 'avci')); });
@@ -118,10 +143,12 @@
   // Suçlanan ya da soru sorulan bilgisayarın cevabı: kendi gecesini bilir, yalancı inandırıcı bir bahane bulur
   function cevap(S, n, q) {
     const k = S.K[n], t = taraf(k), de = De(S), f = (L, h) => de(taze(S, L, 1), h); if (k.rol === 'deli') return { ...f(['cde1', 'cde2']), cv: 'deli' }; const nd = q.nd, sr = q.sr, cik = S.iz.some(x => x[0] === 'c' && x[1] === n), r = t === 'k' ? k.rol : yalanRol(S, n), cok = S.id.filter(x => x.h === n && x.k === 's' && x.g === S.tur).length > 1, rol = once => rolSoz(S, n, r, once), kimS = q.kim !== undefined && q.kim !== n && S.K[q.kim] && S.K[q.kim].sag && !(S.gd || []).some(x => x.h === q.kim) ? q.kim : null;
-    const sebep = () => { const s = S.nd[n]; if (s === 'kahve') return de('cv_ka'); if (s && s !== 'is') return de('cv_' + s); if (!s) return de('cv_ev'); if (t === 'k') return cok && r ? rol('cv_rol') : f(['cv_isi', 'cv_sak']); if (!cok && rnd() < .2) return de('cv_ev'); return f(['cv_su', 'cv_ah', 'cv_od']); };
+    // Kendi gecesi: gerçek kartını söyler. Gece yarısı gücüyle gezen köylü işini saklar, cin akşam nerede göründüyse onu, yoksa bir bahane söyler
+    const kend = () => { const c = yerim(S, n); return c && !koydu(S, n, c) ? kartSoz(S, c) : de('cv_ce1'); }, sebep = () => { const s = S.nd[n]; if (s === 'kahve') return de('cv_ka'); if (s === 'is') { if (t === 'k') return cok && r ? rol('cv_rol') : f(['cv_isi', 'cv_sak']); const c = yerim(S, n); return c && c.k !== 'ev' ? kend() : S.idd.some(q => q.g === S.tur && q.n === n) ? f(['cv_ce1', 'cv_if1']) : kartSoz(S, { k: Z_(['ces', 'kah', 'ev']) }); } return kend(); };
+    if (nd === 'cel') return f(t === 'k' ? ['cv_ce1', 'cv_ce2'] : ['cv_ce1', 'cv_ce2', 'cv_if1']); if (nd === 'is') return f(['cv_is', 'cv_if1']);
     if (sr === 'rol') { if (S.ri[n]) return de('cv_son'); if (!r || ['jandarma', 'sifaci', 'bekci', 'kahveci', 'muhtar'].includes(r) && rnd() < .65) return de('cv_sak'); return rol('cv_rol'); }
-    if (sr === 'kim') { const [b, P] = enSup(S, n); return b !== null && P[b] > .5 ? de('cv_kim', b) : de('cv_bil'); } if (sr === 'gir') return f(['cv_gi1', 'cv_gi2']); if (sr === 'sus' || nd === 'sus') return cik ? sebep() : f(['cv_sus', 'cv_gor']); if (sr === 'gece') return cik || S.nd[n] ? sebep() : de('cv_gor');
-    if (nd === 'iz') return sebep(); if (nd === 'ev') return S.nd[n] && rnd() < .7 ? de('cv_bas') : de('cv_ev'); if (nd === 'oy') return de('cv_oy'); if (nd === 'sz') return de('cv_sz');
+    if (sr === 'kim') { const [b, P] = enSup(S, n); return b !== null && P[b] > .5 ? de('cv_kim', b) : de('cv_bil'); } if (sr === 'gir') { const c = defim(S, n).find(x => ['gel', 'gla', 'bos', 'cal'].includes(x.k) && !koydu(S, n, x)); return c && (t === 'k' || c.k === 'gel') ? kartSoz(S, c) : f(['cv_gi1', 'cv_gi2']); } if (sr === 'sus' || nd === 'sus') return cik || rnd() < .6 ? sebep() : f(['cv_sus']); if (sr === 'gece') return sebep();
+    if (nd === 'iz') return sebep(); if (nd === 'ev') return S.nd[n] && rnd() < .7 ? de('cv_bas') : sebep(); if (nd === 'oy') return de('cv_oy'); if (nd === 'sz') return de('cv_sz');
     if (nd === 'jan') return k.rol === 'jandarma' ? { ...de('cv_jy2', q.kim), z: 0, nd: 'yal' } : t === 'v' && kimS !== null && !S.yj && !S.K.some(x => !x.sag && x.rol === 'jandarma') && rnd() < .35 ? de('cv_jy2', q.kim) : r && t === 'k' && !S.ri[n] ? rol(taze(S, ['cv_if1', 'cv_if2'], 1)) : de('cv_jy1');
     if (nd === 'bek') { if (k.rol === 'sifaci') return rol('cv_rol'); if (t !== 'k' && !S.ri[n] && say(S.rl, 'sifaci') > S.K.filter((x, m) => m !== n && (x.sag ? S.ri[m] === 'sifaci' : x.rol === 'sifaci')).length) { k.yr = 'sifaci'; return rolSoz(S, n, 'sifaci', 'cv_rol'); } return f(['cv_if1', 'cv_if2']); }
     if (r && !S.ri[n] && (cok || r === 'koylu') && rnd() < .7) return rol(taze(S, ['cv_if1', 'cv_if2'], 1)); return kimS !== null && rnd() < .35 ? f(['cv_sen'], kimS) : f(['cv_if1', 'cv_if2']);
@@ -133,8 +160,25 @@
     P.push(z); return { ...D.bir(...P), id: z.id, h: z.h, k: z.k, z: z.z, nd: z.nd, ...(r && !S.ri[n] ? { rol: r } : {}) };
   }
 
+  /* ---------- yüzleşme ve kuyu başı ---------- */
+  // Bilgisayarlar çelişen iki kişiyi karşı karşıya getirir; çağıran bilgisayar olur
+  function yuzCagir(S) { const L = S.cel.filter(c => c.g === S.tur && c.a !== c.b && S.K[c.a].sag && S.K[c.b].sag && !S.bag.includes(c.a) && !S.bag.includes(c.b) && (S.K[c.a].bot || S.K[c.b].bot) && !(taraf(S.K[c.a]) === 'v' && taraf(S.K[c.b]) === 'v')); if (!L.length) return null; const c = sec(L); return S.K[c.a].bot && (!S.K[c.b].bot || rnd() < .5) ? [c.a, c.b] : [c.b, c.a]; }
+  function yuzSoz(S, n, i) { const de = De(S), f = L => de(taze(S, L, 1)), h = S.yz.a === n ? S.yz.b : S.yz.a; if (S.K[n].rol === 'deli') return f(['cde1', 'cde2', 'del4']); if (i === 0) return de('yz_c', h); if (i === 1) { const c = yerim(S, n); if (c && taraf(S.K[n]) === 'k' && !koydu(S, n, c) && !['sifaci', 'jandarma', 'bekci'].includes(S.K[n].rol)) return kartSoz(S, c); return f(['yz_1', 'yz_3', 'yz_4']); } return f(['yz_1', 'yz_2', 'yz_4']); }
+  function yuzOy(S, n) { const P = puan(S, n), { a, b } = S.yz, x = P[b] - P[a]; if (S.K[n].rol === 'deli') return sec(['a', 'b', 'i']); if (Math.abs(x) < .35) return rnd() < .5 ? 'i' : x > 0 ? 'a' : 'b'; return x > 0 ? 'a' : 'b'; }
+  // Kuyu başında fısıltı: köylü bildiğini ya da şüphesini, cin yalanını söyler
+  function fisAc(S, n, h) {
+    const k = S.K[n], t = taraf(k), P = puan(S, n), A = sagL(S).filter(m => m !== n && m !== h), b = enb(A.filter(m => !(t === 'v' && taraf(S.K[m]) === 'v')), m => P[m] + rnd() * .4); if (k.rol === 'deli') return 'Kuyunun dibinde biri yaşıyor. Bana selam söyledi.'; if (b === null) return 'İkimiz kaldık sayılır. Sen ne düşünüyorsun?';
+    const H = (S.hb[n] || []).filter(x => x.v && S.K[x.v.h] && S.K[x.v.h].sag && x.v.h !== h && ['s', 't'].includes(x.v.k)).pop(); if (t === 'k' && H && ['jandarma', 'bekci'].includes(k.rol)) return H.v.k === 's' ? `Kimseye deme, ben ${RAD(k.rol)}. ${ad(S, H.v.h)}, gece onu yakaladım. Oyunu ona ver.` : `Kimseye deme, ben ${RAD(k.rol)}. ${ad(S, H.v.h)}, temiz çıktı.`;
+    const c = t === 'k' ? defim(S, n).find(x => x.h === b || ['bos', 'kil'].includes(x.k)) : null; if (c) return `${kartSoz(S, c).m} Meydanda söylemedim, sana söylüyorum.`; if (t === 'v' && rnd() < .4) return `Gece ${ad(S, b)} evinden çıkarken gördüm. Meydanda söylersem bana sararlar, sen söyle.`; return `Benim gözüm ${ad(S, b)} üstünde. Sen ne dersin?`;
+  }
+  function fisCevap(S, n, h, m) {
+    const k = S.K[n], t = taraf(k), P = puan(S, n), R = oku(S, h, m), r = t === 'k' ? k.rol : yalanRol(S, n), x = R.id.find(q => q.h !== n); if (k.rol === 'deli') return sec(['Yavaş konuş, kuyu duyar.', 'Ben padişahım, sen kimsin?']); const nt = k.nt = k.nt || {}; if (x) nt[x.h] = Math.max(-1.6, Math.min(1.6, (nt[x.h] || 0) + (x.k === 's' ? .7 : -.7)));
+    if (R.id.some(q => q.h === n && q.k === 's')) return 'Beni buraya suçlamaya mı çağırdın? Yanlış kapıdasın.'; if (/kimsin|rolün|nesin/.test(tr(m))) return P[h] < .4 && r && rnd() < .6 ? `Ben ${rolAd[r]}. Aramızda kalsın.` : 'Kim olduğumu söyleyemem. Ama köyden yanayım.'; if (/nerede|gece|gördün|ne yaptın/.test(tr(m))) { const c = yerim(S, n); return c ? kartSoz(S, c).m : 'Gece evden çıkmadım.'; }
+    if (x) return x.k === 's' ? P[x.h] > -.3 ? `${ad(S, x.h)}, ben de ondan işkilliyim. Oyum onunla.` : `${ad(S, x.h)}, bana temiz geliyor. Acele etme.` : P[x.h] > 1 ? `${ad(S, x.h)}, ben o kadar emin değilim.` : 'Tamam, onun üstüne gitmem.'; if (/kim(den|i|e)?|şüphe|oy/.test(tr(m))) return fisAc(S, n, h); return sec(['Aklımda. Meydanda belli etme.', 'Dikkat et, bize bakıyorlar.', 'Anladım. Oylamada görüşürüz.']);
+  }
+
   /* ---------- gece seslenmesi ve gizli pusula ---------- */
-  function seslen(S, n) { const k = S.K[n], f = L => { const id = taze(S, L); return id && De(S)(id); }; if (k.rol === 'deli') return f(['gs_del']); const s = S.sec[n], ev = !(Number.isInteger(s) && s >= 0) || taraf(k) === 'v' && rnd() < .6, L = ['gs_gor', 'gs_ac', 'gs_kop', 'gs_ses']; if (S.tur > 1) L.push('gs_kap', 'gs_kork'); if (S.tur % 2 === 0 && S.rl.includes('buyucu')) L.push('gs_mez', 'gs_mez'); if (S.rl.includes('avci') && (k.rol === 'avci' || rnd() < .3)) L.push('gs_tuf'); if (ev && rnd() < .5) return f(['gs_ev']) || f(L); return f(L); }
+  function seslen(S, n) { const k = S.K[n], f = L => { const id = taze(S, L); return id && De(S)(id); }; if (k.rol === 'deli') return f(['gs_del']); const ev = (S.cik[n] === undefined || S.cik[n] === 'ev') && !(Number.isInteger(S.sec[n]) && S.sec[n] >= 0) || taraf(k) === 'v' && rnd() < .6, L = ['gs_gor', 'gs_ac', 'gs_kop', 'gs_ses']; if (S.tur > 1) L.push('gs_kap', 'gs_kork'); if (S.tur % 2 === 0 && S.rl.includes('buyucu')) L.push('gs_mez', 'gs_mez'); if (S.rl.includes('avci') && (k.rol === 'avci' || rnd() < .3)) L.push('gs_tuf'); if (ev && rnd() < .5) return f(['gs_ev']) || f(L); return f(L); }
   const RAD = r => X.B[r].ad, PM = (S, c, o) => { const q = D.PUS.find(x => x[0] === c); return q ? q[1].replace('#', o >= 0 ? ad(S, o) : '') : ''; };
   // Bilgisayarın yollayacağı pusula: { h: kime, c: söz, o: kim hakkında, im: imza }. Köylü güvendiğine doğruyu, cin gözüne kestirdiğine yalanı yazar
   function pusula(S, n, gece) {
@@ -182,5 +226,5 @@
       if (/suçsuz|temiz|masum|kefil|güven|bizden|iyi biri/.test(s)) H.forEach(h => R.id.push({ h, k: dg || /güvenm|güvenilm/.test(s) ? 's' : 't' })); else if (/şüphe|cin(?![a-zçğıöşü])|cindir|cinin|üç harfli|karakoncolos|karakorşak|karabasan|ayağı ters|ayakları ters|gölgesi yok|vampir|katil|yalan|suçlu|hain|sürelim|sürün|sürülsün|gitsin|gitmeli|gidecek|kan izi|büyücü|oyum|gördüm|o yaptı|fenersiz|yanlış konuş|saklıyor/.test(s)) H.forEach(h => R.id.push({ h, k: dg ? 't' : 's', ...(iz ? { nd: 'iz', z: 1 } : {}) }));
     } return R;
   }
-  g.KOY_ZEKA = { ADLAR, De, puan, rolDur, geceSec, vasiyet, konu, cevap, savun, seslen, pusula, pusulaAl, PM, gizli, oy, karar, kapat, oku, rnd, kar, sec, rolAd };
+  g.KOY_ZEKA = { ADLAR, De, puan, rolDur, geceSec, nereye, tepki, sahte, kartSoz, yuzCagir, yuzSoz, yuzOy, fisAc, fisCevap, vasiyet, konu, cevap, savun, seslen, pusula, pusulaAl, PM, gizli, oy, karar, kapat, oku, rnd, kar, sec, rolAd };
 })(globalThis);

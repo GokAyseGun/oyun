@@ -51,7 +51,9 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
         gece0: 'İlk gece. Bu gece can alınmaz. Ama pencerelerden bakıyorlar, sizi sayıyorlar.',
         gece1: 'Gece çöktü. Kapınızı sürgüleyin.', gece2: 'Ocaklar söndü. Adınızı çağırana bakmayın.', gece3: 'Köpekler sustu. İyi saatte olsunlar geziyor.', gece4: 'Ay bulutun arkasına girdi. Üç harflilerin vaktidir.', gece5: 'Çeşme kendi kendine akmaya başladı. Kimse suya inmesin.', gece6: 'Rüzgâr kesildi. Yaprak kıpırdamıyor. Biri kapıları dinliyor.',
         ay1: 'Dolunay çıktı. Mezarlıktan duman yükseliyor.', ay2: 'Ay tepsi gibi. Mezar taşlarının gölgesi uzadı. Biri toprağı eşeliyor.', ay3: 'Dolunay var. Bu gece yalnız üç harflilerden değil, insandan da korkun.',
-        iz1: 'Bakın. Köyde biri geziyor.', iz2: 'Kapılar gıcırdadı. Gölgelere iyi bakın.', iz3: 'Bir kandil yandı, bir kandil söndü. Kim çıktı, kim girdi?', iz4: 'Ayak sesi var. Topuğu önde basıyor.', iz5: 'Perdenizi aralayın. Ama sakın ses etmeyin.', kahve: 'Kahvenin ışığı yanıyor. İki gölge karşı karşıya.', fenersiz: 'Dikkat edin. Birinin elinde fener yok.', mezar: 'Mezarlıkta biri var. Toprağı eşeliyor.', ses: 'Bir pencere açıldı. Biri sesleniyor.',
+        iz1: 'Bakın. Köyde biri geziyor.', iz2: 'Kapılar gıcırdadı. Gölgelere iyi bakın.', iz3: 'Bir kandil yandı, bir kandil söndü. Kim çıktı, kim girdi?', iz4: 'Ayak sesi var. Topuğu önde basıyor.', iz5: 'Perdenizi aralayın. Ama sakın ses etmeyin.', yol1: 'Gece yarısı. Bir kapı çalınıyor. Ses tanıdık.', yol2: 'Kapılar çalınıyor. Açan da var, nefesini tutan da.', yol3: 'Yolda iki gölge karşılaştı. Biri selam verdi.', yol4: 'Dışarıda ayak sesi var. Fenerini kıs.',
+        yuz1: 'İki kişi karşı karşıya. Biri yalan söylüyor. Belki ikisi de.', yuz2: 'Yüz yüze durun. Köy sizi dinliyor.', cel1: 'İki söz birbirini tutmadı.', cel2: 'Biri yalan söylüyor. Köy duydu.', ters1: 'Bir eşikte ters ayak izi var. Gerçek mi, birinin oyunu mu?',
+        kahve: 'Kahvenin ışığı yanıyor. İki gölge karşı karşıya.', fenersiz: 'Dikkat edin. Birinin elinde fener yok.', mezar: 'Mezarlıkta biri var. Toprağı eşeliyor.', ses: 'Bir pencere açıldı. Biri sesleniyor.',
         sabah01: 'Gün ağardı. Herkes yerinde. Kapılar bir bir açıldı.', sabah02: 'Horozlar öttü. Bu gece kimse eksilmedi. Şükredin, ama sevinmeyin.', sabah11: 'Gün ağardı. Bir evin ocağı tütmüyor.', sabah12: 'Sabah oldu. Bir kapı açılmadı. Önünde kargalar bekliyor.', sabah21: 'Gün ağardı. Birden fazla kapı açılmadı. Köye kıran girmiş.',
         cin1: 'Yatağında buz gibiydi. Yüzü ters dönmüş, gözleri açık kalmıştı.', cin2: 'Kapısı içeriden sürgülüydü. Küllerin üstünde ayak izleri vardı. Topukları önde.', cin3: 'Sofra iki kişilik kurulmuştu. Karşısındaki tabağa kimse dokunmamıştı.', cin4: 'Aynası duvara çevrilmişti. Tırnaklarının altı is doluydu.', cin5: 'Gece kapıyı açmış. Gelen, anasının sesiyle seslenmiş.', cin6: 'Yorganın altında kendisi yoktu. Bir avuç saç, bir avuç kül vardı.',
         buyu1: 'Eşiğinden kırk düğümlü bir ip çıktı. Kendisi kaskatıydı.', buyu2: 'Yastığının altında adı yazılı bir muska bulundu. Mürekkebi daha kurumamıştı.', buyu3: 'Ağzı iplikle dikilmişti. Mezarlıkta bir çukur kazılmış, içi boştu.',
@@ -79,6 +81,13 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
         vs_s1: 'Vasiyeti hepimiz duyduk. {}, rahmetli senin adını yazmış.', vs_s2: 'Rahmetli görmeden yazmazdı. {}, buna ne diyeceksin?', vs_t1: '{}, rahmetli onun için temiz yazmış. Ona dokunmayalım.',
         iz_f1: '{}, gece evinden elinde fenerle biri çıktı. Nereye gidiyordun?', iz_f2: '{}, gece kapın açıldı, gördüm. Hayırdır?', iz_s1: '{}, gece evinden fenersiz biri çıktı. Karanlıkta yolunu kim bulur?', iz_s2: 'Fenersiz gezen bir şey saklıyordur. {}, o gölge senin kapından çıktı.', iz_g1: '{}, gece evine fenerli biri girdi. Kimdi o?', iz_g2: '{}, gece evine fenersiz biri girdi. Sana bir şey oldu mu?', iz_o1: '{}, ölmeden önce evine bir gölge girdi. Hepimiz gördük.', iz_b1: '{}, gece kapının önünde biri bekledi. Haberin var mı?', iz_m1: 'Dolunayda mezarlıkta biri geziyordu. Büyücü aramızda.', iz_k1: 'Kahvenin ışığı yanıyordu. Kahveci kimi oyaladı, söylesin.', iz_ev: '{}, gece evdeyim diye bağırdın. Peki evinden çıkan kimdi?', iz_cok: '{}, bu kaçıncı gece evinden çıkıyorsun?',
         cv_su: 'Çeşmeye indim, evde su kalmamıştı.', cv_ah: 'Ahıra indim, hayvan huysuzlanmıştı.', cv_od: 'Odun almaya çıktım, ocak sönüyordu.', cv_ev: 'Ben evimden çıkmadım. Gözün seni yanıltmış.', cv_ka: 'Kahveye çağırdılar, oturdum, döndüm. Kahveci bilir.', cv_gi1: 'Kim girdi bilmiyorum. Uyuyordum, sabah eşikte çamur vardı.', cv_gi2: 'Kapım çalındı, açmadım. Sabaha kadar oturdum.', cv_gor: 'Gece evimdeydim, bir şey görmedim.', cv_isi: 'Gece işim vardı. Ne işi, onu sormayın, köyün iyiliği için.', cv_sak: 'Kim olduğumu söylersem gece kapımı çalarlar. Ama köyden yanayım.', cv_rol: 'Madem sordun, söyleyeyim.', cv_if1: 'İftira bu! Elinde ne var, onu söyle!', cv_if2: 'Beni suçlamak kolay. Delilin varsa göster.', cv_sen: 'Önce sen anlat. {}, gece sen neredeydin?', cv_son: 'Söyledim ya, bir daha sorma.', cv_oy: 'Dün yanıldım, saklamam. Hepimiz yanıldık.', cv_sz: 'Emin değildim, o yüzden kalsın dedim.', cv_jy1: 'Yalan söylüyor! Gerçek Jandarma o değil!', cv_jy2: 'Asıl Jandarma benim! {}, sen kimsin?', cv_sus: 'Çok konuşan çok yanılır. Ben dinliyordum.', cv_bil: 'Daha emin değilim. Acele etmem.', cv_kim: 'Benim gözüm birinde. {}, ondan şüpheleniyorum.', cv_bas: 'Evdeydim dedim, çünkü korktum. Bir ara çıktım, doğru.',
+        kt_ev: 'Ben akşam evimden çıkmadım.', kt_ces: 'Akşam çeşmeye indim, suyumu doldurup döndüm.', kt_kah: 'Akşam kahvede oturdum, çayımı içip döndüm.', kt_mez: 'Akşam mezarlığa uğradım, rahmetlilere dua ettim.', kt_mhz: 'Gece Ağanın mahzeninde kilitliydim.',
+        kt_gac: '{}, akşam onun evindeydim. Kapıyı açtı, oturduk.', kt_gyo: '{}, akşam kapısını çaldım. Evde yoktu.', kt_gse: '{}, akşam kapısını çaldım. İçeride ses vardı, açmadı.', kt_gel: '{}, akşam bana geldi. Oturduk, çay içtik.', kt_gla: '{}, akşam kapıma geldi. Açmadım.', kt_bos: 'Gece kapım çalındı. Açtım, kimse yoktu.', kt_cal: 'Gece kapım çalındı, açmadım. Ayak sesi uzaklaştı.',
+        kt_gor: '{}, gece onu dışarıda gördüm. Evinde değildi.', kt_gcs: '{}, akşam çeşmenin başındaydı. Gözümle gördüm.', kt_gkh: '{}, akşam kahvedeydi. Ben de oradaydım.', kt_gmz: '{}, akşam mezarlıktaydı. Gözümle gördüm.', kt_kap: '{}, gece onun kapısı çalındı, sesini duydum.', kt_kil: 'Gece fenersiz birini gördüm. Yüzünü seçemedim.',
+        kl_0: 'Kara çarşafa bürünmüştü.', kl_1: 'Başında kasket vardı.', kl_2: 'Omzunda yün şal vardı.', kl_3: 'Elinde uzun bir değnek vardı.', kl_4: 'Beli büküktü, bastonla yürüyordu.', kl_5: 'Sırtında çuval vardı.',
+        cel_1: '{}, sözün başkasının sözüne uymuyor. Bir açıkla.', cel_2: 'İki söz birbirini tutmuyor. {}, yalan söyleyen sen misin?', cv_ce1: 'Ben doğruyu söyledim, sözümün arkasındayım.', cv_ce2: 'Karanlıktı, yanılmış olabilirim. Ama yalan söylemedim.',
+        is_t: '{}, eşiğinde ters ayak izi var. Buna ne diyeceksin?', is_k: '{}, kapın sabaha kadar açık kalmış. Kim geldi?', cv_is: 'O izi başkası bırakmış. Beni yakmak istiyorlar.', kf_1: 'Kuyunun başında fısıldaşanları gördüm. Ne konuştunuz, söyleyin.',
+        yz_c: '{}, çık karşıma, yüzüme söyle.', yz_1: 'Ben gördüğümü söylüyorum. Yalanım varsa iki gözüm aksın.', yz_2: 'Yüzüme bak da öyle söyle.', yz_3: 'Sen önce kendi gecenin hesabını ver.', yz_4: 'Bu köy beni bilir, yalanım olmaz.',
         yr_i1: 'Aklıma yattı. Onun üstüne gitmeyelim.', yr_i2: 'Doğru söylüyor olabilir. Başkasına da bakalım.', yr_k1: 'Bu cevap bana yetmedi.', yr_k2: 'Hep aynı bahane. Ben inanmadım.', yr_j1: 'Jandarma söylüyorsa bildiği vardır. {}, sana yol göründü.', yr_j2: 'Her Jandarmayım diyene inanmam. Önce bir düşünelim.', yr_r1: 'İki kişi aynı işi sahiplenemez. Biri yalan söylüyor.', yr_r2: '{}, o dediğin bu köyde yok. Yalanını yakaladık.', yr_r3: 'Onu toprağa verdik, sen nereden çıktın? {}, yalan söylüyorsun.', yr_b1: 'O dediğin benim. {}, yalanını herkesin önünde yakaladım.', yr_s1: '{}, sana soruldu, niye susuyorsun?', yr_d1: '{}, ağzını açıyor, sesi çıkmıyor. Göğsüne Karabasan çökmüş.', yr_de: 'Onun dediğine bakmayın, aklı başında değil.',
         sp_s1: '{}, hiç sesin çıkmıyor. Bir şey mi saklıyorsun?', sp_o1: '{}, masumu sürerken senin de elin havadaydı. Unutmadım.', sp_z1: 'Elimde bir şey yok, içime doğuyor. {}, sana güvenemiyorum.', sp_z2: '{}, bu sabah yüzüme bakamadın.', sp_z3: '{}, gece lamban çok geç söndü.', sp_k1: 'Ben de ondan şüpheleniyorum. {}, seni bir daha dinleyelim.', sp_k2: '{}, o gölgeyi ben de gördüm.', sp_t1: 'Ben aynı fikirde değilim. {}, bana köyden yana geliyor.', sp_t2: 'Acele etmeyin. {}, suçlu olsa böyle konuşmazdı.', sp_y1: '{}, bir öyle bir böyle konuşuyorsun. Hangisine inanalım?',
         sr_1: '{}, sen hiç konuşmadın. Gece ne gördün?', sr_2: '{}, gece neredeydin?', sr_3: '{}, sen kimsin, açık konuş.', sr_4: '{}, sen kimden şüpheleniyorsun?',
@@ -97,6 +106,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
         cv_su: { cv: 'iz' }, cv_ah: { cv: 'iz' }, cv_od: { cv: 'iz' }, cv_ev: { cv: 'yok' }, cv_ka: { cv: 'iz' }, cv_gi1: { cv: 'gir' }, cv_gi2: { cv: 'gir' }, cv_gor: { cv: 'yok' }, cv_isi: { cv: 'isi' }, cv_sak: { cv: 'sak' }, cv_rol: { cv: 'rol' }, cv_if1: { cv: 'ift' }, cv_if2: { cv: 'ift' }, cv_sen: { cv: 'ift', sr: 'gece' }, cv_son: { cv: 'son' }, cv_oy: { cv: 'oy' }, cv_sz: { cv: 'oy' }, cv_jy1: { cv: 'jan' }, cv_jy2: { cv: 'jan', rol: 'jandarma', k: 's', z: 1, nd: 'yal' }, cv_sus: { cv: 'sus' }, cv_bil: { cv: 'kim' }, cv_kim: { cv: 'kim', k: 's', z: 1, nd: 'ic' }, cv_bas: { cv: 'iz' },
         yr_i1: { yr: 'i' }, yr_i2: { yr: 'i' }, yr_k1: { yr: 'k' }, yr_k2: { yr: 'k' }, yr_j1: { k: 's', z: 1, nd: 'kat' }, yr_r2: { k: 's', nd: 'yal' }, yr_r3: { k: 's', nd: 'yal' }, yr_b1: { k: 's', nd: 'yal' }, yr_s1: { sr: 'sus' },
         sp_s1: { k: 's', z: 1, nd: 'sus' }, sp_o1: { k: 's', z: 1, nd: 'oy' }, sp_z1: { k: 's', z: 1, nd: 'ic' }, sp_z2: { k: 's', z: 1, nd: 'ic' }, sp_z3: { k: 's', z: 1, nd: 'ic' }, sp_k1: { k: 's', z: 1, nd: 'kat' }, sp_k2: { k: 's', z: 1, nd: 'kat' }, sp_t1: { k: 't', z: 1, nd: 'ic' }, sp_t2: { k: 't', z: 1, nd: 'ic' }, sp_y1: { k: 's', z: 1, nd: 'yal' },
+        kt_gyo: { sr: 'gece' }, kt_gor: { sr: 'gece' }, kt_gmz: { sr: 'gece' }, kt_gse: { sr: 'gir' }, kt_kap: { sr: 'gir' }, cel_1: { k: 's', z: 1, nd: 'cel' }, cel_2: { k: 's', z: 1, nd: 'cel' }, is_t: { k: 's', z: 1, nd: 'is' }, is_k: { sr: 'gir' }, cv_ce1: { cv: 'ift' }, cv_ce2: { cv: 'iz' }, cv_is: { cv: 'ift' },
         sr_1: { sr: 'sus' }, sr_2: { sr: 'gece' }, sr_3: { sr: 'rol' }, sr_4: { sr: 'kim' }, oy_1: { oy: 1 }, oy_2: { oy: 1 }, oy_3: { oy: -1 }, oy_4: { oy: 1 }, ps_s1: { k: 's', z: 1, nd: 'ps' }, ps_t1: { k: 't', z: 1, nd: 'ps' }, del3: { k: 's', z: 1, nd: 'deli' }, kan1: { k: 's', z: 1, nd: 'ic' }, kan2: { k: 's', z: 1, nd: 'ic' }, kan3: { k: 's', z: 1, nd: 'ic' }, sv_5: { k: 's', z: 1, nd: 'iz' }, sv_6: { k: 's', z: 1, nd: 'ic' }, sv_7: { k: 's', z: 1, nd: 'ic' } };
     try {
         for (var _b = __values(['muhtar', 'sifaci', 'bekci', 'jandarma', 'aga', 'avci', 'falci', 'kahveci', 'koylu']), _c = _b.next(); !_c.done; _c = _b.next()) {
@@ -115,10 +125,61 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
         suc: [['iz_s1', 'Gece evinden fenersiz biri çıktı'], ['iz_f1', 'Gece evinden fenerli biri çıktı'], ['jan_s2', 'Jandarmayım, evini aradım: şüpheli', 'jandarma'], ['bek_s2', 'Bekçiyim, ölenin evine girdi', 'bekci'], ['kah_s1', 'Kahveciyim, onu oyaladım, kimse ölmedi', 'kahveci'], ['iz_ev', '“Evdeyim” dedi ama evinden biri çıktı'], ['sp_o1', 'Masumu sürerken o da el kaldırdı'], ['sp_y1', 'Bir öyle bir böyle konuşuyor'], ['sp_s1', 'Hiç sesi çıkmıyor'], ['sp_z1', 'Kanıtım yok, içime doğuyor']],
         kef: [['jan_t1', 'Evine baktım, temiz'], ['kah_t1', 'Kahveciyim, o gece yanımdaydı', 'kahveci'], ['sp_t1', 'Bana köyden yana geliyor'], ['sp_t2', 'Suçlu olsa böyle konuşmazdı']],
         sor: [['sr_2', 'Gece neredeydin?'], ['sr_3', 'Sen kimsin?'], ['sr_4', 'Kimden şüpheleniyorsun?'], ['sr_1', 'Hiç konuşmadın, ne gördün?']],
-        cev: [['cv_su', 'Çeşmeye indim'], ['cv_ah', 'Ahıra indim'], ['cv_od', 'Odun almaya çıktım'], ['cv_ka', 'Kahveye çağırdılar'], ['cv_ev', 'Evimden çıkmadım'], ['cv_gor', 'Evdeydim, bir şey görmedim'], ['cv_gi1', 'Kim girdi bilmiyorum'], ['cv_isi', 'İşim vardı, sormayın'], ['cv_sak', 'Kim olduğumu söyleyemem'], ['cv_if1', 'İftira bu, kanıtın ne?'], ['cv_jy1', 'O gerçek Jandarma değil'], ['cv_oy', 'Dün yanıldım, saklamam'], ['cv_sus', 'Dinliyordum']],
-        oy: [['oy_1', 'Oyum sana']], bos: [['oy_3', 'Bugün kimseyi sürmeyelim'], ['ol_01', 'Kimse ölmedi, Şifacı yetişmiştir'], ['iz_k1', 'Kahveci kimi oyaladı, söylesin'], ['iz_m1', 'Mezarlıkta biri geziyordu'], ['bos5', 'Bir şey bilen şimdi söylesin']],
+        cev: [['cv_su', 'Çeşmeye indim'], ['cv_ka', 'Kahveye çağırdılar'], ['cv_ev', 'Evimden çıkmadım'], ['cv_gor', 'Evdeydim, bir şey görmedim'], ['cv_gi1', 'Kim girdi bilmiyorum'], ['cv_gi2', 'Kapım çalındı, açmadım'], ['cv_ce1', 'Doğruyu söyledim, arkasındayım'], ['cv_ce2', 'Karanlıktı, yanılmış olabilirim'], ['cv_is', 'O izi başkası bıraktı'], ['cv_isi', 'İşim vardı, sormayın'], ['cv_sak', 'Kim olduğumu söyleyemem'], ['cv_if1', 'İftira bu, kanıtın ne?'], ['cv_jy1', 'O gerçek Jandarma değil'], ['cv_oy', 'Dün yanıldım, saklamam'], ['cv_sus', 'Dinliyordum']],
+        oy: [['oy_1', 'Oyum sana']], bos: [['oy_3', 'Bugün kimseyi sürmeyelim'], ['ol_01', 'Kimse ölmedi, Şifacı yetişmiştir'], ['iz_k1', 'Kahveci kimi oyaladı, söylesin'], ['iz_m1', 'Mezarlıkta biri geziyordu'], ['kf_1', 'Kuyu başında ne fısıldaştınız?'], ['bos5', 'Bir şey bilen şimdi söylesin']],
         sav: [['sv_1', 'Yanlış kişiyi yargılıyorsunuz'], ['sv_2', 'Ayaklarıma bakın, düz basıyorum'], ['sv_3', 'Beni sürseniz de kapınız çalınır'], ['sv_4', 'Bir gölgeye bakıp adam sürülmez'], ['cv_sak', 'Kim olduğumu söyleyemem, köydenim']], svk: [['sv_5', 'Ona bakın, asıl onun evinden çıktılar'], ['sv_6', 'Asıl suçlu o'], ['sv_7', 'Beni suçlayan kendini saklıyor']],
+        yuz: [['yz_1', 'Gördüğümü söylüyorum, yalanım yok'], ['yz_2', 'Yüzüme bak da öyle söyle'], ['yz_3', 'Önce kendi gecenin hesabını ver'], ['yz_4', 'Bu köy beni bilir'], ['cv_ce2', 'Karanlıktı, yanılmış olabilirim']],
         gece: [['gs_kap', 'Kapımda biri var!'], ['gs_ev', 'Evdeyim, ışığım yanıyor!'], ['gs_gor', 'Dışarıda biri geziyor!'], ['gs_tuf', 'Kapıma gelene tüfek sıkarım!'], ['gs_ac', 'Kimseye kapı açmayın!'], ['gs_kop', 'Köpekler deliye döndü!'], ['gs_mez', 'Mezarlıktan ses geliyor!'], ['gs_ses', 'Kapısı çalınan seslensin!'], ['gs_kork', 'Beni unutmayın!']]
+    };
+    var KT = { ev: ['Evimden çıkmadım', 0, '', 'Evdeydim'], ces: ['Çeşmeye indim', 0, '', 'Çeşmeye indim'], kah: ['Kahvede oturdum', 0, '', 'Kahvedeydim'], mez: ['Mezarlığa uğradım', 0, '', 'Mezarlığa uğradım'], mhz: ['Ağa’nın mahzenindeydim', 0, '', 'Mahzendeydim'],
+        gac: ['# evindeydim, oturduk', 1, 'git', '#, beni içeri aldı'], gyo: ['# kapısını çaldım, evde yoktu', 1, 'git', '#, evde yoktu'], gse: ['# kapısını çaldım, içeride ses vardı, açmadı', 1, 'git', '#, kapıyı açmadı'], gel: ['# bana geldi, oturduk', 1, 'gel', '#, bana geldi'], gla: ['# kapıma geldi, açmadım', 1, 'gel', '#, kapıma geldi'],
+        bos: ['Kapım çalındı, açtım, kimse yoktu', 0, '', 'Kapım çalındı, kimse yoktu'], cal: ['Kapım çalındı, açmadım', 0, '', 'Kapım çalındı, açmadım'], gor: ['# dışarıdaydı, gördüm', 1, 'gor', '#, dışarıdaydı'], gcs: ['# çeşmenin başındaydı', 1, 'gor', '#, çeşmedeydi'], gkh: ['# kahvedeydi', 1, 'gor', '#, kahvedeydi'], gmz: ['# mezarlıktaydı', 1, 'gor', '#, mezarlıktaydı'], kap: ['# kapısı çalındı, duydum', 1, 'gor', '#, kapısı çalındı'], kil: ['Fenersiz birini gördüm', 0, '', 'Fenersiz birini gördüm'] };
+    var KILIK = ['Kara çarşaflı', 'Kasketli', 'Yün şallı', 'Uzun değnekli', 'Beli bükük, bastonlu', 'Sırtı çuvallı'];
+    var olgu = function (n, c) { var h = c.h; switch (c.k) {
+        case 'ev': return [[n, 1, 'ev']];
+        case 'ces':
+        case 'kah':
+        case 'mez': return [[n, 1, c.k]];
+        case 'mhz': return [[n, 1, 'mah']];
+        case 'gac':
+        case 'gse': return [[n, 1, 'm' + h], [h, 1, 'ev']];
+        case 'gyo': return [[n, 1, 'm' + h], [h, 0, 'ev']];
+        case 'gel':
+        case 'gla': return [[n, 1, 'ev'], [h, 1, 'm' + n]];
+        case 'gor': return [[h, 0, 'ev']];
+        case 'gcs': return [[h, 1, 'ces']];
+        case 'gkh': return [[h, 1, 'kah']];
+        case 'gmz': return [[h, 1, 'mez']];
+    } return []; };
+    var celisir = function (a, x, b, y) {
+        var e_2, _a, e_3, _b;
+        try {
+            for (var _c = __values(olgu(a, x)), _d = _c.next(); !_d.done; _d = _c.next()) {
+                var p = _d.value;
+                try {
+                    for (var _e = (e_3 = void 0, __values(olgu(b, y))), _f = _e.next(); !_f.done; _f = _e.next()) {
+                        var q = _f.value;
+                        if (p[0] === q[0] && (p[1] && q[1] ? p[2] !== q[2] : p[1] !== q[1] && p[2] === q[2]))
+                            return p[0];
+                    }
+                }
+                catch (e_3_1) { e_3 = { error: e_3_1 }; }
+                finally {
+                    try {
+                        if (_f && !_f.done && (_b = _e.return)) _b.call(_e);
+                    }
+                    finally { if (e_3) throw e_3.error; }
+                }
+            }
+        }
+        catch (e_2_1) { e_2 = { error: e_2_1 }; }
+        finally {
+            try {
+                if (_d && !_d.done && (_a = _c.return)) _a.call(_c);
+            }
+            finally { if (e_2) throw e_2.error; }
+        }
+        return -1;
     };
     var PUS = [['sup', '#, ona dikkat et. Bizden değil.', 'Şu kişi şüpheli'], ['tem', '#, temiz. Ona güvenebilirsin.', 'Şu kişi temiz'], ['oy', 'Bugün oyunu # için kullan.', 'Oyunu şuna ver'], ['oyma', 'Bugün # için el kaldırma.', 'Şuna oy verme'], ['koru', 'Bu gece # korunmalı, sıra onda.', 'Bu gece şunu koru'], ['bak', 'Bu gece # evinde olacak mı, bir bak.', 'Bu gece şunun evine bak'], ['uyar', 'Bu gece kapını sakın açma. Sıra sende.', 'Bu gece sıra sende'], ['kim', 'Sen kimsin? Bana söyle, kimseye demem.', 'Sen kimsin?'], ['bil', 'Kim olduğunu biliyorum.', 'Kim olduğunu biliyorum'], ['dost', 'İkimiz aynı taraftayız. Birbirimizi kollayalım.', 'Aynı taraftayız']];
     var parca = function (m) { return m.split('{}').map(function (x) { return x.replace(/^[.,!]\s*/, '').trim(); }); }, pid = function (id, i, n) { return n > 1 ? id + '_' + i : id; };
@@ -158,7 +219,7 @@ var __spreadArray = (this && this.__spreadArray) || function (to, from, pack) {
     var KADIN = new Set('Ayşe Aslı Asuman Aylin Aynur Aysel Aysun Ayten Banu Begüm Belgin Berna Burcu Büşra Canan Cemre Ceren Çağla Çiğdem Damla Defne Demet Derya Dilek Duygu Ebru Ece Eda Elif Emel Emine Esin Esra Eylül Ezgi Fadime Fatma Figen Filiz Gamze Gizem Gonca Gül Gülay Gülcan Gülşen Hacer Halime Handan Hatice Havva Hayriye Hülya Ilgın İlknur İpek İrem Kübra Leyla Melek Melike Melis Meltem Meral Merve Meryem Mine Müge Nalan Nazlı Nermin Neslihan Nilay Nilgün Nuray Nurcan Özge Özlem Pelin Pınar Seda Selin Selma Semra Serap Sevda Sevgi Sevim Sevinç Sibel Songül Şebnem Şenay Şengül Şerife Tuğba Tuğçe Tülay Türkan Yağmur Yasemin Yeliz Zehra Zeliha Zeynep'.split(' ').map(slug)), cinsi = function (ad) { return KADIN.has(slug(ad).split('-')[0]) ? 'k' : 'e'; };
     var SESI = { 'hasan-dayi': ['e2', .95], 'emine-teyze': ['k2', 1], 'nuri-usta': ['e3', 1], 'fadime-nine': ['k2', .91], 'coban-ali': ['e1', 1.05], 'zeliha-abla': ['k1', .97], 'bakkal-riza': ['e3', 1.06], 'hatce-gelin': ['k1', 1.06], 'demirci-osman': ['e2', 1.02], 'naciye-hala': ['k2', 1.05], 'terzi-sukru': ['e1', .98], 'sultan-nine': ['k2', .88], 'temel-kaptan': ['e3', .94], 'cemil-amca': ['e2', .9], 'kamil-amca': ['e2', .9] };
     var sesi = function (k, n) { return k.bot ? SESI[slug(k.ad)] || ['e1', 1] : (k.c || cinsi(k.ad)) === 'k' ? [['k1', 1.01], ['k2', 1.07], ['k1', .94], ['k2', .97]][n % 4] : [['e1', 1.01], ['e3', 1.02], ['e2', 1.04], ['e1', .94]][n % 4]; };
-    g.KOY_SOZ = { HIKAYE: HIKAYE, A: A, B: B, M: M, MENU: MENU, PUS: PUS, KADIN: KADIN, cinsi: cinsi, sesi: sesi, de: de, bir: bir, dosyalar: dosyalar, slug: slug, adSes: adSes, ADLAR: ADLAR, INSAN: INSAN, SESI: SESI };
+    g.KOY_SOZ = { HIKAYE: HIKAYE, A: A, B: B, M: M, MENU: MENU, PUS: PUS, KT: KT, KILIK: KILIK, olgu: olgu, celisir: celisir, KADIN: KADIN, cinsi: cinsi, sesi: sesi, de: de, bir: bir, dosyalar: dosyalar, slug: slug, adSes: adSes, ADLAR: ADLAR, INSAN: INSAN, SESI: SESI };
 })(typeof globalThis !== 'undefined' ? globalThis : window);
 
 ;
@@ -177,21 +238,21 @@ var __values = (this && this.__values) || function(o) {
     'use strict';
     var A = g.KOY_SOZ.A, KOY = 'Üç harflileri bul, köyden sürdür.', CIN = 'Sizin sayınız kalanlara eşitlenince köy sizindir.';
     var R = [
-        { id: 'muhtar', ad: 'Muhtar', t: 'k', oz: 'Mührünü basınca oyu ağır çeker.', amac: KOY, gece: 'Geceleri evindesin. Kimden şüphelendiğini işaretle.', gunduz: 'Meydanda mührünü basarsan herkes muhtar olduğunu öğrenir, oyun katlanır. Ama cinler de seni tanır.' },
+        { id: 'muhtar', ad: 'Muhtar', t: 'k', oz: 'Mührünü basınca oyu ağır çeker.', amac: KOY, gece: 'Gücün gündüz. Gece istediğin yere git, kim nerede öğren.', gunduz: 'Meydanda mührünü basarsan herkes muhtar olduğunu öğrenir, oyun katlanır. Ama cinler de seni tanır.' },
         { id: 'sifaci', ad: 'Şifacı', t: 'k', oz: 'Her gece birini ölümden korur.', amac: KOY, gece: 'Bu gece kimi koruyacaksın? Aynı kişiyi üst üste iki gece koruyamazsın. Kendini yalnız bir kez koruyabilirsin.' },
         { id: 'bekci', ad: 'Bekçi', t: 'k', oz: 'Bir evi gözetler, gelenleri görür.', amac: KOY, gece: 'Hangi evin önünde bekleyeceksin? O eve kim geldiyse sabah adını öğrenirsin.' },
         { id: 'jandarma', ad: 'Jandarma', t: 'k', oz: 'Birinin evini arar, şüpheli mi bakar.', amac: KOY, gece: 'Kimin evini arayacaksın? Sabah şüpheli mi, temiz mi öğrenirsin. Karakoncolos temiz görünür, aklında olsun.' },
-        { id: 'aga', ad: 'Ağa', t: 'k', oz: 'Birini gece mahzenine kapatır, sorguya çeker.', amac: KOY, gece: 'Mahzendeki kişiyle yazış, sonra kararını ver. Bu gece kimseyi kapatmadıysan şüphelendiğini işaretle.', gunduz: 'Gündüz birini seç. Gece mahzeninde kilitli kalır: gücünü kullanamaz, ona kimse de dokunamaz. Aynı kişiyi üst üste iki gece kapatamazsın. Masumu öldürürsen bir daha el kaldıramazsın.' },
+        { id: 'aga', ad: 'Ağa', t: 'k', oz: 'Birini gece mahzenine kapatır, sorguya çeker.', amac: KOY, gece: 'Mahzendeki kişiyle yazış, sonra kararını ver. Kimseyi kapatmadıysan sen de köyde gezebilirsin.', gunduz: 'Gündüz birini seç. Gece mahzeninde kilitli kalır: gücünü kullanamaz, ona kimse de dokunamaz. Aynı kişiyi üst üste iki gece kapatamazsın. Masumu öldürürsen bir daha el kaldıramazsın.' },
         { id: 'avci', ad: 'Avcı', t: 'k', oz: 'Tüfeğinde sayılı fişek var.', amac: KOY, gece: 'Kime ateş edeceksin? Emin değilsen tüfeği indir. Köyden birini vurursan tüfeğini gömersin. İlk gece ateş edilmez.' },
-        { id: 'falci', ad: 'Falcı', t: 'k', oz: 'Geceleri ölülerle konuşur.', amac: KOY, gece: 'Fincanı kapat, ruhlara yaz, sana cevap verirler. Sonra kimden şüphelendiğini işaretle.' },
+        { id: 'falci', ad: 'Falcı', t: 'k', oz: 'Geceleri ölülerle konuşur.', amac: KOY, gece: 'Fincanı kapat, ruhlara yaz, sana cevap verirler. Bir yere gitmek de serbest.' },
         { id: 'kahveci', ad: 'Kahveci', t: 'k', oz: 'Gece birini kahvede lafa tutar, o kişi gücünü kullanamaz.', amac: KOY, gece: 'Kimi kahveye çağırıp lafa tutacaksın? Cini tutarsan can yanmaz, Şifacıyı tutarsan köy korumasız kalır. Birini üst üste değil, oyun boyunca en çok iki kez tutabilirsin.' },
-        { id: 'koylu', ad: 'Köylü', t: 'k', oz: 'Gücü yok, aklı ve dili var.', amac: KOY, gece: 'Kapını sürgüle. Kimden şüphelendiğini işaretle.' },
+        { id: 'koylu', ad: 'Köylü', t: 'k', oz: 'Gücü yok, aklı ve dili var.', amac: KOY, gece: 'Gücün yok ama ayağın var. Nereye gidersen sabah anlatacak bir sözün olur.' },
         { id: 'karakon', ad: 'Karakoncolos', t: 'v', oz: 'Cinlerin başı. Kurbanı o seçer, Jandarma’ya temiz görünür.', amac: CIN, gece: 'Zemheride çıkar, adamın önünü keser. Bu gece kimin kapısı çalınacak? Son söz senin.' },
         { id: 'cin', ad: 'Cin', t: 'v', oz: 'İnsan kılığındadır, ayakları terstir. Gece eve girer, canı o alır.', amac: CIN, gece: 'Bu gece kimin kapısını çalacaksın?' },
         { id: 'korsak', ad: 'Karakorşak', t: 'v', oz: 'Tanıdık bir sesle seslenir, birinin gerçekte kim olduğunu öğrenir.', amac: CIN, gece: 'Kimin kapısında, anasının sesiyle sesleneceksin? Sabah gerçek rolünü öğrenirsiniz.' },
         { id: 'basan', ad: 'Karabasan', t: 'v', oz: 'Birinin göğsüne çöker, ertesi gün sesi çıkmaz.', amac: CIN, gece: 'Kimin göğsüne çökeceksin? Yarın meydanda tek söz edemez.' },
-        { id: 'deli', ad: 'Köyün Delisi', t: 'y', oz: 'Köyden sürülmek ister.', amac: 'Köyü kandır, seni sürsünler. Sürüldüğün an kazanırsın.', gece: 'Yarın ne saçmalayacağını düşün. Kimden şüphelendiğini işaretle.' },
-        { id: 'kanli', ad: 'Kan Davalı', t: 'y', oz: 'Hasmını köyden sürdürmek ister.', amac: 'Hasmını meydanda suçla, köyden sürdür. Hasmın gece ölürse aklını kaçırır, Köyün Delisi olursun.', gece: 'Hasmını nasıl suçlayacağını düşün. Kimden şüphelendiğini işaretle.' },
+        { id: 'deli', ad: 'Köyün Delisi', t: 'y', oz: 'Köyden sürülmek ister.', amac: 'Köyü kandır, seni sürsünler. Sürüldüğün an kazanırsın.', gece: 'Gez dolaş, kendini göster. Yarın ne saçmalayacağını da düşün.' },
+        { id: 'kanli', ad: 'Kan Davalı', t: 'y', oz: 'Hasmını köyden sürdürmek ister.', amac: 'Hasmını meydanda suçla, köyden sürdür. Hasmın gece ölürse aklını kaçırır, Köyün Delisi olursun.', gece: 'Hasmının gecesini öğren, yarın yüzüne vur.' },
         { id: 'buyucu', ad: 'Büyücü', t: 'y', oz: 'Dolunayda mezarlıkta büyü yapar. Ona cinler bile dokunamaz.', amac: 'Köyde en sona sen kal.', gece: 'Dolunay var. Kimin adını muskaya yazacaksın? Büyü eşiğe gömülür, o gece o eve gelenler de sağ çıkmaz.' },
         { id: 'kacak', ad: 'Kaçak', t: 'y', oz: 'Tek derdi sağ kalmak.', amac: 'Oyun bittiğinde sağ ol, kim kazanırsa kazansın sen de kazanırsın.', gece: 'Muskanı takarsan bu gece kimse seni öldüremez. Muskan sayılı, iyi kullan.' }
     ];
@@ -220,7 +281,7 @@ var __values = (this && this.__values) || function(o) {
     var sabah = function (ol, c) { var e = sah(c), L = [{ t: 0, s: (ol.length ? 7600 : 8200) * e }]; var t = L[0].s; ol.forEach(function (o, i) { var s = olS(o, e); L.push({ t: t, s: s, i: i }); t += s; }); return { L: L, top: t, ac: AC * e, vt: VT * e }; };
     var SU = 5800, RO = SU + 6200, sonucS = function (s, c) { return (s.sur ? RO + 5000 + vasS(s.vs) + (s.deli ? 3800 : 0) : 7200) * sah(c); };
     var KAZ = { koy: ['Karakoyak kurtuldu', 'Üç harfliler çekildi. Karakoyak bu kışı da gördü.'], cin: ['Karakoyak artık onların', 'Ocaklar yine tütüyor. Ama ateşi yakan eller bizden değil.'], buyucu: ['Büyücü kazandı', 'Mezarlıktan son duman yükseldi. Köyde bir tek o kaldı.'], yok: ['Köyde kimse kalmadı', 'Evler boş, çeşme kendi kendine akıyor.'], yarim: ['Oyun yarıda kaldı', 'Kimin kim olduğu aşağıda.'] };
-    var FAZ = { rol: 'Kimsin?', gece: 'Gece', iz: 'Gölgeler', sabah: 'Sabah', konus: 'Meydan', oyla: 'Suçlama', savun: 'Savunma', karar: 'Köyden kovma', sonuc: 'Köyün kararı' };
+    var FAZ = { rol: 'Kimsin?', gece: 'Gece', yol: 'Gece yarısı', iz: 'Gölgeler', sabah: 'Sabah', konus: 'Meydan', yuz: 'Yüzleşme', oyla: 'Suçlama', savun: 'Savunma', karar: 'Köyden kovma', sonuc: 'Köyün kararı' };
     function anlat(v) {
         var e_1, _a;
         var L = [], S = v.S;
@@ -233,6 +294,8 @@ var __values = (this && this.__values) || function(o) {
         var _loop_1 = function (a) {
             if (a.t === 'muhur')
                 L.push([0, ['muhur']]);
+            else if (a.t === 'celis')
+                L.push([1200, [se('cel', 2, a.a + a.b)]]);
             else if (a.t === 'bosgec') {
                 L.push([0, ['kimse']]);
                 bos = 4200;
@@ -247,6 +310,10 @@ var __values = (this && this.__values) || function(o) {
                     L.push([1100, [se('rol', 2, v.mac)]]);
                 else if (f === 'gece')
                     L.push([bos + 1500, [t === 1 ? 'gece0' : t % 2 ? se('gece', 6, (t - 3) / 2 + v.mac) : se('ay', 3, t / 2 - 1 + v.mac)]]);
+                else if (f === 'yol')
+                    L.push([500, [se('yol', 4, t - 1 + v.mac)]]);
+                else if (f === 'yuz')
+                    L.push([500, [se('yuz', 2, t + v.mac)]]);
                 else if (f === 'iz') {
                     L.push([300, [se('iz', 5, t + v.mac)].concat(S.kv ? ['kahve'] : [])]);
                     var Q = izS(S.iz, S.kv, S.hk).L, m = Q.filter(function (q) { return q.y === 'm'; })[0], z = Q.filter(function (q) { return !q.f && q.y !== 'm'; })[0];
@@ -260,8 +327,10 @@ var __values = (this && this.__values) || function(o) {
                     L.push([1500, [S.ol.length > 1 ? 'sabah21' : S.ol.length ? se('sabah1', 2, t) : se('sabah0', 2, t)]]);
                     S.ol.forEach(function (n, i) { var k = S.K[n], b = q_1.L[i + 1].t; L.push([b + 900, [{ n: n }, k.cik.n + (k.cik.c + 1)]]); L.push([b + q_1.ac + 300, [rol(k.rol)]]); vas(n, b + q_1.vt); });
                 }
-                else if (f === 'konus')
-                    L.push([500, [se('konus', 5, t - 1 + v.mac)]]);
+                else if (f === 'konus') {
+                    if (!a.d)
+                        L.push([500, [se('konus', 5, t - 1 + v.mac)]].concat((S.isr || []).some(function (q) { return q[1] === 'ters'; }) ? [[700, ['ters1']]] : []));
+                }
                 else if (f === 'oyla')
                     L.push([400, [se('oyla', 3, t + (S.mah || 0))]]);
                 else if (f === 'savun')
@@ -334,7 +403,7 @@ var __assign = (this && this.__assign) || function () {
     var mpx = function (y) { return Math.max(9, 22.8 + (y - 663) * .0974); }, rst = Math.random;
     function kur(kutu, o) {
         var kok = o.kok + 'koy/', V = '?v=' + (o.v || 1);
-        kutu.innerHTML = '<div class="kyD"><img class="kyS" alt=""><canvas class="kyG"></canvas><div class="kyT gz_"></div><div class="kyT gc_"></div><div class="kyM"></div><div class="kyB"></div><div class="kyI i1"></div><div class="kyI i2"></div><canvas class="kyH"></canvas><div class="kyE"></div></div>';
+        kutu.innerHTML = '<div class="kyD"><img class="kyS" alt=""><canvas class="kyG"></canvas><div class="kyT gz_"></div><div class="kyT gc_"></div><div class="kyM"></div><div class="kyB"></div><div class="kyI i1"></div><div class="kyI i2"></div><canvas class="kyH"></canvas><div class="kyW"></div><div class="kyE"></div></div>';
         var D = kutu.firstChild, bul = function (s) { return D.querySelector(s); }, gc = bul('.kyG'), hc = bul('.kyH'), et = bul('.kyE'), gx = gc.getContext('2d'), hx = hc.getContext('2d');
         var en = 0, ol = 1, acik = true, R = {}, hazir = 0, durum = null, rf = 0, son = 0, mode = null, L = [], kirli = [], yar = [], kus = null, krg = -1, krgT = 0, kam = { x: .5, y: .5, z: 1 }, dur = false, az = o.hafif ? 1 : 0, yuk = 0, yukN = 0, sesT = 4, izl = null, per = [], perT = 2, yap = [], DM = [];
         var res = { gece: 'gece.webp', isik: 'isik.webp', ay: 'ay.webp', hay: 'hayvan.webp', hay2: 'hayvan2.webp', ins: 'insan.webp' }, tum = Object.keys(res);
@@ -789,9 +858,61 @@ var __assign = (this && this.__assign) || function () {
             eH = h;
             et.innerHTML = h;
         } }
+        var wH = '';
+        var wy = bul('.kyW'), N1 = function (x) { return Math.round(x * 10) / 10; };
+        function isaret(d) {
+            d = d || {};
+            var H_ = [], bo = (o.hafif ? 1.5 : 1), kapi = function (e) { return Y[e].g[0]; }, cat = function (e) { return [Y[e].c[0], Y[e].c[1] + 8]; }, mt = function (y) { return Math.max(o.hafif ? 46 : 40, mpx(y) * 1.2); };
+            (d.perde || []).forEach(function (e) { if (!Y[e])
+                return; var p = Y[e].p[0], k = Math.max(1, 26 / p[2]), x = p[0] + p[2] / 2, y = p[1] + p[3] / 2, w = p[2] * k, h = p[3] * k; H_.push('<g class="kyPr"><rect x="' + N1(x - w / 2) + '" y="' + N1(y - h / 2) + '" width="' + N1(w) + '" height="' + N1(h) + '" fill="#FFD27A" stroke="#FFF0C4" stroke-width="2"/><path d="M' + N1(x - w * .3) + ' ' + N1(y + h / 2) + 'q' + N1(w * .05) + ' ' + N1(-h * .4) + ' ' + N1(w * .2) + ' ' + N1(-h * .46) + 'a' + N1(w * .17) + ' ' + N1(h * .2) + ' 0 1 1 ' + N1(w * .2) + ' 0q' + N1(w * .15) + ' ' + N1(h * .06) + ' ' + N1(w * .2) + ' ' + N1(h * .46) + 'z" fill="#1A0F06"/></g>'); });
+            (d.halka || []).forEach(function (e, i) { if (!Y[e])
+                return; var k = kapi(e), m = mt(k[1]), y = k[1] - m * .55; H_.push('<g transform="translate(' + N1(k[0]) + ',' + N1(y) + ')"><circle r="' + N1(m * .42) + '" fill="rgba(255,190,96,.34)"/>' + [0, 1, 2].map(function (j) { return '<circle class="kyHl h' + j + ' b' + i % 3 + '" r="' + N1(m * 1.5) + '" fill="none" stroke="#FFC877" stroke-width="' + N1(3.4 * bo) + '"/>'; }).join('') + '<path d="M' + N1(-m * .2) + ' ' + N1(m * .5) + 'v' + N1(-m * .95) + 'h' + N1(m * .4) + 'v' + N1(m * .95) + 'z" fill="#2A1608" stroke="#FFD898" stroke-width="2"/></g>'); });
+            (d.isr || []).forEach(function (q) {
+                var e = q[0], t = q[1];
+                if (!Y[e])
+                    return;
+                var P = Y[e].g, k = P[0], m = mt(k[1]);
+                if (t === 'ayak' || t === 'ters') {
+                    var T_ = t === 'ters', a = Math.atan2(k[1] - P[1][1], k[0] - P[1][0]), b = Math.min(boyl(P), m * 3.4), n = 6, ren = T_ ? '#8E1F12' : '#2B1A0D';
+                    var s = '';
+                    for (var i = 0; i < n; i++) {
+                        var u = yer(P, b * (i + .4) / n), sg = i % 2 ? 1 : -1, sz = m * .25, x = u[0] - Math.sin(a) * sg * sz * 1.1, y = u[1] + Math.cos(a) * sg * sz * .8 + m * .08 - (e ? 0 : 12), an = a * 180 / Math.PI + 90 + (T_ ? 180 : 0);
+                        s += '<g transform="translate(' + N1(x) + ',' + N1(y) + ') rotate(' + N1(an) + ') scale(' + N1(sz / 10 * 10) / 10 + ')"><path d="M0-11c4 0 5.500 4 5 8s-2 6-2 9 0 6-3 6-3-3-3-6-1.500-5-2-9 1-8 5-8z" fill="' + ren + '" stroke="' + (T_ ? '#FFC2A8' : '#F2E3C2') + '" stroke-width="1.600"/></g>';
+                    }
+                    H_.push('<g class="' + (T_ ? 'kyTi' : 'kyAi') + '">' + s + '</g>');
+                }
+                if (t === 'kapi')
+                    H_.push('<g transform="translate(' + N1(k[0]) + ',' + N1(k[1]) + ')"><path d="M' + N1(-m * .34) + ' 0V' + N1(-m * 1.15) + 'H' + N1(m * .3) + 'V0z" fill="#070403" stroke="#F2D9A0" stroke-width="2.500"/><path d="M' + N1(m * .3) + ' 0V' + N1(-m * 1.15) + 'L' + N1(m * .78) + ' ' + N1(-m * 1.02) + 'V' + N1(m * .16) + 'z" fill="#6B4322" stroke="#F2D9A0" stroke-width="2.500"/></g>');
+                if (t === 'fener') {
+                    var f = P[1];
+                    H_.push('<g transform="translate(' + N1(f[0]) + ',' + N1(f[1]) + ') rotate(74) scale(' + N1(m / 30) + ')"><circle r="17" fill="rgba(255,176,80,.25)"/><path d="M-6-9h12v3h-12zM-7 9h14v3h-14z" fill="#3A2817" stroke="#F2D9A0" stroke-width="1.200"/><path d="M-5-6h10l1 15h-12z" fill="#C99A52" stroke="#F2D9A0" stroke-width="1.200"/><path d="M-5-9c0-9 10-9 10 0" fill="none" stroke="#F2D9A0" stroke-width="1.800"/></g>');
+                }
+            });
+            var egri = function (a, b, kv) { var dx = b[0] - a[0], dy = b[1] - a[1], u = Math.hypot(dx, dy) || 1; return [(a[0] + b[0]) / 2 - dy / u * u * kv, (a[1] + b[1]) / 2 + dx / u * u * kv - u * .08]; }, KL = { git: '#4FC0B0', gel: '#4FC0B0', gor: '#F0B44C' };
+            (d.ok || []).forEach(function (q) { if (!Y[q[0]] || !Y[q[1]] || q[0] === q[1])
+                return; var ge = q[2] === 'gel', a = cat(ge ? q[1] : q[0]), b = cat(ge ? q[0] : q[1]), m = egri(a, b, .16), c = KL[q[2]] || KL.gor, an = Math.atan2(b[1] - m[1], b[0] - m[0]), L_ = 26 * bo, e = [b[0] - Math.cos(an) * L_ * .7, b[1] - Math.sin(an) * L_ * .7], yol = 'M' + N1(a[0]) + ' ' + N1(a[1]) + 'Q' + N1(m[0]) + ' ' + N1(m[1]) + ' ' + N1(e[0]) + ' ' + N1(e[1]), w = 6 * bo; H_.push('<path d="' + yol + '" fill="none" stroke="rgba(20,12,6,.75)" stroke-width="' + (w + 5) + '" stroke-linecap="round"/><path class="' + (q[2] === 'gor' ? '' : 'kyOk') + '" d="' + yol + '" fill="none" stroke="' + c + '" stroke-width="' + w + '" stroke-linecap="round"' + (q[2] === 'gor' ? ' stroke-dasharray="' + 2 * bo + ' ' + 14 * bo + '"' : '') + '/><path transform="translate(' + N1(b[0]) + ',' + N1(b[1]) + ') rotate(' + N1(an * 180 / Math.PI) + ')" d="M2 0L' + -L_ + ' ' + -L_ * .5 + 'L' + -L_ * .72 + ' 0L' + -L_ + ' ' + L_ * .5 + 'z" fill="' + c + '" stroke="rgba(20,12,6,.8)" stroke-width="2.500"/>'); });
+            var ip = function (q, s) { if (!Y[q[0]] || !Y[q[1]] || q[0] === q[1])
+                return; var a = cat(q[0]), b = cat(q[1]), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 74 + Math.hypot(a[0] - b[0], a[1] - b[1]) * .07], yol = 'M' + a.map(N1).join(' ') + 'Q' + m.map(N1).join(' ') + ' ' + b.map(N1).join(' '), w = 7 * bo; H_.push('<g class="' + s + '"><path d="' + yol + '" fill="none" stroke="rgba(24,4,2,.8)" stroke-width="' + (w + 6) + '" stroke-linecap="round"/><path d="' + yol + '" fill="none" stroke="#E2361F" stroke-width="' + w + '" stroke-linecap="round"/><path d="' + yol + '" fill="none" stroke="#FFA08C" stroke-width="' + w * .3 + '" stroke-dasharray="5 9"/>' + [a, b].map(function (c) { return '<circle cx="' + N1(c[0]) + '" cy="' + N1(c[1]) + '" r="' + w * 1.7 + '" fill="#E2361F" stroke="#FFE3D6" stroke-width="3"/>'; }).join('') + '</g>'); };
+            (d.ip || []).forEach(function (q) { return ip(q, 'kyIp'); });
+            if (d.yuz)
+                ip(d.yuz, 'kyIp yz');
+            (d.kuyu || []).forEach(function (q, i) { var x = 1016 + i * 150, y = 842; [q[0], q[1]].forEach(function (e) { if (Y[e]) {
+                var a = cat(e);
+                H_.push('<path d="M' + N1(a[0]) + ' ' + N1(a[1]) + 'L' + x + ' ' + y + '" stroke="#CFE0EE" stroke-width="' + 3.5 * bo + '" stroke-dasharray="' + 3 * bo + ' ' + 12 * bo + '" stroke-linecap="round" fill="none"/>');
+            } }); H_.push('<g transform="translate(' + x + ',' + y + ') scale(' + 1.5 * bo + ')"><ellipse cy="14" rx="30" ry="8" fill="rgba(0,0,0,.45)"/><path d="M-22-8v20c0 8 44 8 44 0v-20z" fill="#7C7468" stroke="#E9E0CC" stroke-width="2"/><ellipse cy="-8" rx="22" ry="7" fill="#0D1418" stroke="#E9E0CC" stroke-width="2"/><path d="M-18-9v-28M18-9v-28M0-36v20" fill="none" stroke="#E9E0CC" stroke-width="4"/><path d="M-27-35L0-52l27 17z" fill="#6B4322" stroke="#E9E0CC" stroke-width="2"/><path d="M-4-17h8l-1 8h-6z" fill="#8A6B45" stroke="#E9E0CC"/></g>'); });
+            if (d.ko !== undefined && d.ko >= 0 && Y[d.ko]) {
+                var p = Y[d.ko].p[0], x = p[0] + p[2] / 2, y = p[1] + p[3] / 2, m = mt(y) * .8;
+                H_.push('<g class="kyKo" transform="translate(' + N1(x) + ',' + N1(y) + ')"><circle r="' + N1(m * 1.3) + '" fill="rgba(255,206,120,.3)"/><circle r="' + N1(m * .7) + '" fill="rgba(255,226,160,.5)"/></g>');
+            }
+            var h = H_.length ? '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" width="100%" height="100%">' + H_.join('') + '</svg>' : '';
+            if (h !== wH) {
+                wH = h;
+                wy.innerHTML = h;
+            }
+        }
         if (o.en)
             boyut();
-        return { ver: ver, bak: bak, etiket: etiket, boyut: boyut, iz: iz, yakin: function (k) { return yakin(yk * k); }, kat: function () { return yk; }, karga: function (i) { krg = i === undefined || i === null ? -1 : i; }, kapat: function () { acik = false; cancelAnimationFrame(rf); kutu.innerHTML = ''; }, durdur: function (d) { dur = d; if (!d)
+        return { ver: ver, bak: bak, isaret: isaret, etiket: etiket, boyut: boyut, iz: iz, yakin: function (k) { return yakin(yk * k); }, kat: function () { return yk; }, karga: function (i) { krg = i === undefined || i === null ? -1 : i; }, kapat: function () { acik = false; cancelAnimationFrame(rf); kutu.innerHTML = ''; }, durdur: function (d) { dur = d; if (!d)
                 basla();
             else {
                 cancelAnimationFrame(rf);
@@ -999,6 +1120,10 @@ var __assign = (this && this.__assign) || function () {
             return [{ gece: .7, derin: .55, ates: .4 }];
         if (f === 'gece')
             return [{ gece: 1, derin: .35 }, dualar(d, S), .36];
+        if (f === 'yol')
+            return [{ gece: .9, derin: .6 }, dualar(d, S), .36];
+        if (f === 'yuz')
+            return [{ derin: .9, gunduz: .25 }];
         if (f === 'iz')
             return [{ gece: .75, derin: .8 }, dualar(d, S), .36];
         if (f === 'sabah')
@@ -1015,6 +1140,17 @@ var __assign = (this && this.__assign) || function () {
 })(typeof globalThis !== 'undefined' ? globalThis : window);
 
 ;
+var __assign = (this && this.__assign) || function () {
+    __assign = Object.assign || function(t) {
+        for (var s, i = 1, n = arguments.length; i < n; i++) {
+            s = arguments[i];
+            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
+                t[p] = s[p];
+        }
+        return t;
+    };
+    return __assign.apply(this, arguments);
+};
 var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
     function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
     return new (P || (P = Promise))(function (resolve, reject) {
@@ -1064,18 +1200,18 @@ var __values = (this && this.__values) || function(o) {
 };
 (function (g) {
     'use strict';
-    var X = g.KOY, RL = X.B, kac = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]); }); };
+    var X = g.KOY, RL = X.B, KT = g.KOY_SOZ.KT, KILIK = g.KOY_SOZ.KILIK, ISR = { ters: 'Ters ayak izi', kapi: 'Kapısı açık kalmış', fener: 'Feneri düşmüş' }, kac = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]); }); };
     var resim = function (id, s) { var n = RL[id].n; return "<i class=\"ktR ".concat(s || '', "\" style=\"background-position:").concat(n % 4 * 33.333, "% ").concat(Math.floor(n / 4) * 25, "%\"></i>"); };
     function kur(T) {
         var kok = T.sahne, nota = T.nota, gur = T.gur, simdi = T.simdi;
-        var D = null, acik = true, tikT = 0, yer = 0, dv = 0, an_ = '', sonSn = -1, kamK = '', havK = '', izK = 0, hik = -1, sonMes = 0, mesT = 0, popT = 0, seslen = -1, sesT = 0;
+        var D = null, acik = true, tikT = 0, yer = 0, dv = 0, an_ = '', sonSn = -1, kamK = '', havK = '', izK = 0, hik = -1, sonMes = 0, mesT = 0, popT = 0, seslen = -1, sesT = 0, konusan = -1, konT = 0;
         kok.innerHTML = '<div class="ktv"><div id="ktS"></div><div id="ktG"></div><div id="ktB"></div><div id="ktZ"></div><div id="ktP"></div><div id="ktO"></div><div id="ktA"></div><div id="ktM"></div><div id="ktK"></div></div>';
         var V = kok.firstChild, $ = function (s) { return kok.querySelector(s); }, yaz = function (s, h) { var e = $(s); if (e && e.getAttribute('data-h') !== h) {
             e.setAttribute('data-h', h);
             e.innerHTML = h;
             return true;
         } return false; };
-        var SE = g.KOY_SES.kur({ kok: 'koy/ses/', v: 4, kisi: function (n) { return D && D.S && D.S.K[n]; }, cikis: function () { return T.sesCikis(); }, ad: function (n) { return D && D.S && D.S.K[n] ? D.S.K[n].ad : ''; }, parca: function (L) { var i = typeof L[0] === 'string' && /^h\d$/.test(L[0]) ? +L[0].slice(1) - 1 : -1; if (D && D.durum === 'lobi' && i !== hik) {
+        var SE = g.KOY_SES.kur({ kok: 'koy/ses/', v: 5, kisi: function (n) { return D && D.S && D.S.K[n]; }, cikis: function () { return T.sesCikis(); }, ad: function (n) { return D && D.S && D.S.K[n] ? D.S.K[n].ad : ''; }, parca: function (L) { var i = typeof L[0] === 'string' && /^h\d$/.test(L[0]) ? +L[0].slice(1) - 1 : -1; if (D && D.durum === 'lobi' && i !== hik) {
                 hik = i;
                 koy();
             } } });
@@ -1155,8 +1291,11 @@ var __values = (this && this.__values) || function(o) {
                         }
                         else if (f === 'sabah')
                             SE.efekt('horoz' + (1 + v.S.tur % 3), -.3, .8);
-                        else if (f === 'savun')
+                        else if (f === 'savun' || f === 'yuz')
                             cal('kotu');
+                        else if (f === 'yol') {
+                            [700, 1150, 1500].forEach(function (t) { return setTimeout(function () { return acik && gur(0, 1.6, 190, .2, 1.2); }, t); });
+                        }
                         else if (f === 'karar')
                             cal('karar');
                     }
@@ -1170,6 +1309,14 @@ var __values = (this && this.__values) || function(o) {
                         pop("<b>".concat({ y: 'Yavaş', n: 'Normal', h: 'Hızlı' }[a.h], "</b><p>Oyunun h\u0131z\u0131 de\u011Fi\u015Fti</p>"), 2200);
                     else if (a.t === 'bosgec')
                         pop('<b>Bugün kimse kovulmadı</b>', 2600);
+                    else if (a.t === 'celis') {
+                        cal('kotu');
+                        pop(a.a === a.b ? "<b>".concat(kac(v.S.K[a.a].ad), "</b><p>Kendi s\u00F6z\u00FCyle \u00E7eli\u015Fti.</p>") : "<b>".concat(kac(v.S.K[a.a].ad), " ile ").concat(kac(v.S.K[a.b].ad), "</b><p>S\u00F6zleri birbirini tutmuyor. Biri yalan s\u00F6yl\u00FCyor.</p>"), 4200);
+                    }
+                    else if (a.t === 'yuzS')
+                        pop(a.oa === a.ob ? "<b>K\u00F6y karar veremedi</b><p>".concat(kac(v.S.K[a.a].ad), " ").concat(a.oa, " ki\u015Fi, ").concat(kac(v.S.K[a.b].ad), " ").concat(a.ob, " ki\u015Fi.</p>") : "<b>".concat(kac(v.S.K[a.oa > a.ob ? a.a : a.b].ad), "</b><p>K\u00F6y\u00FCn \u00E7o\u011Fu ona inand\u0131: ").concat(Math.max(a.oa, a.ob), " ki\u015Fi.</p>"), 4600);
+                    else if (a.t === 'kuyu')
+                        SE.efekt('adim', 0, .7);
                     else if (a.t === 'macson')
                         cal(a.trf === 'koy' ? 'iyi' : 'kotu');
                 }
@@ -1185,9 +1332,14 @@ var __values = (this && this.__values) || function(o) {
             if (Y && Y.length && Y[Y.length - 1].an > sonMes) {
                 var y = Y[Y.length - 1];
                 if (e.S) {
-                    if (!y.gs)
+                    if (!y.gs) {
                         mesaj(v.S.K[y.i].ad, y.m, y.i);
-                    v.S.Y.forEach(function (z) { if (z.an > sonMes && z.s && ['konus', 'oyla', 'savun', 'gece'].indexOf(v.S.faz) >= 0)
+                        konusan = y.i;
+                        clearTimeout(konT);
+                        konT = setTimeout(function () { konusan = -1; if (acik)
+                            koy(); }, 7500);
+                    }
+                    v.S.Y.forEach(function (z) { if (z.an > sonMes && z.s && ['konus', 'yuz', 'oyla', 'savun', 'gece'].indexOf(v.S.faz) >= 0)
                         SE.soz(z.i, z.s, z.gs); if (z.an > sonMes && z.gs) {
                         seslen = z.i;
                         clearTimeout(sesT);
@@ -1213,12 +1365,13 @@ var __values = (this && this.__values) || function(o) {
         } };
         function koy() {
             var du = D.durum, S = D.S;
-            V.className = 'ktv o-' + du + (S ? ' f-' + S.faz : '') + (S && ['gece', 'rol', 'iz'].indexOf(S.faz) >= 0 ? ' gc' : '');
+            V.className = 'ktv o-' + du + (S ? ' f-' + S.faz : '') + (S && ['gece', 'rol', 'yol', 'iz'].indexOf(S.faz) >= 0 ? ' gc' : '') + (S && S.faz === 'sabah' && du === 'oyun' && sabahAn().i < 0 ? ' s0' : '');
             if (du !== 'oyun' || !S) {
                 yaz('#ktZ', '');
                 yaz('#ktP', '');
                 yaz('#ktA', '');
                 SH.karga(null);
+                SH.isaret(null);
                 kam('genel', function () { return SH.bak(null); });
                 var K_1 = D.kisi, KB = K_1.concat((D.bot || []).map(function (ad) { return ({ ad: ad, bot: 1 }); }));
                 if (du === 'lobi') {
@@ -1241,10 +1394,10 @@ var __values = (this && this.__values) || function(o) {
                 SH.ver({ gece: Q_1.trf === 'koy' ? 0 : 1, tur: 2, isik: Q_1.K.map(function (k) { return Q_1.trf === 'koy' ? k.sag : 0; }) });
                 SH.etiket([]);
                 bas('');
-                yaz('#ktO', "<div class=\"ktson z".concat(Q_1.trf, "\"><h1>").concat(Z[0], "</h1><p>").concat(Z[1], "</p><ul class=\"n").concat(Q_1.K.length > 10 ? 3 : Q_1.K.length > 5 ? 2 : 1, "\">").concat(Q_1.K.map(function (k, n) { return [k, n]; }).sort(function (a, b) { return (Q_1.kz.indexOf(b[1]) >= 0) - (Q_1.kz.indexOf(a[1]) >= 0) || RL[a[0].rol].n - RL[b[0].rol].n; }).map(function (q) { return "<li class=\"rl".concat(RL[q[0].rol].t).concat(Q_1.kz.indexOf(q[1]) >= 0 ? ' kz' : '').concat(q[0].sag ? '' : ' ol', "\">").concat(resim(q[0].rol), "<span><b>").concat(kac(q[0].ad), "</b><em>").concat(RL[q[0].rol].ad, "</em></span>").concat(Q_1.kz.indexOf(q[1]) >= 0 ? '<strong>Kazandı</strong>' : '', "</li>"); }).join(''), "</ul>").concat(Q_1.df ? "<p class=\"bur\">En do\u011Fru defter: <b>".concat(Q_1.dfK.map(function (n) { return kac(Q_1.K[n].ad); }).join(', '), "</b></p>") : '').concat(Q_1.bur >= 0 ? "<p class=\"bur\">Burnu en iyi koku alan: <b>".concat(kac(Q_1.K[Q_1.bur].ad), "</b></p>") : '', "</div>"));
+                yaz('#ktO', "<div class=\"ktson z".concat(Q_1.trf, "\"><h1>").concat(Z[0], "</h1><p>").concat(Z[1], "</p><ul class=\"n").concat(Q_1.K.length > 10 ? 3 : Q_1.K.length > 5 ? 2 : 1, "\">").concat(Q_1.K.map(function (k, n) { return [k, n]; }).sort(function (a, b) { return (Q_1.kz.indexOf(b[1]) >= 0) - (Q_1.kz.indexOf(a[1]) >= 0) || RL[a[0].rol].n - RL[b[0].rol].n; }).map(function (q) { return "<li class=\"rl".concat(RL[q[0].rol].t).concat(Q_1.kz.indexOf(q[1]) >= 0 ? ' kz' : '').concat(q[0].sag ? '' : ' ol', "\">").concat(resim(q[0].rol), "<span><b>").concat(kac(q[0].ad), "</b><em>").concat(RL[q[0].rol].ad, "</em></span>").concat(Q_1.kz.indexOf(q[1]) >= 0 ? '<strong>Kazandı</strong>' : '', "</li>"); }).join(''), "</ul>").concat(Q_1.df ? "<p class=\"bur\">En do\u011Fru defter: <b>".concat(Q_1.dfK.map(function (n) { return kac(Q_1.K[n].ad); }).join(', '), "</b></p>") : '').concat(Q_1.yl ? "<p class=\"bur\">En usta yalanc\u0131: <b>".concat(Q_1.ylK.map(function (n) { return kac(Q_1.K[n].ad); }).join(', '), "</b></p>") : '').concat(Q_1.bur >= 0 ? "<p class=\"bur\">Burnu en iyi koku alan: <b>".concat(kac(Q_1.K[Q_1.bur].ad), "</b></p>") : '', "</div>"));
                 return;
             }
-            var f = S.faz, gz = f === 'iz', gc = f === 'gece' || f === 'rol' || gz, an = sabahAn(), yeni = an && an.i >= 0 ? S.ol[an.i] : -1, gizli = function (n) { return an && S.ol.indexOf(n) > an.i; };
+            var f = S.faz, gz = f === 'iz', gc = f === 'gece' || f === 'rol' || f === 'yol' || gz, an = sabahAn(), yeni = an && an.i >= 0 ? S.ol[an.i] : -1, gizli = function (n) { return an && S.ol.indexOf(n) > an.i; };
             SH.ver({ gece: gc, tur: gc ? Math.max(1, S.tur) : S.tur, isik: S.K.map(function (k) { return k.sag; }), kahve: f === 'rol' || gz && S.kv ? 1 : 0, iki: gz && S.kv ? 1 : 0 });
             if (gz) {
                 if (izK !== D.kn) {
@@ -1257,7 +1410,9 @@ var __values = (this && this.__values) || function(o) {
                 SH.iz(null);
             }
             SH.karga(yeni >= 0 ? yeni : null);
-            SH.etiket(S.K.map(function (k, n) { var o = S.oy ? oyu(n) : 0; return { i: n, s: (k.sag || gizli(n) ? '' : 'ol') + (S.san === n ? ' sn' : '') + (yeni === n ? ' yn' : '') + (gc && balon(n) ? ' se' : ''), h: "".concat(gc ? balon(n) : '', "<b style=\"border-color:").concat(X.RENK[n % X.RENK.length], "\">").concat(kac(k.ad)).concat(k.mh && k.sag ? '<em>Muhtar</em>' : '').concat(!k.sag && !gizli(n) ? "<em>".concat(RL[k.rol].ad, "</em>") : '').concat(o ? "<u>".concat(o, "</u>") : '', "</b>") }; }));
+            var sg = function (q) { return S.K[q.a].sag && S.K[q.b].sag && q.a !== q.b; }, ipler = (S.cel || []).filter(sg).map(function (q) { return [q.a, q.b]; }), ko = ['konus', 'yuz', 'oyla', 'savun'].indexOf(f) >= 0 && konusan >= 0 ? { ko: konusan } : {};
+            SH.isaret(f === 'yol' ? { halka: S.cal } : gz ? { perde: S.per } : f === 'sabah' ? an.i < 0 ? { isr: S.isr } : {} : f === 'konus' ? __assign({ isr: S.isr, ok: (S.idd || []).filter(function (q) { return q.h !== undefined && S.K[q.h].sag && S.K[q.n].sag; }).slice(-8).map(function (q) { return [q.n, q.h, KT[q.k][2]]; }), ip: ipler, kuyu: S.kuy }, ko) : f === 'yuz' ? __assign({ yuz: [S.yz.a, S.yz.b] }, ko) : f === 'oyla' ? __assign({ ip: ipler }, ko) : {});
+            SH.etiket(S.K.map(function (k, n) { var o = S.oy ? oyu(n) : 0, ie = !gc && !gizli(n) && ['sabah', 'konus'].indexOf(f) >= 0 ? (S.isr || []).filter(function (q) { return q[0] === n && ISR[q[1]]; }).map(function (q) { return "<i class=\"".concat(q[1], "\">").concat(ISR[q[1]], "</i>"); }).join('') : '', kd = f === 'konus' ? (S.idd || []).filter(function (q) { return q.n === n && q.h === undefined; }).slice(-1).map(function (q) { return "<i class=\"sz\">".concat(KT[q.k][3], "</i>"); }).join('') : ''; return { i: n, s: (k.sag || gizli(n) ? '' : 'ol') + (S.san === n ? ' sn' : '') + (yeni === n ? ' yn' : '') + (gc && balon(n) ? ' se' : '') + (konusan === n && !gc ? ' ko' : ''), h: "".concat(gc ? balon(n) : '', "<b style=\"border-color:").concat(X.RENK[n % X.RENK.length], "\">").concat(kac(k.ad)).concat(k.mh && k.sag ? '<em>Muhtar</em>' : '').concat(!k.sag && !gizli(n) ? "<em>".concat(RL[k.rol].ad, "</em>") : '').concat(o ? "<u>".concat(o, "</u>") : '', "</b>").concat(ie).concat(kd) }; }));
             var o = '', a = '', p = '';
             if (f === 'rol') {
                 bas('İzbe Köy', 'Telefonuna bak, kim olduğunu öğren');
@@ -1269,13 +1424,26 @@ var __values = (this && this.__values) || function(o) {
                 a = "".concat(S.hz, " / ").concat(S.sagN, " ki\u015Fi karar\u0131n\u0131 verdi");
                 kam('gc' + seslen, function () { return seslen >= 0 ? SH.bak(seslen, 1.7, .6) : SH.bak(null); });
             }
+            else if (f === 'yol') {
+                bas('Gece yarısı', S.cal.length ? 'Işıklı kapılar çalınıyor. Telefonuna bak' : 'Telefonuna bak');
+                a = "".concat(S.hz, " / ").concat(S.sagN, " ki\u015Fi karar\u0131n\u0131 verdi");
+                kam('yol' + D.kn, function () { SH.bak(null); var H_ = S.cal.slice(0, 3); H_.forEach(function (h, i) { return setTimeout(function () { if (acik && D.S && D.S.faz === 'yol') {
+                    SH.bak(h, 1.5, .66);
+                    gur(0, 1.5, 180, .2, 1.2);
+                } }, 2600 + i * 2600); }); if (H_.length)
+                    setTimeout(function () { if (acik && D.S && D.S.faz === 'yol')
+                        SH.bak(null); }, 2600 + H_.length * 2600); });
+            }
             else if (gz) {
                 var j_1 = izN(), P_1 = j_1 >= 0 ? S.iz[j_1][0] === 'm' ? [310, 870] : g.KOY_YER.ev[S.iz[j_1][1]].g[1] : S.kv ? [700, 790] : null;
-                bas('Gölgelere bakın', S.kv && j_1 < 0 ? 'Kahvede iki kişi oturuyor' : 'Kim çıktı, kim girdi, kimin feneri yok?');
+                bas('Gölgelere bakın', S.kv && j_1 < 0 ? 'Kahvede iki kişi oturuyor' : S.per && S.per.length && j_1 < 0 ? 'Aralanan perdeler var' : j_1 >= 0 && !S.iz[j_1][2] ? "Fenersiz. ".concat(KILIK[S.iz[j_1][3]]) : j_1 >= 0 ? "Elinde fener var. ".concat(KILIK[S.iz[j_1][3]]) : 'Kim çıktı, kim girdi, kimin feneri yok?');
                 kam('iz' + D.kn + '.' + j_1, function () { return P_1 ? SH.bak(P_1, j_1 < 0 ? 1.7 : 1.45, .55) : SH.bak(null); });
             }
             else if (f === 'sabah') {
                 if (an.i < 0) {
+                    var T_ = (S.isr || []).filter(function (q) { return q[1] === 'ters'; })[0];
+                    if (T_)
+                        a = "".concat(ad(T_[0]), ": e\u015Fi\u011Finde ters ayak izi var");
                     bas('Sabah oldu', S.ol.length ? S.ol.length > 1 ? "".concat(S.ol.length, " evin oca\u011F\u0131 t\u00FCtm\u00FCyor") : 'Bir evin ocağı tütmüyor' : 'Bu gece kimse ölmedi');
                     kam('genel', function () { return SH.bak(null); });
                 }
@@ -1287,7 +1455,17 @@ var __values = (this && this.__values) || function(o) {
             }
             else if (f === 'konus') {
                 bas('Meydan', "".concat(S.tur, ". g\u00FCn, k\u00F6y \u00E7\u0131nar\u0131n alt\u0131nda"));
-                a = S.hz.length ? "".concat(S.hz.length, " ki\u015Fi su\u00E7lamaya ge\u00E7mek istiyor, ").concat(S.ist, " ki\u015Fi olunca ba\u015Flar") : 'Konuşun, suçlayın, sorun';
+                a = S.hz.length ? "".concat(S.hz.length, " ki\u015Fi su\u00E7lamaya ge\u00E7mek istiyor, ").concat(S.ist, " ki\u015Fi olunca ba\u015Flar") : S.kuy && S.kuy.length ? "Kuyu ba\u015F\u0131nda f\u0131s\u0131lda\u015Fanlar: ".concat(S.kuy.map(function (q) { return ad(q[0]) + ', ' + ad(q[1]); }).join('. ')) : 'Konuşun, suçlayın, sorun';
+                kam('genel', function () { return SH.bak(null); });
+                var C = S.cel || [], L = (S.idd || []).slice().reverse();
+                if (L.length)
+                    p = "<ul class=\"sz\">".concat(C.slice(-2).map(function (c) { return "<li class=\"ce\">".concat(c.a === c.b ? "<b>".concat(ad(c.a), "</b> kendi s\u00F6z\u00FCyle \u00E7eli\u015Fti") : "<b>".concat(ad(c.a), "</b> ile <b>").concat(ad(c.b), "</b> \u00E7eli\u015Fiyor"), "</li>"); }).join('')).concat(L.slice(0, C.length ? 4 : 5).map(function (q) { return "<li>".concat(nok(q.n), "<b>").concat(ad(q.n), "</b><em>").concat(KT[q.k][3].replace('#', q.h === undefined ? '' : ad(q.h))).concat(q.k === 'kil' ? ": ".concat(KILIK[q.v]) : '', "</em></li>"); }).join(''), "</ul>");
+            }
+            else if (f === 'yuz') {
+                var z = S.yz;
+                bas('Yüzleşme', 'Kime inandığını telefonundan seç');
+                o = "<div class=\"ktyz\"><b>".concat(ad(z.a), "</b><i></i><b>").concat(ad(z.b), "</b></div>");
+                a = "".concat(z.n, " / ").concat(S.sagN - 2, " ki\u015Fi karar\u0131n\u0131 verdi");
                 kam('genel', function () { return SH.bak(null); });
             }
             else if (f === 'oyla') {
@@ -1330,7 +1508,7 @@ var __values = (this && this.__values) || function(o) {
             an_ = q;
             koy();
         } }, 250);
-        function kapat() { acik = false; clearTimeout(tikT); clearTimeout(mesT); clearTimeout(popT); clearTimeout(sesT); clearInterval(dv); SE.kapat(); g.removeEventListener('resize', boy); SH.kapat(); kok.innerHTML = ''; }
+        function kapat() { acik = false; clearTimeout(tikT); clearTimeout(mesT); clearTimeout(popT); clearTimeout(sesT); clearTimeout(konT); clearInterval(dv); SE.kapat(); g.removeEventListener('resize', boy); SH.kapat(); kok.innerHTML = ''; }
         T.pano('');
         document.body.className = 'e-koy';
         return { al: al, yerlestir: yerlestir, kapat: kapat, sohbet: function () { }, sonV: function () { return D.v; }, yer: function () { return ({ v: yer, a: 99, b: 0 }); }, nabiz: function (y) { D.kisi.forEach(function (k, i) { k.yok = y.indexOf(i) >= 0 ? 1 : 0; }); }, bilgi: function () { return "koy v".concat(D && D.v); }, _: { D: function () { return D; }, mesgul: function () { return false; }, yer: function () { return yer; }, SH: SH, SE: SE } };

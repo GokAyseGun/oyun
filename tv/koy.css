@@ -45,7 +45,7 @@
 @-webkit-keyframes ktG{from{opacity:0;-webkit-transform:translateY(3vh)}}
 @keyframes ktG{from{opacity:0;transform:translateY(3vh)}}
 .ktol.ac{-webkit-animation:none;animation:none}
-.ktR{display:inline-block;background:url(../koy/rol.webp?v=23) 0 0/400% 500%;vertical-align:middle}
+.ktR{display:inline-block;background:url(../koy/rol.webp?v=24) 0 0/400% 500%;vertical-align:middle}
 .ktro{display:inline-block;margin-top:2.400vh;padding:0 3vh 0 0;border:4.600vh solid transparent;border-image:url(../koy/doku/cerceve.webp) 72 fill/4.600vh round;text-align:left;text-shadow:none;-webkit-animation:ktG .7s ease-out;animation:ktG .7s ease-out}
 .ktro .ktR{width:22vh;height:22vh}
 .ktro span{display:inline-block;vertical-align:middle;margin-left:3.500vh;font-size:4vh;color:#DCCBA4}
@@ -76,3 +76,12 @@
 /* gece seslenen: evin üstünde söz */
 #ktS .kyA q{display:block;max-width:44vh;margin:0 auto .6vh;padding:.9vh 1.600vh;white-space:normal;text-align:left;background:#D9C79E;color:#23160B;font-size:3.300vh;line-height:1.3;quotes:none;-webkit-box-shadow:0 .4vh 1vh rgba(0,0,0,.6);box-shadow:0 .4vh 1vh rgba(0,0,0,.6);-webkit-animation:ktG .35s ease-out;animation:ktG .35s ease-out}
 .f-iz #ktS .kyA q{opacity:.82;max-width:32vh;font-size:2.300vh;padding:.5vh 1vh}
+
+/* belirgin işaretler, meydandaki sözler, yüzleşme, mühür gibi oylar */
+#ktS .kyA i{display:table;margin:.4vh auto 0;padding:0 1vh;font-style:normal;font-weight:800;font-size:2.100vh;line-height:1.45;background:#F0E2BF;color:#2B1C10}#ktS .kyA i.ters{background:#A12A17;color:#fff}#ktS .kyA i.sz{background:#2E5F59;color:#EAFBF6}
+#ktS .kyA.ko b{background:#E9C476;color:#23160B;border-color:#fff!important;-webkit-transform:scale(1.18);transform:scale(1.18)}#ktS .kyA.ko{z-index:4}
+.s0 #ktS .kyA{display:block!important}.f-oyla #ktS .kyA u{border-radius:50%;min-width:5.600vh;height:5.600vh;line-height:5.400vh;padding:0;margin:-1.200vh -.6vh -1.200vh 1.200vh;font-size:3.700vh;background:#A3271A;box-shadow:0 0 0 .5vh #D5634E,0 0 0 .9vh #7B170D,0 .5vh 1.400vh #000;display:inline-block;vertical-align:middle}
+#ktP ul.sz li{padding:.7vh 0;min-height:0;font-size:2.900vh;line-height:1.25}#ktP ul.sz b{display:inline;font-size:3.100vh}#ktP ul.sz u{display:inline-block;width:1.700vh;height:2.400vh;margin-right:1vh;vertical-align:-.2vh}#ktP ul.sz em{font-size:2.900vh;color:#E6D9BC}#ktP ul.sz .ce{margin:0 -1.400vh .5vh;padding:1vh 1.400vh;background:#8E2415;color:#FFE9DD}
+.f-konus #ktP{width:30vw;bottom:14vh}.f-konus #ktM,.f-oyla #ktM{max-width:49vw}.f-konus #ktP{width:28vw}.f-yol #ktS .kyA b{font-size:2.300vh}
+.ktyz{position:absolute;left:0;right:0;bottom:15vh;text-align:center;text-shadow:0 .4vh 1.800vh #000,0 .2vh .6vh #000}.ktyz b{display:inline-block;vertical-align:middle;max-width:38vw;font-family:Oyma,serif;font-size:10vh;line-height:1.05;color:#F3E0B6}.ktyz i{display:inline-block;vertical-align:middle;width:12vh;height:1.400vh;margin:0 3vh;background:#E2361F;box-shadow:0 0 0 .4vh rgba(24,4,2,.8)}
+.f-yuz #ktM{bottom:31vh;left:20vw;max-width:60vw}
