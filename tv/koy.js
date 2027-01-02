@@ -17,7 +17,7 @@ var __values = (this && this.__values) || function(o) {
         { id: 'sifaci', ad: 'Şifacı', t: 'k', oz: 'Her gece birini ölümden korur.', amac: 'Vampirleri bul, köyden sürdür.', gece: 'Bu gece kimi koruyacaksın? Aynı kişiyi üst üste iki gece koruyamazsın. Kendini yalnız bir kez koruyabilirsin.' },
         { id: 'bekci', ad: 'Bekçi', t: 'k', oz: 'Bir evi gözetler, gelenleri görür.', amac: 'Vampirleri bul, köyden sürdür.', gece: 'Hangi evin önünde bekleyeceksin? O eve kim geldiyse sabah adını öğrenirsin.' },
         { id: 'jandarma', ad: 'Jandarma', t: 'k', oz: 'Birinin kapısını çalar, şüpheli mi bakar.', amac: 'Vampirleri bul, köyden sürdür.', gece: 'Kimin evini arayacaksın? Sabah şüpheli mi, temiz mi öğrenirsin. Baş Vampir temiz görünür, aklında olsun.' },
-        { id: 'aga', ad: 'Ağa', t: 'k', oz: 'Birini gece mahzenine kapatır, sorguya çeker.', amac: 'Vampirleri bul, köyden sürdür.', gece: 'Mahzendeki kişiyle yazış, sonra kararını ver. Bu gece kimseyi kapatmadıysan şüphelendiğini işaretle.', gunduz: 'Gündüz birini seç. Gece mahzeninde kilitli kalır: gücünü kullanamaz, ona kimse de dokunamaz. Masumu öldürürsen bir daha el kaldıramazsın.' },
+        { id: 'aga', ad: 'Ağa', t: 'k', oz: 'Birini gece mahzenine kapatır, sorguya çeker.', amac: 'Vampirleri bul, köyden sürdür.', gece: 'Mahzendeki kişiyle yazış, sonra kararını ver. Bu gece kimseyi kapatmadıysan şüphelendiğini işaretle.', gunduz: 'Gündüz birini seç. Gece mahzeninde kilitli kalır: gücünü kullanamaz, ona kimse de dokunamaz. Aynı kişiyi üst üste iki gece kapatamazsın. Masumu öldürürsen bir daha el kaldıramazsın.' },
         { id: 'avci', ad: 'Avcı', t: 'k', oz: 'Tüfeğinde sayılı fişek var.', amac: 'Vampirleri bul, köyden sürdür.', gece: 'Kime ateş edeceksin? Emin değilsen tüfeği indir. Köyden birini vurursan tüfeğini gömersin. İlk gece ateş edilmez.' },
         { id: 'falci', ad: 'Falcı', t: 'k', oz: 'Geceleri ölülerle konuşur.', amac: 'Vampirleri bul, köyden sürdür.', gece: 'Fincanı kapat, ruhlara yaz, sana cevap verirler. Sonra kimden şüphelendiğini işaretle.' },
         { id: 'koylu', ad: 'Köylü', t: 'k', oz: 'Gücü yok, aklı ve dili var.', amac: 'Vampirleri bul, köyden sürdür.', gece: 'Kapını kilitle. Kimden şüphelendiğini işaretle.' },
@@ -34,7 +34,7 @@ var __values = (this && this.__values) || function(o) {
     R.forEach(function (r, i) { r.n = i; B[r.id] = r; });
     var TARAF = { k: 'Köy', v: 'Vampirler', y: 'Yalnız' };
     var RENK = ['#D9A441', '#7FB0C9', '#C4634A', '#8FAE6B', '#B78AC0', '#D98F6A', '#6FA79A', '#C9BE8A', '#A7768A', '#8C97C4', '#C77F2E', '#9DB59A', '#B5544F', '#7E93A0', '#CBA7A0'];
-    var vampirSay = function (n) { return n < 7 ? 1 : n < 10 ? 2 : n < 13 ? 3 : 4; }, yalnizSay = function (n) { return n < 5 ? 0 : n < 10 ? 1 : n < 13 ? 2 : 3; };
+    var vampirSay = function (n) { return n < 7 ? 1 : n < 11 ? 2 : n < 14 ? 3 : 4; }, yalnizSay = function (n) { return n < 5 ? 0 : n < 10 ? 1 : n < 13 ? 2 : 3; };
     function dagit(n, rs) {
         var kar = function (L) { var a = L.slice(); for (var i = a.length - 1; i > 0; i--) {
             var j = rs(i + 1);
@@ -56,8 +56,9 @@ var __values = (this && this.__values) || function(o) {
         kacti: ['Bohçasını toplayıp köyden kaçtı.'],
         surgun: ['Ormana sürüldü. Feneri ağaçların arasında söndü.', 'Ormana sürüldü. Gece yarısı bir çığlık duyuldu, sonra sessizlik.', 'Ormana sürüldü. Arkasına bakmadan karanlığa yürüdü.']
     };
-    var sabah = function (ol) { var L = [{ t: 0, s: ol.length ? 4600 : 6400 }]; var t = L[0].s; ol.forEach(function (o, i) { var s = 8200 + (o.vs ? Math.min(7000, 2200 + o.vs * 45) : 0); L.push({ t: t, s: s, i: i }); t += s; }); return { L: L, top: t }; };
-    var sonucS = function (s) { return s.sur ? 11000 + (s.vs ? Math.min(7000, 2200 + s.vs * 45) : 0) : 6500; };
+    var sabah = function (ol, c) { var e = c || 1, L = [{ t: 0, s: (ol.length ? 4600 : 6400) * e }]; var t = L[0].s; ol.forEach(function (o, i) { var s = 8200 * e + (o.vs ? Math.min(9000, 2200 + o.vs * 45) * e : 0); L.push({ t: t, s: s, i: i }); t += s; }); return { L: L, top: t }; };
+    var sonucS = function (s, c) { return (s.sur ? 11000 + (s.vs ? Math.min(9000, 2200 + s.vs * 45) : 0) : 6500) * (c || 1); };
+    var HIZ = { y: 1.6, n: 1, h: .7 };
     var KAZ = { koy: ['Köy kurtuldu', 'Son vampir de gitti. Ocaklar yeniden tütüyor.'], vampir: ['Köy vampirlerin', 'Son ışık da söndü. Artık kimse kapısını kilitlemiyor.'], kurt: ['Kurt Adam kazandı', 'Uluması dağları sardı, köyde ondan başka nefes yok.'], yok: ['Köyde kimse kalmadı', 'Evler boş, çeşme kendi kendine akıyor.'], yarim: ['Oyun yarıda kaldı', 'Kimin kim olduğu aşağıda.'] };
     function anlat(v) {
         var e_1, _a;
@@ -105,7 +106,7 @@ var __values = (this && this.__values) || function(o) {
         return L;
     }
     var FAZ = { rol: 'Kimsin?', gece: 'Gece', sabah: 'Sabah', konus: 'Meydan', oyla: 'Oylama', savun: 'Savunma', karar: 'Karar', sonuc: 'Köyün kararı' };
-    g.KOY = { R: R, B: B, TARAF: TARAF, RENK: RENK, NED: NED, KAZ: KAZ, FAZ: FAZ, anlat: anlat, sabah: sabah, sonucS: sonucS, dagit: dagit, vampirSay: vampirSay, yalnizSay: yalnizSay, buyuk: function (s) { try {
+    g.KOY = { R: R, B: B, TARAF: TARAF, RENK: RENK, NED: NED, KAZ: KAZ, FAZ: FAZ, HIZ: HIZ, anlat: anlat, sabah: sabah, sonucS: sonucS, dagit: dagit, vampirSay: vampirSay, yalnizSay: yalnizSay, buyuk: function (s) { try {
             return String(s).toLocaleUpperCase('tr');
         }
         catch (e) {
@@ -439,6 +440,8 @@ var __values = (this && this.__values) || function(o) {
                         pop("<b>".concat(kac(v.S.K[a.n].ad), "</b><p>m\u00FChr\u00FCn\u00FC g\u00F6sterdi. K\u00F6y\u00FCn muhtar\u0131 o, oyu ").concat(v.S.agir, " say\u0131l\u0131r.</p>"), 4200, 'muhtar');
                     else if (a.t === 'kacti')
                         pop("<b>".concat(kac(v.S.K[a.n].ad), "</b><p>boh\u00E7as\u0131n\u0131 toplay\u0131p k\u00F6yden ka\u00E7t\u0131. Rol\u00FC: ").concat(RL[v.S.K[a.n].rol].ad, ".</p>"), 4200, v.S.K[a.n].rol);
+                    else if (a.t === 'hiz')
+                        pop("<b>".concat({ y: 'Yavaş', n: 'Normal', h: 'Hızlı' }[a.h], "</b><p>Oyunun h\u0131z\u0131 de\u011Fi\u015Fti</p>"), 2200);
                     else if (a.t === 'bosgec')
                         pop('<b>Bugün kimse sürülmedi</b>', 2600);
                     else if (a.t === 'macson')
@@ -463,8 +466,8 @@ var __values = (this && this.__values) || function(o) {
         function pop(h, ms, r) { clearTimeout(popT); yaz('#ktK', "<div class=\"ktk\">".concat(r ? resim(r) : '', "<div>").concat(h, "</div></div>")); popT = setTimeout(function () { return yaz('#ktK', ''); }, ms); }
         function mesaj(a, m, i) { clearTimeout(mesT); yaz('#ktM', "<div>".concat(nok(i), "<b>").concat(kac(a), "</b> ").concat(kac(m.length > 110 ? m.slice(0, 108) + '…' : m), "</div>")); cal('mesaj'); mesT = setTimeout(function () { return yaz('#ktM', ''); }, 7000); }
         function sabahAn() { var S = D.S; if (!S || S.faz !== 'sabah')
-            return null; var q = X.sabah(S.ol.map(function (n) { return ({ vs: (S.K[n].vs || '').length }); })), t = simdi() - S.bas; var j = 0; q.L.forEach(function (x, i) { if (t >= x.t)
-            j = i; }); return { i: j - 1, a: j && t - q.L[j].t > 4200 ? 1 : 0 }; }
+            return null; var q = X.sabah(S.ol.map(function (n) { return ({ vs: (S.K[n].vs || '').length }); }), S.hk), t = simdi() - S.bas; var j = 0; q.L.forEach(function (x, i) { if (t >= x.t)
+            j = i; }); return { i: j - 1, a: j && t - q.L[j].t > 4200 * S.hk ? 1 : 0 }; }
         var olum = function (n, a) { var k = D.S.K[n]; return "<div class=\"ktol".concat(a ? ' ac' : '', "\"><h1>").concat(kac(k.ad), "</h1><p>").concat(X.NED[k.cik.n][k.cik.c], "</p>").concat(a ? "<div class=\"ktro rl".concat(RL[k.rol].t, "\">").concat(resim(k.rol), "<span>Asl\u0131nda<b>").concat(RL[k.rol].ad, "</b></span></div>").concat(k.vs ? "<blockquote><b>Vasiyeti</b>".concat(kac(k.vs).replace(/\n/g, '<br>'), "</blockquote>") : '') : '', "</div>"); };
         var bas = function (b, s) { return yaz('#ktB', "<h1>".concat(b, "</h1>").concat(s ? "<p>".concat(s, "</p>") : '')); }, kam = function (k, f) { if (kamK !== k) {
             kamK = k;
@@ -479,11 +482,11 @@ var __values = (this && this.__values) || function(o) {
                 yaz('#ktA', '');
                 SH.karga(null);
                 kam('genel', function () { return SH.bak(null); });
-                var K_1 = D.kisi;
+                var K_1 = D.kisi, KB = K_1.concat((D.bot || []).map(function (ad) { return ({ ad: ad, bot: 1 }); }));
                 if (du === 'lobi') {
-                    SH.ver({ gece: 1, tur: 1, isik: K_1.map(function () { return 1; }) });
-                    SH.etiket(K_1.map(function (k, i) { return ({ i: i, h: "<b style=\"border-color:".concat(X.RENK[i % X.RENK.length], "\">").concat(kac(k.ad), "</b>") }); }));
-                    bas('Karanlık Köy', K_1.length < 4 ? "K\u00F6y en az 4 ki\u015Fiyle kurulur, ".concat(K_1.length, " ki\u015Fi geldi") : "".concat(K_1.length, " ki\u015Fi k\u00F6ye yerle\u015Fti, ").concat(X.vampirSay(K_1.length), " vampir gizlenecek"));
+                    SH.ver({ gece: 1, tur: 1, isik: KB.map(function () { return 1; }) });
+                    SH.etiket(KB.map(function (k, i) { return ({ i: i, s: k.bot ? 'bt' : '', h: "<b style=\"border-color:".concat(X.RENK[i % X.RENK.length], "\">").concat(kac(k.ad), "</b>") }); }));
+                    bas('Karanlık Köy', "".concat(KB.length, " ki\u015Fi k\u00F6ye yerle\u015Fti, ").concat(X.vampirSay(KB.length), " vampir gizlenecek"));
                     yaz('#ktO', '');
                     return;
                 }
@@ -531,7 +534,7 @@ var __values = (this && this.__values) || function(o) {
             }
             else if (f === 'konus') {
                 bas('Meydan', "".concat(S.tur, ". g\u00FCn, k\u00F6y \u00E7\u0131nar\u0131n alt\u0131nda"));
-                a = S.hz.length ? "".concat(S.hz.length, " ki\u015Fi oylama istiyor, ").concat(Math.floor(S.sagN / 2) + 1, " ki\u015Fi olunca ba\u015Flar") : 'Konuşun, suçlayın, sorun';
+                a = S.hz.length ? "".concat(S.hz.length, " ki\u015Fi oylama istiyor, ").concat(S.ist, " ki\u015Fi olunca ba\u015Flar") : 'Konuşun, suçlayın, sorun';
                 kam('genel', function () { return SH.bak(null); });
             }
             else if (f === 'oyla') {
@@ -555,7 +558,7 @@ var __values = (this && this.__values) || function(o) {
                 kam('san' + S.san, function () { return SH.bak(S.san, 2, .62); });
             }
             else if (f === 'sonuc') {
-                var q_1 = S.sn, ac_1 = simdi() - S.bas > 4600, N = function (L) { return L.length ? L.map(ad).join(', ') : 'Kimse'; };
+                var q_1 = S.sn, ac_1 = simdi() - S.bas > 4600 * S.hk, N = function (L) { return L.length ? L.map(ad).join(', ') : 'Kimse'; };
                 bas('');
                 o = !ac_1 || !q_1.sur ? "<div class=\"ktol\"><h1>".concat(ad(q_1.n), "</h1><p>").concat(q_1.sur ? 'Köy kararını verdi, ormana sürülüyor.' : 'Köyde kalıyor. Şimdilik.', "</p><div class=\"ktoy\"><section><b>Su\u00E7lu</b><strong>").concat(q_1.a, "</strong><p>").concat(N(q_1.su), "</p></section><section class=\"z\"><b>Su\u00E7suz</b><strong>").concat(q_1.b, "</strong><p>").concat(N(q_1.sz), "</p></section></div></div>") : olum(q_1.n, 1) + (q_1.deli ? '<p class="ktdl">İstediği buydu. Köyün Delisi kazandı!</p>' : '');
                 kam('hk' + (q_1.sur ? 1 : 0) + ac_1, function () { return q_1.sur ? SH.bak(ac_1 ? [300, 130] : q_1.n, ac_1 ? 1.7 : 2, ac_1 ? .5 : .62) : SH.bak(null); });
@@ -570,7 +573,7 @@ var __values = (this && this.__values) || function(o) {
             return; if (t > 0 && t <= 10 && t !== sonSn)
             cal('tik'); sonSn = t; yaz('#ktZ', t < 0 ? '' : "<b class=\"".concat(t <= 10 ? 'az' : '', "\">").concat(t > 59 ? Math.floor(t / 60) + '.' + ('0' + t % 60).slice(-2) : t, "</b>")); }
         dv = setInterval(function () { if (!acik || !D)
-            return; saat(); var S = D.S, q = S && D.durum === 'oyun' ? S.faz === 'sabah' ? JSON.stringify(sabahAn()) : S.faz === 'sonuc' ? 's' + (simdi() - S.bas > 4600) : '' : ''; if (q !== an_) {
+            return; saat(); var S = D.S, q = S && D.durum === 'oyun' ? S.faz === 'sabah' ? JSON.stringify(sabahAn()) : S.faz === 'sonuc' ? 's' + (simdi() - S.bas > 4600 * S.hk) : '' : ''; if (q !== an_) {
             an_ = q;
             koy();
         } if (++ortam > 70 && Math.random() < .03) {

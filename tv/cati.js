@@ -10,7 +10,7 @@ t(String.prototype,'padStart',function(n,c){var s=String(this);while(s.length<n)
         { id: 'ada', ad: 'Uzak Ada', resim: 'ada/kutu.webp', zemin: '#2A1C14', en: 12, secim: 'yok', tanit: 'Keşfet, yerleş, takas yap, 1–12 kişi' },
         { id: 'hundred', ad: 'One Z Hundred', resim: 'hundred/kutu.webp', zemin: '#7A2016', yakin: 1 },
         { id: 'portale', ad: 'Portale von Molthar', resim: 'portale/kapak.webp', zemin: '#2E2A78', yakin: 1 },
-        { id: 'koy', ad: 'Karanlık Köy', resim: 'koy/kapak.webp', zemin: '#0E1926', en: 15, secim: 'yok', tanit: 'Köylü vampir, gece çöker, herkes gizlenir, 4–15 kişi' },
+        { id: 'koy', ad: 'Karanlık Köy', resim: 'koy/kapak.webp', zemin: '#0E1926', en: 15, secim: 'yok', tanit: 'Köylü vampir, gece çöker, herkes gizlenir, tek başına da oynanır' },
         { id: 'tabu', ad: 'Tabu', resim: 'tabu/kapak.webp', zemin: '#43234F', en: 12, secim: 'yok', tanit: 'Yasaklıları söylemeden anlat, 2–12 kişi' },
         { id: 'okey', ad: 'Okey', resim: 'okey/kapak.webp', zemin: '#14505F', en: 8, secim: 'yok', tanit: 'Dört kişilik masa, boş yere bilgisayar oturur' },
         { id: 'yuzbir', ad: '101', resim: 'yuzbir/kapak.webp', zemin: '#6A4A12', en: 8, secim: 'yok', tanit: '101’le açılır, en az ceza yazan kazanır' },
@@ -403,7 +403,7 @@ var __generator = (this && this.__generator) || function (thisArg, body) {
 };
 (function (g) {
     'use strict';
-    var SR = 2, DV = 18, SUNUCU = g.GG_SUNUCU || 'https://zfflnrerdevnflchscqe.supabase.co/functions/v1/gg-oyun?forceFunctionRegion=ap-south-1';
+    var SR = 2, DV = 19, SUNUCU = g.GG_SUNUCU || 'https://zfflnrerdevnflchscqe.supabase.co/functions/v1/gg-oyun?forceFunctionRegion=ap-south-1';
     var kac = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]); }); }, $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return Array.from(document.querySelectorAll(s)); }, el = function (h) { var t = document.createElement('div'); t.innerHTML = h.trim(); return t.firstChild; }, sil = function (e) { if (e && e.parentNode)
         e.parentNode.removeChild(e); };
     var oku = function (k) { try {
